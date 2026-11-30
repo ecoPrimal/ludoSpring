@@ -12,6 +12,11 @@
       "where": "The Pits East",
       "what": "Lightning.",
       "page": "The zone page names the season the pits and lists Acid Rain. The effects page also lists Dust Storms for The Pits East. It does not name lightning. Spawn-area The Pits East is 130,194,94."
+    },
+    {
+      "where": "Ashlands",
+      "what": "The ground in this frame is white, and a dome has a single line running up out of the picture. The screen says Floor 2.",
+      "page": "The Ashlands page calls it an ashen landscape. Its season is Ashland Basic: Ash Flakes and Poison Gas. The page lists water at 0%. Surface colour is 100,0,100. The install also has a ground texture named Ashland-snow, beside Ashland_Ash and Rotted-Ashland-Surface. The line's mesh is Ashland_Skylink. The piece at the ground is Ashland_Baselink. The cap's building files are AshDome, and those files include a Floor 2. Ashland Dome I through IV are the ancient locations on the page."
     }
   ],
   "conflict": "This walk saw lightning in The Pits East. The effects page does not name lightning. Both stay.",
