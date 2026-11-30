@@ -161,7 +161,7 @@ function paintPlate() {
   ink("water", map.width - 58, ly(0.54), 15);
   ink("S", lx(0.48), map.height - 22, 18);
   ink("water", lx(0.54), map.height - 22, 15);
-  document.getElementById("when").textContent = "One continent, water on all sides. The biome paint sits inside that sea. Inside the paint, the blue reaches the north and the west. The east and south edges of the paint are land colours. North stays the top. The moving figures are catalog bodies on the land. They are not a spawn map. Five named zones hold three cities. The rest are short, and the list is under the board.";
+  document.getElementById("when").textContent = "One continent, water on all sides. The biome paint sits inside that sea. Inside the paint, the blue reaches the north and the west. The east and south edges of the paint are land colours. North stays the top. The moving figures are catalog bodies on the land. They are not a spawn map. A town mark is the center of the wiki squares whose region line names its zone. Towns that share a zone share that center and are fanned so the names can be read. A square is not a surveyed site. A body that meets a mark trades and bounces. Two bodies that meet fight and bounce.";
   drawHerd();
 }
 
@@ -174,8 +174,11 @@ plate.onload = function () {
   const sctx = scratch.getContext("2d");
   sctx.drawImage(plate, 0, 0);
   platePx = sctx.getImageData(0, 0, scratch.width, scratch.height).data;
+  buildPins();
 };
 plate.src = "human-plate.png";
+let surfaceZones = null;
+let PINS = [];
 const HERD = [];
 const HERD_KINDS = ["person", "skeleton", "beast", "crab", "bird"];
 for (let i = 0; i < 18; i++) {
@@ -193,10 +196,138 @@ function landAt(u, v) {
   const rgb = samplePlate(u, v);
   return !(Math.abs(rgb[0] - 24) < 18 && Math.abs(rgb[1] - 78) < 24 && Math.abs(rgb[2] - 140) < 28);
 }
+function parseSquares(text) {
+  if (!text) return [];
+  const parts = text.replace(/, marked uncertain on the page/g, "").split(/\s+/);
+  const out = [];
+  for (let i = 0; i < parts.length; i++) {
+    const token = parts[i];
+    if (token === "to" && out.length && parts[i + 1]) {
+      const a = out.pop();
+      const b = parts[++i].split(",");
+      const c2 = +b[0], r2 = +b[1];
+      for (let c = Math.min(a.c, c2); c <= Math.max(a.c, c2); c++) {
+        for (let r = Math.min(a.r, r2); r <= Math.max(a.r, r2); r++) out.push({c: c, r: r});
+      }
+      continue;
+    }
+    if (!/^\d,\d/.test(token)) continue;
+    if (token.indexOf("-") >= 0) {
+      const ends = token.split("-");
+      const a = ends[0].split(","), b = ends[1].split(",");
+      for (let c = Math.min(+a[0], +b[0]); c <= Math.max(+a[0], +b[0]); c++) {
+        for (let r = Math.min(+a[1], +b[1]); r <= Math.max(+a[1], +b[1]); r++) out.push({c: c, r: r});
+      }
+    } else {
+      const pair = token.split(",");
+      out.push({c: +pair[0], r: +pair[1]});
+    }
+  }
+  return out;
+}
+function regionNames(region, zoneName) {
+  const low = (region || "").toLowerCase();
+  const phrases = [zoneName.toLowerCase()];
+  if (zoneName.toLowerCase().indexOf("the ") === 0) phrases.push(zoneName.slice(4).toLowerCase());
+  for (let p = 0; p < phrases.length; p++) {
+    const phrase = phrases[p];
+    let from = 0;
+    while (from < low.length) {
+      const at = low.indexOf(phrase, from);
+      if (at < 0) break;
+      const before = at === 0 ? " " : low.charAt(at - 1);
+      const after = low.charAt(at + phrase.length) || " ";
+      const edge = function (ch) { return ch < "a" || ch > "z"; };
+      if (edge(before) && edge(after)) return true;
+      from = at + 1;
+    }
+  }
+  return false;
+}
+function buildPins() {
+  if (!presence || !surfaceZones) return;
+  const next = [];
+  presence.zones.forEach(function (zone) {
+    if (!zone.holdings.length) return;
+    const squares = [];
+    surfaceZones.forEach(function (row) {
+      if (!row.squares || !regionNames(row.region, zone.name)) return;
+      parseSquares(row.squares).forEach(function (sq) { squares.push(sq); });
+    });
+    if (!squares.length) return;
+    let cu = 0, cv = 0;
+    squares.forEach(function (sq) { cu += sq.c + 0.5; cv += sq.r + 0.5; });
+    cu /= squares.length * 8;
+    cv /= squares.length * 8;
+    if (platePx && !landAt(cu, cv)) {
+      let found = null;
+      squares.forEach(function (sq) {
+        if (found) return;
+        const u = (sq.c + 0.5) / 8, v = (sq.r + 0.5) / 8;
+        if (landAt(u, v)) found = {u: u, v: v};
+      });
+      if (!found) return;
+      cu = found.u;
+      cv = found.v;
+    }
+    const n = zone.holdings.length;
+    zone.holdings.forEach(function (hold, i) {
+      const ang = n === 1 ? 0 : (i / n) * Math.PI * 2;
+      const rad = n === 1 ? 0 : 0.02 + n * 0.004;
+      next.push({
+        name: hold.name,
+        faction: hold.faction,
+        zone: zone.name,
+        u: cu + Math.cos(ang) * rad,
+        v: cv + Math.sin(ang) * rad
+      });
+    });
+  });
+  PINS = next;
+}
+function bouncePair(a, b) {
+  let dx = b.u - a.u, dy = b.v - a.v;
+  let dist = Math.hypot(dx, dy);
+  if (dist >= 0.02) return;
+  if (dist < 0.0001) { dx = 0.0001; dy = 0; dist = 0.0001; }
+  const nx = dx / dist, ny = dy / dist;
+  const va = a.du * nx + a.dv * ny;
+  const vb = b.du * nx + b.dv * ny;
+  a.du += (vb - va) * nx;
+  a.dv += (vb - va) * ny;
+  b.du += (va - vb) * nx;
+  b.dv += (va - vb) * ny;
+  const push = (0.02 - dist) / 2;
+  a.u -= nx * push;
+  a.v -= ny * push;
+  b.u += nx * push;
+  b.v += ny * push;
+  a.word = "fight";
+  b.word = "fight";
+  a.wordT = 36;
+  b.wordT = 36;
+}
+function bouncePin(walker, pin) {
+  let dx = walker.u - pin.u, dy = walker.v - pin.v;
+  let dist = Math.hypot(dx, dy);
+  if (dist >= 0.022) return;
+  if (dist < 0.0001) { dx = 0.0001; dy = 0; dist = 0.0001; }
+  const nx = dx / dist, ny = dy / dist;
+  const vn = walker.du * nx + walker.dv * ny;
+  if (vn < 0) {
+    walker.du -= 2 * vn * nx;
+    walker.dv -= 2 * vn * ny;
+  }
+  walker.u = pin.u + nx * 0.024;
+  walker.v = pin.v + ny * 0.024;
+  walker.word = "trade";
+  walker.wordT = 42;
+}
 function drawHerd() {
   if (!platePx) return;
   const margin = 64;
   const land = map.width - margin * 2;
+  const live = [];
   HERD.forEach(function (walker) {
     if (!walker.ready) {
       for (let n = 0; n < 50 && !landAt(walker.u, walker.v); n++) {
@@ -206,12 +337,38 @@ function drawHerd() {
       walker.ready = landAt(walker.u, walker.v);
     }
     if (!walker.ready) return;
-    let nu = walker.u + walker.du;
-    let nv = walker.v + walker.dv;
-    if (!landAt(nu, walker.v)) walker.du = -walker.du;
-    if (!landAt(walker.u, nv)) walker.dv = -walker.dv;
+    if (!landAt(walker.u + walker.du, walker.v)) walker.du = -walker.du;
+    if (!landAt(walker.u, walker.v + walker.dv)) walker.dv = -walker.dv;
     walker.u = Math.max(0.02, Math.min(0.98, walker.u + walker.du));
     walker.v = Math.max(0.02, Math.min(0.98, walker.v + walker.dv));
+    const speed = Math.hypot(walker.du, walker.dv);
+    if (speed > 0.0022) {
+      walker.du *= 0.0022 / speed;
+      walker.dv *= 0.0022 / speed;
+    }
+    live.push(walker);
+  });
+  for (let i = 0; i < live.length; i++) {
+    for (let j = i + 1; j < live.length; j++) bouncePair(live[i], live[j]);
+  }
+  live.forEach(function (walker) {
+    PINS.forEach(function (pin) { bouncePin(walker, pin); });
+  });
+  PINS.forEach(function (pin) {
+    const x = margin + pin.u * land;
+    const y = margin + pin.v * land;
+    mctx.beginPath();
+    mctx.arc(x, y, 4, 0, Math.PI * 2);
+    mctx.fillStyle = "#f2d48a";
+    mctx.fill();
+    mctx.font = "12px Georgia";
+    mctx.lineWidth = 3;
+    mctx.strokeStyle = "#0c1218";
+    mctx.strokeText(pin.name, x + 6, y - 4);
+    mctx.fillStyle = "#f2d48a";
+    mctx.fillText(pin.name, x + 6, y - 4);
+  });
+  live.forEach(function (walker) {
     const x = margin + walker.u * land;
     const y = margin + walker.v * land;
     mctx.save();
@@ -241,6 +398,12 @@ function drawHerd() {
       mctx.fill();
     }
     mctx.restore();
+    if (walker.word && walker.wordT > 0) {
+      walker.wordT -= 1;
+      mctx.font = "13px Georgia";
+      mctx.fillStyle = walker.word === "fight" ? "#e07070" : "#9ddeaf";
+      mctx.fillText(walker.word, x + 8, y - 16);
+    }
   });
 }
 function samplePlate(u, v) {
@@ -606,6 +769,7 @@ fetch("presence.json").then(function (r) { return r.json(); }).then(function (da
     box.appendChild(b);
   });
   pickZone("Border Zone");
+  buildPins();
   const partial = data.zones.filter(function (z) { return z.count > 0 && !z.met; }).length;
   document.getElementById("presence-law").textContent = "Three city or faction holdings is the rule for a named zone. " + data.meet + " meet it. " + partial + " have one or two. " + data.empty + " have none. A holding is a city whose region line names the zone. No city was added to fill a gap. " + data.untied.length + " cities name a faction and do not name a zone.";
   const list = document.getElementById("presence-list");
@@ -637,6 +801,8 @@ fetch("zones.json").then(function (r) { return r.json(); }).then(function (zones
       indexRows.push({ text: "Site. " + c.name });
     });
     paintIndex();
+    surfaceZones = zones.surface;
+    buildPins();
   });
 });
 const beastList = document.getElementById("beast-list");
