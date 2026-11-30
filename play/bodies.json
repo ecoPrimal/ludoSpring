@@ -1,0 +1,21 @@
+{
+  "when": "2026-11-30",
+  "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+  "law": "These are the solar system's figures. They are not a Kenshi measurement. Solaris is the Sun. Jupiter orbits Solaris. The four great moons orbit Jupiter. Kenshi is the choice Callisto. Ganymede is a little larger than Callisto. Jupiter's radius is about 30 times Callisto's. The Sun's radius is about 10 times Jupiter's. On the glass, a radius is the square root of the radius in thousands of kilometres, times 4.2, so a moon can be seen and the order stays. A distance on the glass is opened so the Sun, the planets, and the moons share one picture. The game clock is not converted.",
+  "parent": "The radius is kilometres. The distance is kilometres from the parent. The mass is kilograms. The period is Earth days.",
+  "bodies": [
+    {"name": "Solaris", "parent": null, "radius_km": 695700, "distance_km": 0, "mass_kg": 1.9885e30, "period_days": null, "eccentricity": null},
+    {"name": "Mercury", "parent": "Solaris", "radius_km": 2439.7, "distance_km": 57900000, "mass_kg": 3.301e23, "period_days": 88.0, "eccentricity": 0.205},
+    {"name": "Venus", "parent": "Solaris", "radius_km": 6051.8, "distance_km": 108200000, "mass_kg": 4.867e24, "period_days": 224.7, "eccentricity": 0.007},
+    {"name": "Earth", "parent": "Solaris", "radius_km": 6371, "distance_km": 149600000, "mass_kg": 5.972e24, "period_days": 365.2, "eccentricity": 0.017},
+    {"name": "Mars", "parent": "Solaris", "radius_km": 3389.5, "distance_km": 227900000, "mass_kg": 6.417e23, "period_days": 687.0, "eccentricity": 0.094},
+    {"name": "Jupiter", "parent": "Solaris", "radius_km": 71492, "distance_km": 778600000, "mass_kg": 1.898e27, "period_days": 4331, "eccentricity": 0.049},
+    {"name": "Saturn", "parent": "Solaris", "radius_km": 60268, "distance_km": 1433500000, "mass_kg": 5.683e26, "period_days": 10747, "eccentricity": 0.057},
+    {"name": "Uranus", "parent": "Solaris", "radius_km": 25559, "distance_km": 2872500000, "mass_kg": 8.681e25, "period_days": 30589, "eccentricity": 0.046},
+    {"name": "Neptune", "parent": "Solaris", "radius_km": 24764, "distance_km": 4495100000, "mass_kg": 1.024e26, "period_days": 59800, "eccentricity": 0.011},
+    {"name": "Io", "parent": "Jupiter", "radius_km": 1821.6, "distance_km": 421700, "mass_kg": 8.932e22, "period_days": 1.769, "eccentricity": 0.0041},
+    {"name": "Europa", "parent": "Jupiter", "radius_km": 1560.8, "distance_km": 671100, "mass_kg": 4.800e22, "period_days": 3.551, "eccentricity": 0.009},
+    {"name": "Ganymede", "parent": "Jupiter", "radius_km": 2634.1, "distance_km": 1070400, "mass_kg": 1.482e23, "period_days": 7.155, "eccentricity": 0.0013},
+    {"name": "Callisto", "parent": "Jupiter", "radius_km": 2410.3, "distance_km": 1882700, "mass_kg": 1.076e23, "period_days": 16.689, "eccentricity": 0.0074}
+  ]
+}

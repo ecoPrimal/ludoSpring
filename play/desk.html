@@ -37,14 +37,15 @@
   </div>
 </figure>
 <figure id="astral">
-  <figcaption>The choice is Callisto. Ganymede was the other candidate and was not taken. Jupiter is the large body. The game clock is not converted.</figcaption>
+  <figcaption>Solaris is the Sun. Jupiter orbits Solaris. Callisto rides Jupiter, a little smaller than Ganymede. The plate is that moon, close.</figcaption>
   <canvas id="globe" width="720" height="720"></canvas>
-  <div id="bar"><p>Kenshi rides Callisto's path, the outer moon, about 16.7 Earth days. Ganymede, about 7.2, was the other candidate and was not taken. Io about 1.8. Europa 3.6. The ground file does not name the moon. The game clock is not converted. The lean on the glass is the orrery's Earth axis, 23.44°. Callisto's own tilt is not measured. Jupiter's axis is 3.13°.</p></div>
+  <div id="bar"><p>Solaris is the Sun. Jupiter orbits it. The moons orbit Jupiter. Jupiter's radius is about 30 times Callisto's, and Ganymede's is a little larger than Callisto's. The Sun's radius is about 10 times Jupiter's. On the glass a radius is the square root of the true radius, so a moon can be seen and the order stays. Distances are opened so they share the picture. The numbers are the solar system's. The game clock is not converted.</p></div>
 </figure>
 <figure id="street">
   <figcaption>
     <button type="button" id="town-hub" class="choice">The Hub</button>
     <button type="button" id="town-squin" class="choice">Squin</button>
+    <span>Every city on the index</span>
     <span id="zone-picks"></span>
   </figcaption>
   <canvas id="town" width="960" height="640"></canvas>
@@ -438,131 +439,118 @@ function onEllipse(ang, a, e) {
   const E = keplerE(ang, e);
   return [a * (Math.cos(E) - e), a * Math.sqrt(1 - e * e) * Math.sin(E) * 0.92];
 }
+function glassRadius(km) { return 4.2 * Math.sqrt(km / 1000); }
+const PLANETS = [
+  {name: "Mercury", radius: 2439.7, distance: 57900000, period: 88, e: 0.205, fill: "#c4b8a8"},
+  {name: "Venus", radius: 6051.8, distance: 108200000, period: 224.7, e: 0.007, fill: "#f0e2b0"},
+  {name: "Earth", radius: 6371, distance: 149600000, period: 365.2, e: 0.017, fill: "#6aa0c8"},
+  {name: "Mars", radius: 3389.5, distance: 227900000, period: 687, e: 0.094, fill: "#c46a4a"},
+  {name: "Jupiter", radius: 71492, distance: 778600000, period: 4331, e: 0.049, fill: "#c5d4cf"},
+  {name: "Saturn", radius: 60268, distance: 1433500000, period: 10747, e: 0.057, fill: "#e0c88a"},
+  {name: "Uranus", radius: 25559, distance: 2872500000, period: 30589, e: 0.046, fill: "#9fd4d4"},
+  {name: "Neptune", radius: 24764, distance: 4495100000, period: 59800, e: 0.011, fill: "#6a88c8"}
+];
+const MOONS = [
+  {name: "Io", radius: 1821.6, distance: 421700, period: 1.769, e: 0.0041, fill: "#e6d7a8"},
+  {name: "Europa", radius: 1560.8, distance: 671100, period: 3.551, e: 0.009, fill: "#d7e4ff"},
+  {name: "Ganymede", radius: 2634.1, distance: 1070400, period: 7.155, e: 0.0013, fill: "#c8c4b8"},
+  {name: "Callisto", radius: 2410.3, distance: 1882700, period: 16.689, e: 0.0074, fill: "#8a8070"}
+];
 function drawGlobe() {
   const w = globe.width, h = globe.height;
-  const cx = w * 0.5, cy = h * 0.46, R = Math.min(w, h) * 0.055;
-  const callA = w * 0.28, callE = shownE(0.0074);
-  const callP = onEllipse(rot, callA, callE);
-  const gx = cx + callP[0], gy = cy - callP[1];
-  const cax = Math.cos(EARTH_AXIS), sax = Math.sin(EARTH_AXIS);
-  const dec = Math.sin(rot) * EARTH_AXIS;
-  const sunHour = rot + Math.PI;
-  const sunVX = Math.cos(dec) * Math.cos(sunHour);
-  const sunVY = Math.sin(dec);
-  const sunVZ = Math.cos(dec) * Math.sin(sunHour);
-  const img = gctx.createImageData(w, h);
-  const data = img.data;
-  for (let py = 0; py < h; py++) {
-    for (let px = 0; px < w; px++) {
-      const i = (py * w + px) * 4;
-      data[i] = 7; data[i + 1] = 11; data[i + 2] = 16; data[i + 3] = 255;
-      const x = px - gx, y = -(py - gy);
-      if (x * x + y * y > R * R) continue;
-      const z = Math.sqrt(Math.max(0, R * R - x * x - y * y));
-      const nx = x * cax - y * sax;
-      const ny = x * sax + y * cax;
-      const lon = Math.atan2(nx, z);
-      const lat = Math.asin(Math.max(-1, Math.min(1, -ny / R)));
-      let u = RIB_U + rot - lon / Math.PI;
-      u = u - Math.floor(u);
-      const v = (lat + Math.PI / 2) / Math.PI;
-      const rgb = samplePlate(u, v);
-      const day = (nx * sunVX + ny * sunVY + z * sunVZ) / R;
-      const light = day > 0 ? 0.22 + 0.78 * day : 0.06;
-      data[i] = rgb[0] * light;
-      data[i + 1] = rgb[1] * light;
-      data[i + 2] = rgb[2] * light;
-    }
-  }
-  gctx.putImageData(img, 0, 0);
+  const cx = w * 0.42, cy = h * 0.48;
+  const sunR = glassRadius(695700);
+  gctx.fillStyle = "#070b10";
+  gctx.fillRect(0, 0, w, h);
   stars.forEach(function (s) {
-    const sx = s[0] * w - gx, sy = s[1] * h - gy;
-    if (sx * sx + sy * sy < (R + 2) * (R + 2)) return;
     gctx.fillStyle = "rgba(230,224,212," + s[2] + ")";
     gctx.fillRect(s[0] * w, s[1] * h, 2, 2);
   });
-  function strokeOval(a, e, stroke, raw) {
-    const ee = raw ? e : shownE(e);
+  gctx.beginPath();
+  gctx.arc(cx, cy, sunR, 0, Math.PI * 2);
+  gctx.fillStyle = "#fff4c2";
+  gctx.fill();
+  gctx.fillStyle = "#1a140c";
+  gctx.font = "14px Georgia";
+  gctx.fillText("Solaris", cx - 24, cy + 4);
+  function orbitR(km) {
+    const au = km / 149600000;
+    const t = Math.log(au / 0.3) / Math.log(30 / 0.3);
+    const inner = sunR + 28;
+    const outer = Math.min(w, h) * 0.34;
+    return inner + Math.max(0, Math.min(1, t)) * (outer - inner);
+  }
+  function ring(ox, oy, a, e, stroke) {
     gctx.beginPath();
-    for (let s = 0; s <= 128; s++) {
-      const p = onEllipse(s / 128 * Math.PI * 2, a, ee);
-      const px = cx + p[0], py = cy - p[1];
+    for (let s = 0; s <= 96; s++) {
+      const p = onEllipse(s / 96 * Math.PI * 2, a, e);
+      const px = ox + p[0], py = oy - p[1];
       if (s === 0) gctx.moveTo(px, py); else gctx.lineTo(px, py);
     }
     gctx.strokeStyle = stroke;
-    gctx.lineWidth = 1.5;
+    gctx.lineWidth = 1.2;
     gctx.stroke();
   }
-  function onOval(ang, a, e, rad, fill, label, raw) {
-    const p = onEllipse(ang, a, raw ? e : shownE(e));
+  let jupiter = null;
+  PLANETS.forEach(function (b) {
+    const a = orbitR(b.distance);
+    ring(cx, cy, a, b.e, "rgba(230,224,212,0.28)");
+    const p = onEllipse(rot * (16.689 / b.period), a, b.e);
     const bx = cx + p[0], by = cy - p[1];
+    const rad = glassRadius(b.radius);
     gctx.beginPath();
     gctx.arc(bx, by, rad, 0, Math.PI * 2);
-    gctx.fillStyle = fill;
+    gctx.fillStyle = b.fill;
     gctx.fill();
-    gctx.font = "14px Georgia";
-    gctx.fillStyle = "#e6d7c3";
-    gctx.fillText(label, bx + rad + 4, by - rad);
-    return [bx, by];
+    if (b.name !== "Jupiter") {
+      gctx.fillStyle = "#e6d7c3";
+      gctx.font = "12px Georgia";
+      gctx.fillText(b.name, bx + rad + 3, by - rad);
+    }
+    if (b.name === "Jupiter") jupiter = {x: bx, y: by, r: rad};
+  });
+  if (jupiter) {
+    gctx.fillStyle = "#1a140c";
+    gctx.font = "13px Georgia";
+    gctx.fillText("Jupiter", jupiter.x - 22, jupiter.y + 4);
+    MOONS.forEach(function (m) {
+      const a = jupiter.r + 12 + (m.distance / 1882700) * 36;
+      ring(jupiter.x, jupiter.y, a, m.e, "rgba(230,224,212,0.35)");
+      const p = onEllipse(rot * (16.689 / m.period), a, m.e);
+      const bx = jupiter.x + p[0], by = jupiter.y - p[1];
+      const rad = Math.max(4, glassRadius(m.radius));
+      if (m.name === "Callisto") {
+        const cax = Math.cos(EARTH_AXIS), sax = Math.sin(EARTH_AXIS);
+        const box = Math.ceil(rad);
+        for (let py = -box; py <= box; py++) {
+          for (let px = -box; px <= box; px++) {
+            if (px * px + py * py > rad * rad) continue;
+            const yUp = -py;
+            const z = Math.sqrt(Math.max(0, rad * rad - px * px - yUp * yUp));
+            const nx = px * cax - yUp * sax;
+            const ny = px * sax + yUp * cax;
+            const lon = Math.atan2(nx, z);
+            const lat = Math.asin(Math.max(-1, Math.min(1, -ny / rad)));
+            let u = RIB_U + rot - lon / Math.PI;
+            u = u - Math.floor(u);
+            const v = (lat + Math.PI / 2) / Math.PI;
+            const rgb = samplePlate(u, v);
+            const light = 0.45 + 0.55 * Math.max(0, z / rad);
+            gctx.fillStyle = "rgb(" + (rgb[0] * light | 0) + "," + (rgb[1] * light | 0) + "," + (rgb[2] * light | 0) + ")";
+            gctx.fillRect(bx + px, by + py, 1, 1);
+          }
+        }
+      } else {
+        gctx.beginPath();
+        gctx.arc(bx, by, rad, 0, Math.PI * 2);
+        gctx.fillStyle = m.fill;
+        gctx.fill();
+      }
+      gctx.fillStyle = "#e6d7c3";
+      gctx.font = "12px Georgia";
+      gctx.fillText(m.name, bx + rad + 3, by - 2);
+    });
   }
-  const sunA = w * 0.40, sunE = 0.12;
-  strokeOval(sunA, sunE, "rgba(255,244,194,0.55)", true);
-  [[w * 0.10, 0.0041], [w * 0.15, 0.0094], [w * 0.21, 0.0013], [callA, 0.0074]].forEach(function (ring) {
-    strokeOval(ring[0], ring[1], "rgba(230,224,212,0.28)");
-  });
-  const sunAng = rot + Math.PI;
-  const sunAt = onOval(sunAng, sunA, sunE, 11, "#fff4c2", "sun", true);
-  const illum = (1 - Math.cos(rot - sunAng)) / 2;
-  gctx.save();
-  gctx.beginPath();
-  gctx.arc(cx, cy, 18, 0, Math.PI * 2);
-  gctx.fillStyle = "#141c28";
-  gctx.fill();
-  gctx.clip();
-  const shift = (1 - illum) * 24;
-  const ldx = sunAt[0] - cx, ldy = sunAt[1] - cy;
-  const litLen = Math.sqrt(ldx * ldx + ldy * ldy) || 1;
-  gctx.beginPath();
-  gctx.arc(cx + ldx / litLen * shift, cy + ldy / litLen * shift, 18, 0, Math.PI * 2);
-  gctx.fillStyle = "#c5d4cf";
-  gctx.fill();
-  gctx.restore();
-  gctx.fillStyle = "#e6d7c3";
-  gctx.font = "14px Georgia";
-  gctx.fillText("Jupiter", cx + 22, cy - 18);
-  [[w * 0.10, 1.8, 0.0041, "Io"], [w * 0.15, 3.6, 0.0094, "Europa"], [w * 0.21, 7.2, 0.0013, "Ganymede"]].forEach(function (m) {
-    onOval(rot * (16.7 / m[1]), m[0], m[2], 4, "#d7e4ff", m[3]);
-  });
-  gctx.beginPath();
-  gctx.arc(gx, gy, R, 0, Math.PI * 2);
-  gctx.strokeStyle = "#c4a574";
-  gctx.lineWidth = 2;
-  gctx.stroke();
-  const nX = gx + Math.sin(EARTH_AXIS) * R * 1.45;
-  const nY = gy - Math.cos(EARTH_AXIS) * R * 1.45;
-  const sX = gx - Math.sin(EARTH_AXIS) * R * 1.45;
-  const sY = gy + Math.cos(EARTH_AXIS) * R * 1.45;
-  gctx.strokeStyle = "#f2d48a";
-  gctx.lineWidth = 2;
-  gctx.beginPath();
-  gctx.moveTo(nX, nY);
-  gctx.lineTo(sX, sY);
-  gctx.stroke();
-  gctx.strokeStyle = "rgba(242,212,138,0.45)";
-  gctx.lineWidth = 1;
-  gctx.beginPath();
-  gctx.moveTo(gx + Math.sin(JUPITER_AXIS) * R * 1.15, gy - Math.cos(JUPITER_AXIS) * R * 1.15);
-  gctx.lineTo(gx - Math.sin(JUPITER_AXIS) * R * 1.15, gy + Math.cos(JUPITER_AXIS) * R * 1.15);
-  gctx.stroke();
-  gctx.fillStyle = "#f2d48a";
-  gctx.font = "14px Georgia";
-  gctx.fillText("N", nX - 5, nY - 6);
-  gctx.fillText("23.44°", nX + 12, nY + 4);
-  gctx.font = "12px Georgia";
-  gctx.fillText("3.13°", gx + R + 8, gy - R * 0.15);
-  gctx.fillStyle = "#e6d7c3";
-  gctx.font = "13px Georgia";
-  gctx.fillText("Callisto", gx + R + 4, gy + 16);
   paintPlate();
   drawStreet();
   if (!guessHold) rot += 0.006;
@@ -591,6 +579,7 @@ const TOWNS = {
   }
 };
 let townId = "hub";
+let CITIES = [];
 let presence = null;
 let FACTION_COLOR = {};
 function factionInk(name) { return FACTION_COLOR[name] || "#f2d48a"; }
@@ -622,23 +611,39 @@ function drawStreet() {
   sctx.fillRect(0, ground, w, h - ground);
   sctx.fillStyle = day > 0.15 ? "#6e563c" : "#1a1612";
   sctx.fillRect(w * 0.18, ground, w * 0.64, h - ground);
-  const doors = town.doors;
-  const gap = w / (doors.length + 1);
-  if (zoneFocus === "Border Zone") doors.forEach(function (door, i) {
-    const cxb = gap * (i + 1);
-    const bh = Math.min(h * 0.42, door.h * h * 0.5);
-    const bw = Math.min(gap * 0.72, 110);
-    const yb = ground + 8;
-    sctx.fillStyle = door.wall;
-    sctx.fillRect(cxb - bw / 2, yb - bh, bw, bh);
-    sctx.fillStyle = door.roof;
-    sctx.fillRect(cxb - bw * 0.56, yb - bh - 10, bw * 1.12, 12);
-    sctx.fillStyle = day < 0.35 ? "#f0c36a" : "#241e18";
-    sctx.fillRect(cxb - bw * 0.16, yb - bh * 0.55, bw * 0.32, bh * 0.42);
-    sctx.fillStyle = "#1a140e";
-    sctx.font = "15px Georgia";
-    sctx.textAlign = "center";
-    sctx.fillText(door.name, cxb, yb - bh - 18);
+  const slot = 46;
+  const span = Math.max(slot, CITIES.length * slot);
+  const scroll = (rot * 28) % span;
+  CITIES.forEach(function (city, i) {
+    let x = i * slot - scroll;
+    x = ((x % span) + span) % span;
+    if (x > w + 20) return;
+    const major = city.kind === "major";
+    const bh = major ? h * 0.30 : city.kind === "ruin" || city.kind === "camp" ? h * 0.12 : h * 0.20;
+    const bw = major ? 28 : 18;
+    const yb = ground + 6;
+    const marked = (townId === "hub" && city.name === "The Hub") || (townId === "squin" && city.name === "Squin") || (city.region && city.region.indexOf(zoneFocus) >= 0);
+    sctx.fillStyle = day > 0.15 ? "#6e5644" : "#2c241c";
+    sctx.fillRect(x, yb - bh, bw, bh);
+    sctx.fillStyle = factionInk(city.faction);
+    sctx.fillRect(x - 3, yb - bh - 7, bw + 6, 8);
+    if (day < 0.35 && major) {
+      sctx.fillStyle = "#f0c36a";
+      sctx.fillRect(x + 8, yb - bh * 0.55, 8, 12);
+    }
+    if (marked) {
+      sctx.strokeStyle = "#f2d48a";
+      sctx.lineWidth = 2;
+      sctx.strokeRect(x - 2, yb - bh - 8, bw + 4, bh + 10);
+    }
+    sctx.save();
+    sctx.translate(x + bw / 2, yb - bh - 12);
+    sctx.rotate(-0.5);
+    sctx.fillStyle = day > 0.15 ? "#1a140e" : "#f2d48a";
+    sctx.font = major ? "12px Georgia" : "10px Georgia";
+    sctx.textAlign = "left";
+    sctx.fillText(city.name, 0, 0);
+    sctx.restore();
   });
   sctx.textAlign = "left";
   const crowd = [
@@ -718,12 +723,8 @@ function drawStreet() {
     sctx.fillText(hold.faction || "faction not named", x, y - 6);
   });
   sctx.textAlign = "left";
-  if (zone) {
-    const names = holds.map(function (hold) { return hold.name + (hold.faction ? " (" + hold.faction + ")" : ""); }).join(", ");
-    document.getElementById("town-line").textContent = zone.name + " holds " + zone.count + ". " + names + ". The words are the region lines. They are not a pin, and they are not this street's doors.";
-  } else {
-    document.getElementById("town-line").textContent = town.line;
-  }
+  const focusLine = zone ? " " + zone.name + " is marked where a region line names it: " + holds.map(function (hold) { return hold.name; }).join(", ") + "." : "";
+  document.getElementById("town-line").textContent = CITIES.length + " cities from the index stand in the row. A major is taller. The roof is the faction. The row walks. It is the list, not a surveyed street." + focusLine;
 }
 requestAnimationFrame(drawGlobe);
 
@@ -808,6 +809,9 @@ indexQ.addEventListener("input", paintIndex);
 fetch("ratio.json").then(function (r) { return r.json(); }).then(function (data) {
   const mixes = data.rows.filter(function (row) { return row.kind === "mix" && row.pixels; });
   document.getElementById("ratio-law").textContent = data.law + " " + mixes.length + " colours carry a ratio. The rest of the land colours are the paper, because the page left the soil blank or one colour covers zones that do not share a figure.";
+});
+fetch("cities.json").then(function (r) { return r.json(); }).then(function (data) {
+  CITIES = data.cities || [];
 });
 fetch("contest.json").then(function (r) { return r.json(); }).then(function (data) {
   document.getElementById("contest-law").textContent = data.law;
