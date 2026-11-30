@@ -18,9 +18,9 @@
   h2 { font-size: 0.78rem; margin: 1rem 0 0.3rem; color: #8eb0c8; font-weight: normal; letter-spacing: 0.08em; text-transform: uppercase; }
   p { margin: 0.35rem 0 0.6rem; }
   button { display: block; width: 100%; text-align: left; margin: 0.3rem 0; padding: 0.4rem 0.5rem; background: #16202b; color: #e6d7c3; border: 1px solid #2c4158; font: inherit; cursor: pointer; }
-  #index-q, #beast-q { width: 100%; box-sizing: border-box; margin: 0.3rem 0; padding: 0.35rem; background: #0c1218; color: #e6d7c3; border: 1px solid #2c4158; font: inherit; }
-  #index-list, #beast-list { max-height: 18rem; overflow: auto; }
-  #index-list div, #beast-list div { margin: 0.2rem 0; }
+  #index-q, #beast-q, #weather-q { width: 100%; box-sizing: border-box; margin: 0.3rem 0; padding: 0.35rem; background: #0c1218; color: #e6d7c3; border: 1px solid #2c4158; font: inherit; }
+  #index-list, #beast-list, #weather-list { max-height: 18rem; overflow: auto; }
+  #index-list div, #beast-list div, #weather-list div { margin: 0.2rem 0; }
   #route { width: 100%; height: auto; background: #0c1218; border: 1px solid #2c4158; }
   button.on { border-color: #c4a574; }
   #orders { color: #d7e4ff; }
@@ -73,6 +73,11 @@
   <input id="beast-q" type="text" placeholder="Find a body, a beast, a plant, or debris" autocomplete="off">
   <p id="beast-count"></p>
   <div id="beast-list"></div>
+  <h2>Weather</h2>
+  <p>This walk saw solar flares in the Venge, and lightning in The Pits East. The wiki names four effects: Burning, Acid Rain, Dust Storms, and Gas. It does not name lightning. A particle file does not name its biome, so none of this is a pin.</p>
+  <input id="weather-q" type="text" placeholder="Find a sky, a storm, or a place" autocomplete="off">
+  <p id="weather-count"></p>
+  <div id="weather-list"></div>
   <h2>Compass</h2>
   <p>The north pole is the Great Desert. It is the polar expanse of Kenshi under the sun. North is the top of the plate. The yellow index 255,255,80 touches that edge, from the middle toward the east.</p>
   <p>The blue under the W is the sea. It meets the north edge and the west edge, and it stops before the south and the east. The south edge meets the east edge in The Pits and the Ashlands, green and purple, not in that blue.</p>
@@ -394,6 +399,42 @@ fetch("models.json").then(function (r) { return r.json(); }).then(function (mode
     beastRows.push({ text: "Glossary. " + kind + ". " + name });
   });
   paintBeasts();
+});
+const weatherList = document.getElementById("weather-list");
+const weatherCount = document.getElementById("weather-count");
+const weatherQ = document.getElementById("weather-q");
+let weatherRows = [];
+function paintWeather() {
+  const q = weatherQ.value.trim().toLowerCase();
+  const shown = weatherRows.filter(function (row) { return !q || row.text.toLowerCase().indexOf(q) >= 0; });
+  weatherList.textContent = "";
+  shown.forEach(function (row) {
+    const div = document.createElement("div");
+    div.textContent = row.text;
+    weatherList.appendChild(div);
+  });
+  weatherCount.textContent = shown.length + " shown of " + weatherRows.length + ".";
+}
+weatherQ.addEventListener("input", paintWeather);
+fetch("weather.json").then(function (r) { return r.json(); }).then(function (weather) {
+  weather.seen.forEach(function (s) {
+    weatherRows.push({ text: "Seen. " + s.where + ". " + s.what + " " + s.page });
+  });
+  weatherRows.push({ text: "Conflict. " + weather.conflict });
+  weather.effects.forEach(function (effect) {
+    effect.zones.forEach(function (zone) {
+      weatherRows.push({ text: "Effect. " + effect.name + ". " + zone + ". " + effect.does });
+    });
+  });
+  weather.sky.forEach(function (name) {
+    weatherRows.push({ text: "Sky. " + name });
+  });
+  Object.keys(weather.on_disk).forEach(function (kind) {
+    weather.on_disk[kind].forEach(function (name) {
+      weatherRows.push({ text: "On disk. " + kind + ". " + name });
+    });
+  });
+  paintWeather();
 });
 </script>
 </body>

@@ -1,0 +1,52 @@
+{
+  "when": "2026-11-30",
+  "license": "Effect names and the zone lists are from https://kenshi.wiki/weather-effects revision 91731, and the two season lines are from https://kenshi.wiki/venge revision 95993 and https://kenshi.wiki/the-pits-east revision 92510. CC BY-SA 3.0, Kenshi Wiki Fandom contributors. The articles are not copied. Particle names are file names on this install.",
+  "law": "A sighting is what this walk saw. A wiki line is the page. A particle file is on disk and does not name a biome. None of these is a pin on the plate.",
+  "seen": [
+    {
+      "where": "Venge",
+      "what": "Solar flares.",
+      "page": "The wiki names that effect Burning: moving rays, in daylight, listed only for Venge. The Venge season is called venge, and its lines are Desert-dust-swirls, Desert Calm hot 0.6, and Venge beams. Spawn-area Venge is 100,50,0. Surface The Rift is that colour and the colour page says the region is Venge."
+    },
+    {
+      "where": "The Pits East",
+      "what": "Lightning.",
+      "page": "The zone page names the season the pits and lists Acid Rain. The effects page also lists Dust Storms for The Pits East. It does not name lightning. Spawn-area The Pits East is 130,194,94."
+    }
+  ],
+  "conflict": "This walk saw lightning in The Pits East. The effects page does not name lightning. Both stay.",
+  "effects": [
+    {
+      "name": "Burning",
+      "does": "Cutting damage on an organic humanoid. The page says skeletons and animals are immune, and that a building stops it.",
+      "zones": ["Venge"]
+    },
+    {
+      "name": "Acid Rain",
+      "does": "Stun on organic parts. The page says hivers, skeletons, and animals are immune, and that acid ground and acid water are a different burn.",
+      "zones": ["Burning Forest, only during the acid forest season", "Darkfinger", "Deadlands", "Iron Valleys", "Howler Maze", "Sonorous Dark", "The Iron Trail", "The Pits", "The Pits East", "The Unwanted Zone", "Islands of None", "Northern Coast", "Leviathan Coast", "Royal Valley", "Greyshelf", "Cheaters Run", "Forbidden Isle", "Cannibal Plains", "Dreg", "Greenbeach", "Stormgap Coast", "Fishman Isle", "The Crags"]
+    },
+    {
+      "name": "Dust Storms",
+      "does": "Lowers melee and shooting while the storm is up. The page says skeletons and animals are immune.",
+      "zones": ["Border Zone", "Shun", "The Great Desert", "The Hook", "Stenn Desert", "Purple Sands", "Skinner's Roam", "The Crags", "The Pits", "The Pits East", "Burning Forest", "Shrieking Forest"]
+    },
+    {
+      "name": "Gas",
+      "does": "Stun to the chest. The page says the Black Desert clouds are small and black, and the Ashlands clouds are larger and white. Skeletons and animals are immune.",
+      "zones": ["The Black Desert", "Ashlands"]
+    }
+  ],
+  "sky": ["SkyX_Clouds", "SkyX_Fog", "SkyX_Fog2", "SkyX_VolClouds", "SkyX_Lightning", "SkyX_VolClouds_Lightning"],
+  "on_disk": {
+    "beams": ["SkyBeam", "kenshi_scorching_beam1", "kenshi_scorching_beam2_big", "kenshi_sunbeam_smoke1"],
+    "lightning": ["Lightning_Bolt", "kenshi_lightning_beam1", "kenshi_lightning_beam2"],
+    "rain": ["kenshi_rain1", "Kenshi_Rain_Basic01", "Kenshi_Heavy_Rain", "Kenshi_Heavy_Rain_red", "Kenshi_Rain_RED", "Kenshi_black_rain"],
+    "ash": ["kenshi_weather_ash1", "kenshi_weather_ash2", "kenshi_weather_ash3", "Ashland_MultiFlakes", "Ash_Flakez_Black"],
+    "dust": ["kenshi_weather_dust1", "kenshi_weather_dust_point1", "Permanent-dust-storm", "DesertCloudStorm", "kenshi_sandstorm_wall1", "Haboob_cloud", "Desert-dust-swirls", "Desert-Sand-Strings"],
+    "wind": ["kenshi_twister_dust1", "kenshi_twister_dust2", "Twister-Large", "True-TORNADO", "K-Tornado", "Local-swirl-devil", "Local-swirl-devil2"],
+    "fog_and_gas": ["fogislands", "islandfog", "Kenshi_Mist_Cloud", "Poison_Gas_White", "kenshi_choking_clouds1"],
+    "steam_and_ash_vents": ["steam-vent", "Kenshi_Rising_Steam", "SteamBlastfromGround", "Volc-small-steamers", "Volc-Pumper", "kenshi_volcano_smoke1"]
+  },
+  "not_opened": "SFX_Amb_Weather_Bank is the weather audio. It was not opened. Acid-burn is a small burn puff, not the rain. Blood, torches, foot splashes, and the Storm House meshes are not weather."
+}
