@@ -62,7 +62,7 @@
   <button type="button" id="b-lock">3. One rock. Does the large body stay while the sun walks?</button>
   <button type="button" id="b-fog">4. Fog Islands, then say which ground is the sea</button>
   <button type="button" id="b-guess">Guess layer: sun fixed, water on the far side</button>
-  <p>The remake path is in ludoSpring, folder blender. Blender 5.2.3 is on this desk. scene.blend holds the 34 animals and the 72 body meshes in one line. The blend stays local. ORC v0.9.0 is the replacement core. After the side window, the written phases are the camera mirror, the renderer taking the scene, and the full replacement. Those phases are not the running game.</p>
+  <p>The remake path is in ludoSpring, folder blender. Blender 5.2.3 is on this desk. life.blend stands the catalog on one ground: full bodies at one height, parts in their own rows. The first scene kept each mesh's own size, so one body hid the rest. The blend stays local. ORC v0.9.0 is the replacement core. After the side window, the written phases are the camera mirror, the renderer taking the scene, and the full replacement. Those phases are not the running game.</p>
   <p id="card">Stand still. Watch the large body and the sun. No page gives a degree. If the body stays and the sun moves, the lock is to the planet, the way the Moon is locked to Earth, and the water is not required to sit on a dark side.</p>
   <h2>Squads live</h2>
   <p>The board is reset to returnToShun, 24 April. That file has Rane in Nameless_2 and Hashish in Nameless_6, with Skins, Stork, Binn, Headshot, Stubs, Kang, Ruka, Oron, Voth, Zagan, and Senshi in the Nameless files. The reload is the one you are about to make.</p>
@@ -157,7 +157,8 @@ function paintPlate() {
   ink("water", map.width - 58, ly(0.54), 15);
   ink("S", lx(0.48), map.height - 22, 18);
   ink("water", lx(0.54), map.height - 22, 15);
-  document.getElementById("when").textContent = "One continent, water on all sides. The biome paint sits inside that sea. Inside the paint, the blue reaches the north and the west. The east and south edges of the paint are land colours. North stays the top.";
+  document.getElementById("when").textContent = "One continent, water on all sides. The biome paint sits inside that sea. Inside the paint, the blue reaches the north and the west. The east and south edges of the paint are land colours. North stays the top. The moving figures are catalog bodies on the land. They are not a spawn map.";
+  drawHerd();
 }
 
 let platePx = null;
@@ -171,6 +172,73 @@ plate.onload = function () {
   platePx = sctx.getImageData(0, 0, scratch.width, scratch.height).data;
 };
 plate.src = "human-plate.png";
+const HERD = [];
+const HERD_KINDS = ["person", "skeleton", "beast", "crab", "bird"];
+for (let i = 0; i < 18; i++) {
+  HERD.push({
+    u: (i * 0.37) % 1,
+    v: (i * 0.23) % 1,
+    du: (i % 2 ? 0.0011 : -0.0009) * (1 + (i % 3) * 0.3),
+    dv: (i % 3 ? 0.0006 : -0.0005),
+    kind: HERD_KINDS[i % HERD_KINDS.length],
+    ready: false
+  });
+}
+function landAt(u, v) {
+  if (u < 0.02 || u > 0.98 || v < 0.02 || v > 0.98) return false;
+  const rgb = samplePlate(u, v);
+  return !(Math.abs(rgb[0] - 24) < 18 && Math.abs(rgb[1] - 78) < 24 && Math.abs(rgb[2] - 140) < 28);
+}
+function drawHerd() {
+  if (!platePx) return;
+  const margin = 64;
+  const land = map.width - margin * 2;
+  HERD.forEach(function (walker) {
+    if (!walker.ready) {
+      for (let n = 0; n < 50 && !landAt(walker.u, walker.v); n++) {
+        walker.u = (walker.u + 0.061) % 1;
+        walker.v = (walker.v + 0.047) % 1;
+      }
+      walker.ready = landAt(walker.u, walker.v);
+    }
+    if (!walker.ready) return;
+    let nu = walker.u + walker.du;
+    let nv = walker.v + walker.dv;
+    if (!landAt(nu, walker.v)) walker.du = -walker.du;
+    if (!landAt(walker.u, nv)) walker.dv = -walker.dv;
+    walker.u = Math.max(0.02, Math.min(0.98, walker.u + walker.du));
+    walker.v = Math.max(0.02, Math.min(0.98, walker.v + walker.dv));
+    const x = margin + walker.u * land;
+    const y = margin + walker.v * land;
+    mctx.save();
+    mctx.translate(x, y);
+    mctx.fillStyle = "#1a140e";
+    mctx.strokeStyle = "#f2d48a";
+    mctx.lineWidth = 1;
+    if (walker.kind === "beast") {
+      mctx.fillRect(-12, -7, 24, 10);
+      mctx.strokeRect(-12, -7, 24, 10);
+    } else if (walker.kind === "crab") {
+      mctx.beginPath();
+      mctx.ellipse(0, 0, 11, 7, 0, 0, Math.PI * 2);
+      mctx.fill();
+      mctx.stroke();
+    } else if (walker.kind === "bird") {
+      mctx.beginPath();
+      mctx.moveTo(-9, 3);
+      mctx.lineTo(0, -9);
+      mctx.lineTo(9, 3);
+      mctx.fill();
+    } else {
+      mctx.fillStyle = walker.kind === "skeleton" ? "#e4dcc8" : "#1a140e";
+      mctx.fillRect(-3, -14, 6, 12);
+      mctx.beginPath();
+      mctx.arc(0, -17, 3.4, 0, Math.PI * 2);
+      mctx.fill();
+    }
+    mctx.restore();
+  });
+}
 function samplePlate(u, v) {
   if (!platePx) return [24, 78, 140];
   const w = plate.naturalWidth, h = plate.naturalHeight;
@@ -282,13 +350,14 @@ function drawGlobe() {
   gctx.fillStyle = "#e6d7c3";
   gctx.font = "13px Georgia";
   gctx.fillText("Kenshi", cx + R + 4, cy + 4);
+  paintPlate();
   drawStreet();
   if (!guessHold) rot += 0.006;
   requestAnimationFrame(drawGlobe);
 }
 const TOWNS = {
   hub: {
-    line: "The Hub. Authored doors: bar, Shinobi tower, one intact shack. Zones 20.32 and 20.33. The order along this street is the list. It is not a measured street, and it is not a pin.",
+    line: "The Hub. Authored doors: bar, Shinobi tower, one intact shack. Zones 20.32 and 20.33. The order along this street is the list. It is not a measured street, and it is not a pin. The figures are catalog bodies. They are not a headcount.",
     doors: [
       {name: "Bar", h: 0.48, wall: "#6e5644", roof: "#3a2a24"},
       {name: "Shinobi tower", h: 0.86, wall: "#4c4038", roof: "#241c18"},
@@ -296,7 +365,7 @@ const TOWNS = {
     ]
   },
   squin: {
-    line: "Squin. Authored doors: armour, two bars, general, police, travel gear, weapon shop. Zone 18.35. A narrow canyon. The order is the list, not a measured street.",
+    line: "Squin. Authored doors: armour, two bars, general, police, travel gear, weapon shop. Zone 18.35. A narrow canyon. The order is the list, not a measured street. The figures are catalog bodies. They are not a headcount.",
     doors: [
       {name: "Armour", h: 0.52, wall: "#6a5844", roof: "#322820"},
       {name: "Bar", h: 0.44, wall: "#7a5840", roof: "#3e2c22"},
@@ -355,15 +424,58 @@ function drawStreet() {
     sctx.fillText(door.name, cxb, yb - bh - 18);
   });
   sctx.textAlign = "left";
-  const pace = (Math.sin(rot * 2.2) + 1) / 2;
-  const wx = w * (0.22 + pace * 0.56);
-  const bob = Math.abs(Math.sin(rot * 6)) * 3;
-  const wy = ground - bob;
-  sctx.fillStyle = day > 0.15 ? "#1c1814" : "#e6d7c3";
-  sctx.fillRect(wx - 6, wy - 26, 12, 20);
-  sctx.beginPath();
-  sctx.arc(wx, wy - 32, 6, 0, Math.PI * 2);
-  sctx.fill();
+  const crowd = [
+    {kind: "person", phase: 0.1, speed: 0.09, depth: 1},
+    {kind: "skeleton", phase: 0.35, speed: -0.07, depth: 0.82},
+    {kind: "beast", phase: 0.55, speed: 0.05, depth: 0.7},
+    {kind: "crab", phase: 0.2, speed: -0.04, depth: 1},
+    {kind: "person", phase: 0.72, speed: 0.11, depth: 0.76},
+    {kind: "beast", phase: 0.88, speed: -0.06, depth: 0.64},
+    {kind: "bird", phase: 0.4, speed: 0.13, depth: 0.55}
+  ];
+  crowd.forEach(function (body) {
+    let t = (body.phase + rot * body.speed) % 1;
+    if (t < 0) t += 1;
+    const x = w * (0.08 + t * 0.84);
+    const y = ground - (1 - body.depth) * 18;
+    const step = Math.sin(rot * 9 + body.phase * 12);
+    sctx.save();
+    sctx.translate(x, y);
+    sctx.scale(body.depth * 1.7, body.depth * 1.7);
+    const ink = day > 0.15 ? "#1c1814" : "#e6d7c3";
+    if (body.kind === "beast") {
+      sctx.fillStyle = "#3a2e24";
+      sctx.fillRect(-16, -12, 32, 10);
+      sctx.fillRect(-12, -2, 4, 8 + step * 2);
+      sctx.fillRect(8, -2, 4, 8 - step * 2);
+      sctx.beginPath();
+      sctx.arc(14, -10, 5, 0, Math.PI * 2);
+      sctx.fill();
+    } else if (body.kind === "crab") {
+      sctx.fillStyle = "#8a3030";
+      sctx.beginPath();
+      sctx.ellipse(0, -6, 14, 8, 0, 0, Math.PI * 2);
+      sctx.fill();
+      sctx.fillRect(-16, -4, 6, 3);
+      sctx.fillRect(10, -4, 6, 3);
+    } else if (body.kind === "bird") {
+      sctx.fillStyle = ink;
+      sctx.beginPath();
+      sctx.moveTo(-10, 0);
+      sctx.lineTo(0, -8 - Math.abs(step) * 4);
+      sctx.lineTo(10, 0);
+      sctx.fill();
+    } else {
+      sctx.fillStyle = body.kind === "skeleton" ? "#d9d0c0" : ink;
+      sctx.fillRect(-5, -22, 10, 16);
+      sctx.fillRect(-5 + step * 3, -6, 3, 10);
+      sctx.fillRect(2 - step * 3, -6, 3, 10);
+      sctx.beginPath();
+      sctx.arc(0, -27, 5, 0, Math.PI * 2);
+      sctx.fill();
+    }
+    sctx.restore();
+  });
   document.getElementById("town-line").textContent = town.line;
 }
 requestAnimationFrame(drawGlobe);
