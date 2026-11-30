@@ -37,9 +37,9 @@
   </div>
 </figure>
 <figure id="astral">
-  <figcaption>Kenshi is a moon of Jupiter. The large body is Jupiter. Which moon is not chosen. The four great moons are the room. The pole leans with the orrery.</figcaption>
+  <figcaption>The choice is Callisto. Ganymede was the other candidate and was not taken. Jupiter is the large body. The game clock is not converted.</figcaption>
   <canvas id="globe" width="720" height="720"></canvas>
-  <div id="bar"><p>The lean on the glass is the orrery's Earth axis, 23.44°. Kenshi's own tilt is not measured. Jupiter's axis is 3.13°. Each path is an ellipse with the focus off the center. The glass opens the eccentricity by 22 so the oval can be seen. Io about 0.004, Europa 0.009, Ganymede 0.001, Callisto 0.007. Jupiter 0.048, from the orrery. The near point's direction is not measured, so the ovals share one line. Io about 1.8 days. Europa 3.6. Ganymede 7.2. Callisto 16.7. Earth days.</p></div>
+  <div id="bar"><p>Kenshi rides Callisto's path, the outer moon, about 16.7 Earth days. Ganymede, about 7.2, was the other candidate and was not taken. Io about 1.8. Europa 3.6. The ground file does not name the moon. The game clock is not converted. The lean on the glass is the orrery's Earth axis, 23.44°. Callisto's own tilt is not measured. Jupiter's axis is 3.13°.</p></div>
 </figure>
 <figure id="street">
   <figcaption>
@@ -441,6 +441,9 @@ function onEllipse(ang, a, e) {
 function drawGlobe() {
   const w = globe.width, h = globe.height;
   const cx = w * 0.5, cy = h * 0.46, R = Math.min(w, h) * 0.055;
+  const callA = w * 0.28, callE = shownE(0.0074);
+  const callP = onEllipse(rot, callA, callE);
+  const gx = cx + callP[0], gy = cy - callP[1];
   const cax = Math.cos(EARTH_AXIS), sax = Math.sin(EARTH_AXIS);
   const dec = Math.sin(rot) * EARTH_AXIS;
   const sunHour = rot + Math.PI;
@@ -453,7 +456,7 @@ function drawGlobe() {
     for (let px = 0; px < w; px++) {
       const i = (py * w + px) * 4;
       data[i] = 7; data[i + 1] = 11; data[i + 2] = 16; data[i + 3] = 255;
-      const x = px - cx, y = -(py - cy);
+      const x = px - gx, y = -(py - gy);
       if (x * x + y * y > R * R) continue;
       const z = Math.sqrt(Math.max(0, R * R - x * x - y * y));
       const nx = x * cax - y * sax;
@@ -473,13 +476,13 @@ function drawGlobe() {
   }
   gctx.putImageData(img, 0, 0);
   stars.forEach(function (s) {
-    const sx = s[0] * w - cx, sy = s[1] * h - cy;
+    const sx = s[0] * w - gx, sy = s[1] * h - gy;
     if (sx * sx + sy * sy < (R + 2) * (R + 2)) return;
     gctx.fillStyle = "rgba(230,224,212," + s[2] + ")";
     gctx.fillRect(s[0] * w, s[1] * h, 2, 2);
   });
-  function strokeOval(a, e, stroke) {
-    const ee = shownE(e);
+  function strokeOval(a, e, stroke, raw) {
+    const ee = raw ? e : shownE(e);
     gctx.beginPath();
     for (let s = 0; s <= 128; s++) {
       const p = onEllipse(s / 128 * Math.PI * 2, a, ee);
@@ -490,8 +493,8 @@ function drawGlobe() {
     gctx.lineWidth = 1.5;
     gctx.stroke();
   }
-  function onOval(ang, a, e, rad, fill, label) {
-    const p = onEllipse(ang, a, shownE(e));
+  function onOval(ang, a, e, rad, fill, label, raw) {
+    const p = onEllipse(ang, a, raw ? e : shownE(e));
     const bx = cx + p[0], by = cy - p[1];
     gctx.beginPath();
     gctx.arc(bx, by, rad, 0, Math.PI * 2);
@@ -502,45 +505,43 @@ function drawGlobe() {
     gctx.fillText(label, bx + rad + 4, by - rad);
     return [bx, by];
   }
-  const sunA = w * 0.32, sunE = 0.048498;
-  const planetA = w * 0.22, planetE = 0.048498;
-  strokeOval(sunA, sunE, "rgba(255,244,194,0.7)");
-  strokeOval(planetA, planetE, "rgba(196,164,116,0.8)");
-  [[w * 0.10, 0.0041], [w * 0.15, 0.0094], [w * 0.22, 0.0013], [w * 0.28, 0.0074]].forEach(function (ring) {
+  const sunA = w * 0.40, sunE = 0.12;
+  strokeOval(sunA, sunE, "rgba(255,244,194,0.55)", true);
+  [[w * 0.10, 0.0041], [w * 0.15, 0.0094], [w * 0.21, 0.0013], [callA, 0.0074]].forEach(function (ring) {
     strokeOval(ring[0], ring[1], "rgba(230,224,212,0.28)");
   });
   const sunAng = rot + Math.PI;
-  const jupAng = rot * 0.35 - 1.1;
-  const sunAt = onOval(sunAng, sunA, sunE, 11, "#fff4c2", "sun");
-  const jup = onOval(jupAng, planetA, planetE, 16, "#141c28", "");
-  const illum = (1 - Math.cos(jupAng - sunAng)) / 2;
+  const sunAt = onOval(sunAng, sunA, sunE, 11, "#fff4c2", "sun", true);
+  const illum = (1 - Math.cos(rot - sunAng)) / 2;
   gctx.save();
   gctx.beginPath();
-  gctx.arc(jup[0], jup[1], 16, 0, Math.PI * 2);
+  gctx.arc(cx, cy, 18, 0, Math.PI * 2);
+  gctx.fillStyle = "#141c28";
+  gctx.fill();
   gctx.clip();
-  const shift = (1 - illum) * 22;
-  const ldx = sunAt[0] - jup[0], ldy = sunAt[1] - jup[1];
+  const shift = (1 - illum) * 24;
+  const ldx = sunAt[0] - cx, ldy = sunAt[1] - cy;
   const litLen = Math.sqrt(ldx * ldx + ldy * ldy) || 1;
   gctx.beginPath();
-  gctx.arc(jup[0] + ldx / litLen * shift, jup[1] + ldy / litLen * shift, 16, 0, Math.PI * 2);
+  gctx.arc(cx + ldx / litLen * shift, cy + ldy / litLen * shift, 18, 0, Math.PI * 2);
   gctx.fillStyle = "#c5d4cf";
   gctx.fill();
   gctx.restore();
   gctx.fillStyle = "#e6d7c3";
   gctx.font = "14px Georgia";
-  gctx.fillText("Jupiter", jup[0] + 20, jup[1] - 16);
-  [[w * 0.10, 1.8, 0.0041, "Io"], [w * 0.15, 3.6, 0.0094, "Europa"], [w * 0.22, 7.2, 0.0013, "Ganymede"], [w * 0.28, 16.7, 0.0074, "Callisto"]].forEach(function (m) {
+  gctx.fillText("Jupiter", cx + 22, cy - 18);
+  [[w * 0.10, 1.8, 0.0041, "Io"], [w * 0.15, 3.6, 0.0094, "Europa"], [w * 0.21, 7.2, 0.0013, "Ganymede"]].forEach(function (m) {
     onOval(rot * (16.7 / m[1]), m[0], m[2], 4, "#d7e4ff", m[3]);
   });
   gctx.beginPath();
-  gctx.arc(cx, cy, R, 0, Math.PI * 2);
+  gctx.arc(gx, gy, R, 0, Math.PI * 2);
   gctx.strokeStyle = "#c4a574";
   gctx.lineWidth = 2;
   gctx.stroke();
-  const nX = cx + Math.sin(EARTH_AXIS) * R * 1.45;
-  const nY = cy - Math.cos(EARTH_AXIS) * R * 1.45;
-  const sX = cx - Math.sin(EARTH_AXIS) * R * 1.45;
-  const sY = cy + Math.cos(EARTH_AXIS) * R * 1.45;
+  const nX = gx + Math.sin(EARTH_AXIS) * R * 1.45;
+  const nY = gy - Math.cos(EARTH_AXIS) * R * 1.45;
+  const sX = gx - Math.sin(EARTH_AXIS) * R * 1.45;
+  const sY = gy + Math.cos(EARTH_AXIS) * R * 1.45;
   gctx.strokeStyle = "#f2d48a";
   gctx.lineWidth = 2;
   gctx.beginPath();
@@ -550,18 +551,18 @@ function drawGlobe() {
   gctx.strokeStyle = "rgba(242,212,138,0.45)";
   gctx.lineWidth = 1;
   gctx.beginPath();
-  gctx.moveTo(cx + Math.sin(JUPITER_AXIS) * R * 1.15, cy - Math.cos(JUPITER_AXIS) * R * 1.15);
-  gctx.lineTo(cx - Math.sin(JUPITER_AXIS) * R * 1.15, cy + Math.cos(JUPITER_AXIS) * R * 1.15);
+  gctx.moveTo(gx + Math.sin(JUPITER_AXIS) * R * 1.15, gy - Math.cos(JUPITER_AXIS) * R * 1.15);
+  gctx.lineTo(gx - Math.sin(JUPITER_AXIS) * R * 1.15, gy + Math.cos(JUPITER_AXIS) * R * 1.15);
   gctx.stroke();
   gctx.fillStyle = "#f2d48a";
   gctx.font = "14px Georgia";
   gctx.fillText("N", nX - 5, nY - 6);
   gctx.fillText("23.44°", nX + 12, nY + 4);
   gctx.font = "12px Georgia";
-  gctx.fillText("3.13°", cx + R + 8, cy - R * 0.15);
+  gctx.fillText("3.13°", gx + R + 8, gy - R * 0.15);
   gctx.fillStyle = "#e6d7c3";
   gctx.font = "13px Georgia";
-  gctx.fillText("Kenshi", cx + R + 4, cy + 16);
+  gctx.fillText("Callisto", gx + R + 4, gy + 16);
   paintPlate();
   drawStreet();
   if (!guessHold) rot += 0.006;

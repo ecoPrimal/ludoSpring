@@ -30,9 +30,9 @@
     "scale": "About 29.5 Earth days from new to new."
   },
   "jupiter_decision": {
-    "reading": "Kenshi is a moon of Jupiter. The large body in the sky, the mesh named planet01, is Jupiter under this decision. Which moon is not chosen.",
-    "room": "The four great moons are the space. Io about 1.8 Earth days, Europa about 3.6, Ganymede about 7.2, Callisto about 16.7. A locked moon's sun-cycle is its orbit, so the day can be any of those. Jupiter from a close moon fills much more sky than Earth does from the Moon.",
-    "not_measured": "The ground file does not call Kenshi a moon. No Kenshi distance to Jupiter was measured. The game clock was not converted."
+    "reading": "The choice is Callisto. Ganymede was the other candidate and was not taken. Io and Europa are not the choice. The large body in the sky, the mesh named planet01, is Jupiter.",
+    "room": "Callisto is the outer moon, about 16.7 Earth days. Ganymede is about 7.2, Europa about 3.6, Io about 1.8. A locked moon's sun-cycle is its orbit. The game clock was not converted to 16.7.",
+    "not_measured": "The ground file does not call Kenshi a moon. No Kenshi distance to Jupiter was measured. The choice is not that measurement."
   },
   "not_eaten": [
     "A name or coordinate for any single star inside SkyX_Starfield.dds.",
