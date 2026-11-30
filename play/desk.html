@@ -48,11 +48,12 @@
   <p>Skins and Stork from the first save. Ruka, Kang, Oron, and Voth join at the swamp rendezvous. Hashish joins on the road south and is alive through the return to Shun. The frames on the desk now say Hashish has died from blood loss. That death is not in the April files.</p>
   <p>The sky in those frames: a large blue-green body, a smaller pale body, and a smaller intense sun beside the large one. The large mesh is planet01. An eclipse here is that sun moving behind the large body. These pictures still show them apart.</p>
   <h2>Next journeys</h2>
-  <button type="button" id="b-inward">1. Inward. The 437 cells the circuit did not write</button>
+  <button type="button" id="b-inward">1. Arches across the continent. Paint every cell the company enters</button>
   <button type="button" id="b-venge">2. The Venge by day, then by night, with this company</button>
   <button type="button" id="b-lock">3. One rock. Does the large body stay while the sun walks?</button>
   <button type="button" id="b-fog">4. Fog Islands, then say which ground is the sea</button>
   <button type="button" id="b-guess">Guess layer: sun fixed, water on the far side</button>
+  <p>The mesh catalog is names. A remake runs ogre_to_obj, then Blender. The scripts blender_full_scene, blender_inject_creatures, and blender_snowglobe are in the engine folder. Blender is not on this desk yet. ORC v0.9.0 is the replacement core. After the side window, the written phases are the camera mirror, the renderer taking the scene, and the full replacement. Those phases are not the running game.</p>
   <p id="card">Stand still. Watch the large body and the sun. No page gives a degree. If the body stays and the sun moves, the lock is to the planet, the way the Moon is locked to Earth, and the water is not required to sit on a dark side.</p>
   <h2>Squads live</h2>
   <p>The board is reset to returnToShun, 24 April. That file has Rane in Nameless_2 and Hashish in Nameless_6, with Skins, Stork, Binn, Headshot, Stubs, Kang, Ruka, Oron, Voth, Zagan, and Senshi in the Nameless files. The reload is the one you are about to make.</p>
@@ -89,7 +90,7 @@
 </aside>
 <script>
 const TEXTS = {
-  inward: "437 cells are still only the install. The circuit reached every edge of the zone index and left the inside unwritten. From the restored company, walk into a cell this save has not written. Stop and name the ground. That cell is not a pin until it is surveyed.",
+  inward: "The next walks are arches. Each arch crosses the continent and comes back. A cell is painted when this company enters it and names the ground. 264 cells are opened and not yet painted on the plate. 437 are still only the install. The paint is the whole continent. A wiki square is still not a zone number.",
   lock: "Stand on one rock. Watch the large body and the sun. Earth spins, so it is not locked, and its tides are the water moving under the Moon. The Moon is the locked body: one face toward Earth, and it still has day and night. If Kenshi matches that, planet01 stays put and the sun still walks. No page gives the angle in degrees. The frames already show the sun here and the sun gone.",
   venge: "The scout saw the flares. This company has not stood the day and the night. The wiki colour for the Venge is The Rift, 100,50,0. Those squares are not zone numbers, so there is still no pin. Go in daylight, then stay for night.",
   fog: "Index green 0,255,0 is the sea and also Dreg and the Fog Islands. The scout did not leave a note of which green was the sea. Stand in the islands, then in the open sea, and say which ground you are on.",
@@ -299,7 +300,7 @@ document.getElementById("b-hub").addEventListener("click", function () { show("h
 document.getElementById("b-squin").addEventListener("click", function () { show("squin"); });
 document.getElementById("b-order").addEventListener("click", function () {
   const line = document.createElement("div");
-  const name = ({ inward: "the unopened interior", lock: "the sky watch", venge: "the Venge, day then night", fog: "the Fog Islands, then the sea", guess: "the guess only, the body stays" })[focus] || "a written town, still not a pin";
+  const name = ({ inward: "the next arch, and the cells it paints", lock: "the sky watch", venge: "the Venge, day then night", fog: "the Fog Islands, then the sea", guess: "the guess only, the body stays" })[focus] || "a written town, still not a pin";
   line.textContent = "The restored company ordered toward " + name + ". The body has not moved.";
   document.getElementById("orders").prepend(line);
 });

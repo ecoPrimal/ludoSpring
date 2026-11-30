@@ -10,10 +10,10 @@
   ],
   "bounties": [
     {
-      "id": "inward",
-      "title": "Leave the rim and enter the unopened cells",
-      "why": "437 cells are still only the install. The circuit reached every edge of the zone index and did not fill the inside.",
-      "play": "From the restored company, walk into a cell this save has not written. Stop and name the ground."
+      "id": "arches",
+      "title": "Explore the continent in arches and paint all of it",
+      "why": "The circuit is the rim. The next walks are arches across the land. A cell is painted when this company enters it and names the ground. 264 cells are opened and not painted on the plate. 437 are still only the install.",
+      "play": "Walk an arch. Come back. Name the ground. That name joins the plate. The unwalked cells stay blank until an arch reaches them."
     },
     {
       "id": "the-venge",
