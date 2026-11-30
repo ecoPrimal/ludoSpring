@@ -5,15 +5,16 @@
 <title>Kenshi desk</title>
 <style>
   html, body { margin: 0; height: 100%; background: #0c1218; color: #e6d7c3; font: 15px/1.4 Georgia, serif; }
-  body { display: grid; grid-template-columns: 1fr 1fr 20rem; height: 100vh; }
+  body { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr minmax(11rem, 32vh); height: 100vh; }
   figure { margin: 0; min-width: 0; display: grid; grid-template-rows: auto 1fr auto; }
-  figcaption { padding: 0.7rem 0.9rem 0; color: #c4a574; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.78rem; }
+  figcaption { padding: 0.55rem 0.8rem 0; color: #c4a574; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.74rem; }
+  figcaption .choice { display: inline-block; width: auto; margin: 0 0.25rem; padding: 0.15rem 0.45rem; text-transform: none; letter-spacing: 0; }
   canvas { width: 100%; height: 100%; image-rendering: auto; }
   #plate canvas { image-rendering: pixelated; }
   #bar { padding: 0.4rem 0.9rem 0.8rem; }
   label { display: block; color: #c4a574; font-size: 0.8rem; }
   input[type=range] { width: 100%; }
-  aside { overflow: auto; padding: 0.8rem 1rem 2rem; border-left: 1px solid #243044; }
+  aside { grid-column: 1 / -1; overflow: auto; padding: 0.6rem 1rem 1.2rem; border-top: 1px solid #243044; }
   h1 { font-size: 1.3rem; font-weight: normal; margin: 0.2rem 0; }
   h2 { font-size: 0.78rem; margin: 1rem 0 0.3rem; color: #8eb0c8; font-weight: normal; letter-spacing: 0.08em; text-transform: uppercase; }
   p { margin: 0.35rem 0 0.6rem; }
@@ -38,7 +39,15 @@
 <figure id="astral">
   <figcaption>Kenshi is a moon of Jupiter. The large body is Jupiter. Which moon is not chosen. The four great moons are the room.</figcaption>
   <canvas id="globe" width="720" height="720"></canvas>
-  <div id="bar"></div>
+  <div id="bar"><p>Io about 1.8 days. Europa 3.6. Ganymede 7.2. Callisto 16.7. Earth days.</p></div>
+</figure>
+<figure id="street">
+  <figcaption>
+    <button type="button" id="town-hub" class="choice">The Hub</button>
+    <button type="button" id="town-squin" class="choice">Squin</button>
+  </figcaption>
+  <canvas id="town" width="960" height="640"></canvas>
+  <div id="bar"><p id="town-line"></p></div>
 </figure>
 <aside>
   <h1>Circuit</h1>
@@ -273,12 +282,89 @@ function drawGlobe() {
   gctx.fillStyle = "#e6d7c3";
   gctx.font = "13px Georgia";
   gctx.fillText("Kenshi", cx + R + 4, cy + 4);
-  gctx.fillStyle = "#9bb7c9";
-  gctx.font = "13px Georgia";
-  gctx.fillText("A moon of Jupiter. The large body is Jupiter. Which of the four is open.", 12, h - 34);
-  gctx.fillText("Io about 1.8 days · Europa 3.6 · Ganymede 7.2 · Callisto 16.7. Earth days.", 12, h - 16);
+  drawStreet();
   if (!guessHold) rot += 0.006;
   requestAnimationFrame(drawGlobe);
+}
+const TOWNS = {
+  hub: {
+    line: "The Hub. Authored doors: bar, Shinobi tower, one intact shack. Zones 20.32 and 20.33. The order along this street is the list. It is not a measured street, and it is not a pin.",
+    doors: [
+      {name: "Bar", h: 0.48, wall: "#6e5644", roof: "#3a2a24"},
+      {name: "Shinobi tower", h: 0.86, wall: "#4c4038", roof: "#241c18"},
+      {name: "Shack", h: 0.32, wall: "#8c6c48", roof: "#5a4632"}
+    ]
+  },
+  squin: {
+    line: "Squin. Authored doors: armour, two bars, general, police, travel gear, weapon shop. Zone 18.35. A narrow canyon. The order is the list, not a measured street.",
+    doors: [
+      {name: "Armour", h: 0.52, wall: "#6a5844", roof: "#322820"},
+      {name: "Bar", h: 0.44, wall: "#7a5840", roof: "#3e2c22"},
+      {name: "Bar", h: 0.42, wall: "#6e4e3a", roof: "#34241c"},
+      {name: "General", h: 0.5, wall: "#5c5248", roof: "#2c2824"},
+      {name: "Police", h: 0.58, wall: "#5a4036", roof: "#261c18"},
+      {name: "Travel gear", h: 0.4, wall: "#6e5c46", roof: "#3a3024"},
+      {name: "Weapon shop", h: 0.5, wall: "#4a4038", roof: "#221e1a"}
+    ]
+  }
+};
+let townId = "hub";
+const street = document.getElementById("town");
+const sctx = street.getContext("2d");
+function drawStreet() {
+  const town = TOWNS[townId];
+  const w = street.width, h = street.height;
+  const day = Math.max(0, Math.cos(rot));
+  const sky = sctx.createLinearGradient(0, 0, 0, h * 0.62);
+  if (day > 0.15) {
+    sky.addColorStop(0, day > 0.55 ? "#8ec4e4" : "#c47a4a");
+    sky.addColorStop(1, day > 0.55 ? "#e7d4b2" : "#6a4030");
+  } else {
+    sky.addColorStop(0, "#070b14");
+    sky.addColorStop(1, "#1c2838");
+  }
+  sctx.fillStyle = sky;
+  sctx.fillRect(0, 0, w, h);
+  if (day <= 0.15) {
+    stars.forEach(function (s) {
+      sctx.fillStyle = "rgba(230,224,212," + s[2] + ")";
+      sctx.fillRect((s[0] * w) % w, (s[1] * h * 0.5) % (h * 0.5), 2, 2);
+    });
+  }
+  const ground = h * 0.64;
+  sctx.fillStyle = day > 0.15 ? "#b08960" : "#2a241c";
+  sctx.fillRect(0, ground, w, h - ground);
+  sctx.fillStyle = day > 0.15 ? "#6e563c" : "#1a1612";
+  sctx.fillRect(w * 0.18, ground, w * 0.64, h - ground);
+  const doors = town.doors;
+  const gap = w / (doors.length + 1);
+  doors.forEach(function (door, i) {
+    const cxb = gap * (i + 1);
+    const bh = Math.min(h * 0.42, door.h * h * 0.5);
+    const bw = Math.min(gap * 0.72, 110);
+    const yb = ground + 8;
+    sctx.fillStyle = door.wall;
+    sctx.fillRect(cxb - bw / 2, yb - bh, bw, bh);
+    sctx.fillStyle = door.roof;
+    sctx.fillRect(cxb - bw * 0.56, yb - bh - 10, bw * 1.12, 12);
+    sctx.fillStyle = day < 0.35 ? "#f0c36a" : "#241e18";
+    sctx.fillRect(cxb - bw * 0.16, yb - bh * 0.55, bw * 0.32, bh * 0.42);
+    sctx.fillStyle = "#1a140e";
+    sctx.font = "15px Georgia";
+    sctx.textAlign = "center";
+    sctx.fillText(door.name, cxb, yb - bh - 18);
+  });
+  sctx.textAlign = "left";
+  const pace = (Math.sin(rot * 2.2) + 1) / 2;
+  const wx = w * (0.22 + pace * 0.56);
+  const bob = Math.abs(Math.sin(rot * 6)) * 3;
+  const wy = ground - bob;
+  sctx.fillStyle = day > 0.15 ? "#1c1814" : "#e6d7c3";
+  sctx.fillRect(wx - 6, wy - 26, 12, 20);
+  sctx.beginPath();
+  sctx.arc(wx, wy - 32, 6, 0, Math.PI * 2);
+  sctx.fill();
+  document.getElementById("town-line").textContent = town.line;
 }
 requestAnimationFrame(drawGlobe);
 
@@ -298,6 +384,14 @@ document.getElementById("b-fog").addEventListener("click", function () { show("f
 document.getElementById("b-guess").addEventListener("click", function () { guessHold = true; show("guess"); });
 document.getElementById("b-hub").addEventListener("click", function () { show("hub"); });
 document.getElementById("b-squin").addEventListener("click", function () { show("squin"); });
+function pickTown(id) {
+  townId = id;
+  document.getElementById("town-hub").classList.toggle("on", id === "hub");
+  document.getElementById("town-squin").classList.toggle("on", id === "squin");
+}
+document.getElementById("town-hub").addEventListener("click", function () { pickTown("hub"); });
+document.getElementById("town-squin").addEventListener("click", function () { pickTown("squin"); });
+pickTown("hub");
 document.getElementById("b-order").addEventListener("click", function () {
   const line = document.createElement("div");
   const name = ({ inward: "the next arch, and the cells it paints", lock: "the sky watch", venge: "the Venge, day then night", fog: "the Fog Islands, then the sea", guess: "the guess only, the body stays" })[focus] || "a written town, still not a pin";
