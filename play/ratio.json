@@ -1,0 +1,1767 @@
+{
+  "when": "2026-11-30",
+  "license": "CC BY-SA 3.0, Kenshi Wiki Fandom contributors. Soil figures are from https://kenshi.wiki/environment revision 86829. The heat figure is the Venge season line on https://kenshi.wiki/venge revision 95993. The articles are not copied.",
+  "law": "Four inks. Red is heat. Blue is water. Green is foliage. Beige is arid ground. A pixel is those figures as a ratio, so the colour says what the page says is there. The sea is blue because it is the sea. On land, blue is the page's swamp column, the water on the ground, and that same column is also foliage, so a swamp is green and blue. Green is the page's green column plus that swamp column. Beige is the arid column. Red is only the Venge season line, hot 0.6. Groundwater is a well floor that changes with elevation, so it is not painted. A dash on the page is not a zero. Where one colour covers zones that do not share a figure, the paper shows.",
+  "inks": {
+    "red": {
+      "rgb": [
+        176,
+        48,
+        36
+      ],
+      "means": "heat"
+    },
+    "blue": {
+      "rgb": [
+        48,
+        118,
+        176
+      ],
+      "sea": [
+        24,
+        78,
+        140
+      ],
+      "means": "water"
+    },
+    "green": {
+      "rgb": [
+        42,
+        124,
+        62
+      ],
+      "means": "foliage"
+    },
+    "beige": {
+      "rgb": [
+        214,
+        198,
+        164
+      ],
+      "means": "arid ground, and also the paper where the page gave no shared figure"
+    }
+  },
+  "sea_pixels": 176205,
+  "unmatched_pixels": 0,
+  "rows": [
+    {
+      "name": "Akakus",
+      "index": [
+        0,
+        100,
+        50
+      ],
+      "region": "Skimsands",
+      "zones": [
+        "Skimsands"
+      ],
+      "kind": "mix",
+      "arid": 100,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 12879
+    },
+    {
+      "name": "Akakus Desert Neighbour",
+      "index": [
+        150,
+        200,
+        50
+      ],
+      "region": "Between Great Desert and Heng, northwest from Heng",
+      "zones": [
+        "The Great Desert",
+        "Heng"
+      ],
+      "kind": "mix",
+      "arid": 100,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 4909
+    },
+    {
+      "name": "Ancient Hills",
+      "index": [
+        0,
+        210,
+        190
+      ],
+      "region": "Grey Desert",
+      "zones": [
+        "Grey Desert"
+      ],
+      "kind": "mix",
+      "arid": 50,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 4802
+    },
+    {
+      "name": "Ancient Ruins",
+      "index": [
+        0,
+        50,
+        0
+      ],
+      "region": "Inside Venge, the two small dark spots",
+      "zones": [
+        "Venge"
+      ],
+      "kind": "mix",
+      "arid": 100,
+      "green": 10,
+      "swamp": null,
+      "heat": 0.6,
+      "ink": [
+        190,
+        141,
+        113
+      ],
+      "pixels": 778
+    },
+    {
+      "name": "Artery",
+      "index": [
+        0,
+        255,
+        255
+      ],
+      "region": "Vain",
+      "zones": [
+        "Vain"
+      ],
+      "kind": "mix",
+      "arid": 50,
+      "green": 50,
+      "swamp": 20,
+      "heat": null,
+      "ink": [
+        104,
+        150,
+        115
+      ],
+      "pixels": 27383
+    },
+    {
+      "name": "Ashlands",
+      "index": [
+        100,
+        0,
+        100
+      ],
+      "region": "Ashlands",
+      "zones": [
+        "Ashlands"
+      ],
+      "kind": "blank",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 39489
+    },
+    {
+      "name": "Asp Gulch",
+      "index": [
+        200,
+        180,
+        110
+      ],
+      "region": "Stobe's Garden, Greenbeach, The Crags",
+      "zones": [
+        "Stobe's Garden",
+        "Greenbeach",
+        "The Crags"
+      ],
+      "kind": "split",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 46869
+    },
+    {
+      "name": "Barkworm Mountains",
+      "index": [
+        155,
+        40,
+        80
+      ],
+      "region": "Does not seem to be in use",
+      "zones": [],
+      "kind": "no-zone",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 0
+    },
+    {
+      "name": "Batholith",
+      "index": [
+        50,
+        50,
+        50
+      ],
+      "region": "Stobe's Gamble, volcanoes",
+      "zones": [
+        "Stobe's Gamble"
+      ],
+      "kind": "blank",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 9116
+    },
+    {
+      "name": "Big Pit",
+      "index": [
+        190,
+        140,
+        0
+      ],
+      "region": "Does not seem to be in use",
+      "zones": [],
+      "kind": "no-zone",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 0
+    },
+    {
+      "name": "Blister",
+      "index": [
+        230,
+        250,
+        170
+      ],
+      "region": "The Hidden Forest, Wend, south Northern Coast and Storm Gap, Forbidden Isle",
+      "zones": [
+        "Forbidden Isle",
+        "Northern Coast",
+        "Hidden Forest",
+        "Wend"
+      ],
+      "kind": "split",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 35958
+    },
+    {
+      "name": "Blister Cliffs",
+      "index": [
+        70,
+        210,
+        140
+      ],
+      "region": "Arm of Okran, Rebirth",
+      "zones": [
+        "Arm of Okran",
+        "Rebirth"
+      ],
+      "kind": "split",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 8539
+    },
+    {
+      "name": "Blister Sands",
+      "index": [
+        255,
+        180,
+        120
+      ],
+      "region": "Okran's Valley",
+      "zones": [
+        "Okran's Valley"
+      ],
+      "kind": "mix",
+      "arid": 100,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 3826
+    },
+    {
+      "name": "BoneYard",
+      "index": [
+        125,
+        100,
+        0
+      ],
+      "region": "Bonefields, inside the Swamp",
+      "zones": [
+        "Bonefields",
+        "The Swamp"
+      ],
+      "kind": "split",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 31479
+    },
+    {
+      "name": "Boneyard Pyraminds",
+      "index": [
+        255,
+        160,
+        0
+      ],
+      "region": "Southeast Bonefields",
+      "zones": [
+        "Bonefields"
+      ],
+      "kind": "mix",
+      "arid": 100,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 5571
+    },
+    {
+      "name": "Canyonland FlatTop",
+      "index": [
+        64,
+        64,
+        46
+      ],
+      "region": "Stenn Desert",
+      "zones": [
+        "Stenn Desert"
+      ],
+      "kind": "mix",
+      "arid": 100,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 12154
+    },
+    {
+      "name": "Canyonlands",
+      "index": [
+        255,
+        0,
+        0
+      ],
+      "region": "Spider Plains, Shun, The Hook, South Wetlands",
+      "zones": [
+        "South Wetlands",
+        "Spider Plains",
+        "The Hook",
+        "Shun"
+      ],
+      "kind": "split",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 55288
+    },
+    {
+      "name": "Canyonlands Crater",
+      "index": [
+        0,
+        0,
+        255
+      ],
+      "region": "The Creater, Shun, The Hook",
+      "zones": [
+        "The Hook",
+        "Shun"
+      ],
+      "kind": "mix",
+      "arid": 100,
+      "green": 10,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        198,
+        191,
+        155
+      ],
+      "pixels": 16692
+    },
+    {
+      "name": "Cinder Ridge",
+      "index": [
+        50,
+        50,
+        100
+      ],
+      "region": "The Iron Trail",
+      "zones": [
+        "The Iron Trail"
+      ],
+      "kind": "mix",
+      "arid": 50,
+      "green": 100,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        99,
+        149,
+        96
+      ],
+      "pixels": 16167
+    },
+    {
+      "name": "Dark Finger",
+      "index": [
+        130,
+        20,
+        0
+      ],
+      "region": "Darkfinger, Spine Canyon, Fishman Island",
+      "zones": [
+        "Fishman Island",
+        "Spine Canyon",
+        "Darkfinger"
+      ],
+      "kind": "split",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 3126
+    },
+    {
+      "name": "Dark Finger NT",
+      "index": [
+        120,
+        30,
+        10
+      ],
+      "region": "Does not seem to be in use",
+      "zones": [],
+      "kind": "no-zone",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 27506
+    },
+    {
+      "name": "Deadmen's Fingers",
+      "index": [
+        200,
+        50,
+        200
+      ],
+      "region": "Does not seem to be in use",
+      "zones": [],
+      "kind": "no-zone",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 0
+    },
+    {
+      "name": "Desert",
+      "index": [
+        255,
+        255,
+        80
+      ],
+      "region": "The Great Desert and The Eye",
+      "zones": [
+        "The Great Desert",
+        "The Eye"
+      ],
+      "kind": "mix",
+      "arid": 100,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 103577
+    },
+    {
+      "name": "desert",
+      "index": [
+        255,
+        255,
+        0
+      ],
+      "region": "Does not seem to be in use",
+      "zones": [],
+      "kind": "no-zone",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 0
+    },
+    {
+      "name": "Desert Maze",
+      "index": [
+        255,
+        130,
+        130
+      ],
+      "region": "Coastal north of Heng and Howler Maze",
+      "zones": [
+        "Howler Maze",
+        "Heng"
+      ],
+      "kind": "split",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 7964
+    },
+    {
+      "name": "DesertMountains",
+      "index": [
+        200,
+        100,
+        0
+      ],
+      "region": "Sonorous Dark",
+      "zones": [
+        "Sonorous Dark"
+      ],
+      "kind": "blank",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 11480
+    },
+    {
+      "name": "Dessica",
+      "index": [
+        60,
+        32,
+        24
+      ],
+      "region": "Northwest Sinkuun, Heng",
+      "zones": [
+        "Sinkuun",
+        "Heng"
+      ],
+      "kind": "split",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 11174
+    },
+    {
+      "name": "Dry Edge",
+      "index": [
+        110,
+        90,
+        80
+      ],
+      "region": "Does not seem to be in use",
+      "zones": [],
+      "kind": "no-zone",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 0
+    },
+    {
+      "name": "EMPTY",
+      "index": [
+        170,
+        47,
+        46
+      ],
+      "region": "Does not seem to be in use",
+      "zones": [],
+      "kind": "no-zone",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 0
+    },
+    {
+      "name": "Flintcanyon Tarpits",
+      "index": [
+        175,
+        0,
+        125
+      ],
+      "region": "Inside The Pits, inside The Pits East",
+      "zones": [
+        "The Pits East",
+        "The Pits"
+      ],
+      "kind": "blank",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 4674
+    },
+    {
+      "name": "Floodwastes",
+      "index": [
+        90,
+        180,
+        255
+      ],
+      "region": "Floodlands",
+      "zones": [
+        "Floodlands"
+      ],
+      "kind": "blank",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 9273
+    },
+    {
+      "name": "ForestLand",
+      "index": [
+        130,
+        160,
+        100
+      ],
+      "region": "The Burning Forest and Shrieking Forest",
+      "zones": [
+        "The Shrieking Forest",
+        "Burning Forest"
+      ],
+      "kind": "split",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 11425
+    },
+    {
+      "name": "Four Ways",
+      "index": [
+        255,
+        100,
+        255
+      ],
+      "region": "Does not seem to be in use",
+      "zones": [],
+      "kind": "no-zone",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 0
+    },
+    {
+      "name": "Green Edge-Desert Pools",
+      "index": [
+        125,
+        100,
+        80
+      ],
+      "region": "Shem",
+      "zones": [
+        "Shem"
+      ],
+      "kind": "mix",
+      "arid": 100,
+      "green": 10,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        198,
+        191,
+        155
+      ],
+      "pixels": 5151
+    },
+    {
+      "name": "Hard Shoulder",
+      "index": [
+        195,
+        195,
+        195
+      ],
+      "region": "Cannibal Plains",
+      "zones": [
+        "Cannibal Plains"
+      ],
+      "kind": "mix",
+      "arid": 50,
+      "green": 100,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        99,
+        149,
+        96
+      ],
+      "pixels": 6059
+    },
+    {
+      "name": "Hard Shoulder copy",
+      "index": [
+        196,
+        196,
+        196
+      ],
+      "region": "Does not seem to be in use",
+      "zones": [],
+      "kind": "no-zone",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 0
+    },
+    {
+      "name": "Head",
+      "index": [
+        150,
+        150,
+        50
+      ],
+      "region": "Does not seem to be in use",
+      "zones": [],
+      "kind": "no-zone",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 0
+    },
+    {
+      "name": "Hellish",
+      "index": [
+        32,
+        64,
+        128
+      ],
+      "region": "Arach",
+      "zones": [
+        "Arach"
+      ],
+      "kind": "blank",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 11539
+    },
+    {
+      "name": "Hoodoo Badland",
+      "index": [
+        0,
+        30,
+        140
+      ],
+      "region": "Sinkuun, Bast, Northern Coast",
+      "zones": [
+        "Northern Coast",
+        "Sinkuun",
+        "Bast"
+      ],
+      "kind": "split",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 6342
+    },
+    {
+      "name": "Howler Maze",
+      "index": [
+        255,
+        80,
+        45
+      ],
+      "region": "Howler Maze, Heng",
+      "zones": [
+        "Howler Maze",
+        "Heng"
+      ],
+      "kind": "split",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 10740
+    },
+    {
+      "name": "Hunter's Sight",
+      "index": [
+        110,
+        100,
+        130
+      ],
+      "region": "Does not seem to be in use",
+      "zones": [],
+      "kind": "no-zone",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 0
+    },
+    {
+      "name": "Infested Canyon",
+      "index": [
+        160,
+        180,
+        60
+      ],
+      "region": "Does not seem to be in use",
+      "zones": [],
+      "kind": "no-zone",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 0
+    },
+    {
+      "name": "Kenshi Bowl",
+      "index": [
+        128,
+        0,
+        255
+      ],
+      "region": "None and Greyshelf, Royal Valley",
+      "zones": [
+        "Royal Valley",
+        "Greyshelf",
+        "NONE"
+      ],
+      "kind": "split",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 53092
+    },
+    {
+      "name": "Mafic Enclaves",
+      "index": [
+        0,
+        255,
+        0
+      ],
+      "region": "Dreg, Fog Islands, and the sea west and south except square 7,7",
+      "zones": [
+        "Fog Islands",
+        "Dreg"
+      ],
+      "kind": "split",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 56
+    },
+    {
+      "name": "Mudpool Lands",
+      "index": [
+        100,
+        100,
+        0
+      ],
+      "region": "Does not seem to be in use",
+      "zones": [],
+      "kind": "no-zone",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 0
+    },
+    {
+      "name": "Northern Flats",
+      "index": [
+        190,
+        100,
+        80
+      ],
+      "region": "Does not seem to be in use",
+      "zones": [],
+      "kind": "no-zone",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 0
+    },
+    {
+      "name": "Northern Towers",
+      "index": [
+        255,
+        0,
+        180
+      ],
+      "region": "Leviathan Coast",
+      "zones": [
+        "Leviathan Coast"
+      ],
+      "kind": "mix",
+      "arid": 50,
+      "green": 100,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        99,
+        149,
+        96
+      ],
+      "pixels": 16152
+    },
+    {
+      "name": "Okran's Pride",
+      "index": [
+        120,
+        100,
+        85
+      ],
+      "region": "Okran's Pride",
+      "zones": [
+        "Okran's Pride"
+      ],
+      "kind": "mix",
+      "arid": null,
+      "green": 100,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        42,
+        124,
+        62
+      ],
+      "pixels": 3758
+    },
+    {
+      "name": "Old Beach",
+      "index": [
+        0,
+        152,
+        255
+      ],
+      "region": "Purple Sands",
+      "zones": [
+        "Purple Sands"
+      ],
+      "kind": "blank",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 2405
+    },
+    {
+      "name": "Old Pits",
+      "index": [
+        150,
+        100,
+        200
+      ],
+      "region": "The Unwanted Zone",
+      "zones": [
+        "The Unwanted Zone"
+      ],
+      "kind": "mix",
+      "arid": null,
+      "green": 100,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        42,
+        124,
+        62
+      ],
+      "pixels": 4520
+    },
+    {
+      "name": "Red Coast",
+      "index": [
+        200,
+        70,
+        120
+      ],
+      "region": "Berserker Country",
+      "zones": [
+        "Berserker Country"
+      ],
+      "kind": "blank",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 9877
+    },
+    {
+      "name": "RiftLake Hills",
+      "index": [
+        90,
+        80,
+        20
+      ],
+      "region": "The Outlands, Stormgap Coast",
+      "zones": [
+        "Stormgap Coast",
+        "The Outlands"
+      ],
+      "kind": "split",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 16372
+    },
+    {
+      "name": "RiftLake Hills Version",
+      "index": [
+        60,
+        120,
+        120
+      ],
+      "region": "Does not seem to be in use",
+      "zones": [],
+      "kind": "no-zone",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 0
+    },
+    {
+      "name": "Robot Graveyard",
+      "index": [
+        190,
+        140,
+        220
+      ],
+      "region": "Inside Fog Islands, Obedience",
+      "zones": [
+        "Fog Islands",
+        "Obedience"
+      ],
+      "kind": "split",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 194
+    },
+    {
+      "name": "Serpentine Wastes",
+      "index": [
+        255,
+        32,
+        128
+      ],
+      "region": "Bast, Sinkuun",
+      "zones": [
+        "Sinkuun",
+        "Bast"
+      ],
+      "kind": "mix",
+      "arid": 100,
+      "green": 10,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        198,
+        191,
+        155
+      ],
+      "pixels": 25809
+    },
+    {
+      "name": "Skinner's Crawl",
+      "index": [
+        200,
+        100,
+        50
+      ],
+      "region": "Inside Skinner's Roam",
+      "zones": [
+        "Skinner's Roam"
+      ],
+      "kind": "mix",
+      "arid": 100,
+      "green": 10,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        198,
+        191,
+        155
+      ],
+      "pixels": 1133
+    },
+    {
+      "name": "Skinner's Roam",
+      "index": [
+        255,
+        100,
+        0
+      ],
+      "region": "Skinner's Roam, Okran's Gulf",
+      "zones": [
+        "Skinner's Roam",
+        "Okran's Gulf"
+      ],
+      "kind": "mix",
+      "arid": 100,
+      "green": 10,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        198,
+        191,
+        155
+      ],
+      "pixels": 32740
+    },
+    {
+      "name": "South Coast Canyons",
+      "index": [
+        190,
+        50,
+        10
+      ],
+      "region": "High Bonefields",
+      "zones": [
+        "High Bonefields"
+      ],
+      "kind": "mix",
+      "arid": 100,
+      "green": 10,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        198,
+        191,
+        155
+      ],
+      "pixels": 3322
+    },
+    {
+      "name": "Southern Flint Hills",
+      "index": [
+        20,
+        210,
+        90
+      ],
+      "region": "The Pits, The Pits East",
+      "zones": [
+        "The Pits East",
+        "The Pits"
+      ],
+      "kind": "blank",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 25705
+    },
+    {
+      "name": "StoneTowers",
+      "index": [
+        60,
+        40,
+        100
+      ],
+      "region": "Does not seem to be in use",
+      "zones": [],
+      "kind": "no-zone",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 0
+    },
+    {
+      "name": "Swamp",
+      "index": [
+        255,
+        128,
+        128
+      ],
+      "region": "The swamp proper",
+      "zones": [
+        "The Swamp"
+      ],
+      "kind": "mix",
+      "arid": null,
+      "green": null,
+      "swamp": 100,
+      "heat": null,
+      "ink": [
+        45,
+        121,
+        119
+      ],
+      "pixels": 18989
+    },
+    {
+      "name": "Swamp Head Outcrop",
+      "index": [
+        128,
+        64,
+        255
+      ],
+      "region": "Inside The Swamp",
+      "zones": [
+        "The Swamp"
+      ],
+      "kind": "mix",
+      "arid": null,
+      "green": null,
+      "swamp": 100,
+      "heat": null,
+      "ink": [
+        45,
+        121,
+        119
+      ],
+      "pixels": 1150
+    },
+    {
+      "name": "Swampfeeder Canyon",
+      "index": [
+        255,
+        40,
+        40
+      ],
+      "region": "Border Zone, the Hub and Squin",
+      "zones": [
+        "Border Zone"
+      ],
+      "kind": "mix",
+      "arid": 100,
+      "green": 10,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        198,
+        191,
+        155
+      ],
+      "pixels": 11841
+    },
+    {
+      "name": "Swamps",
+      "index": [
+        210,
+        130,
+        60
+      ],
+      "region": "Inside The Swamp",
+      "zones": [
+        "The Swamp"
+      ],
+      "kind": "mix",
+      "arid": null,
+      "green": null,
+      "swamp": 100,
+      "heat": null,
+      "ink": [
+        45,
+        121,
+        119
+      ],
+      "pixels": 6072
+    },
+    {
+      "name": "Tarsands",
+      "index": [
+        100,
+        100,
+        255
+      ],
+      "region": "Deadlands",
+      "zones": [
+        "Deadlands"
+      ],
+      "kind": "blank",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 7489
+    },
+    {
+      "name": "Tarsands Town",
+      "index": [
+        170,
+        180,
+        140
+      ],
+      "region": "Iron Valleys",
+      "zones": [
+        "Iron Valleys"
+      ],
+      "kind": "blank",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 5625
+    },
+    {
+      "name": "Tekic Enclaves",
+      "index": [
+        190,
+        140,
+        190
+      ],
+      "region": "Edge of Obedience",
+      "zones": [
+        "Obedience"
+      ],
+      "kind": "blank",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 1828
+    },
+    {
+      "name": "TERRAIN SPLATS",
+      "index": [
+        0,
+        0,
+        0
+      ],
+      "region": "Inside Venge",
+      "zones": [
+        "Venge"
+      ],
+      "kind": "mix",
+      "arid": 100,
+      "green": 10,
+      "swamp": null,
+      "heat": 0.6,
+      "ink": [
+        190,
+        141,
+        113
+      ],
+      "pixels": 0
+    },
+    {
+      "name": "The Rakes",
+      "index": [
+        125,
+        100,
+        125
+      ],
+      "region": "The Black Desert and east Cannibal desert, Northern Coast, west Darkfinger",
+      "zones": [
+        "The Black Desert",
+        "Northern Coast",
+        "Darkfinger"
+      ],
+      "kind": "split",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 17897
+    },
+    {
+      "name": "The Rift",
+      "index": [
+        100,
+        50,
+        0
+      ],
+      "region": "Venge",
+      "zones": [
+        "Venge"
+      ],
+      "kind": "mix",
+      "arid": 100,
+      "green": 10,
+      "swamp": null,
+      "heat": 0.6,
+      "ink": [
+        190,
+        141,
+        113
+      ],
+      "pixels": 20089
+    },
+    {
+      "name": "The Rift SANDS",
+      "index": [
+        255,
+        222,
+        180
+      ],
+      "region": "Not sure",
+      "zones": [],
+      "kind": "no-zone",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 2062
+    },
+    {
+      "name": "Wadi Rumble",
+      "index": [
+        50,
+        100,
+        100
+      ],
+      "region": "Stobe's Gamble",
+      "zones": [
+        "Stobe's Gamble"
+      ],
+      "kind": "blank",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 16766
+    },
+    {
+      "name": "Wastemine",
+      "index": [
+        200,
+        100,
+        100
+      ],
+      "region": "Does not seem to be in use",
+      "zones": [],
+      "kind": "no-zone",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 0
+    },
+    {
+      "name": "Whetbone",
+      "index": [
+        110,
+        90,
+        70
+      ],
+      "region": "Does not seem to be in use",
+      "zones": [],
+      "kind": "no-zone",
+      "arid": null,
+      "green": null,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        214,
+        198,
+        164
+      ],
+      "pixels": 0
+    },
+    {
+      "name": "White Inlet",
+      "index": [
+        190,
+        190,
+        0
+      ],
+      "region": "Gut",
+      "zones": [
+        "Gut"
+      ],
+      "kind": "mix",
+      "arid": 50,
+      "green": 100,
+      "swamp": null,
+      "heat": null,
+      "ink": [
+        99,
+        149,
+        96
+      ],
+      "pixels": 5499
+    }
+  ]
+}

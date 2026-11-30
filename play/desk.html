@@ -29,7 +29,7 @@
 </head>
 <body>
 <figure id="plate">
-  <figcaption>One continent, water on all sides. North is the top. The sun rises in the Great Desert.</figcaption>
+  <figcaption>Four inks. Red is heat, blue is water, green is foliage, beige is arid. The mix is the ratio.</figcaption>
   <canvas id="map" width="1024" height="1024"></canvas>
   <div id="bar">
     <label id="when" for="clock">Before the exe. The body has not walked this.</label>
@@ -99,9 +99,11 @@
   <input id="weather-q" type="text" placeholder="Find a sky, a storm, or a place" autocomplete="off">
   <p id="weather-count"></p>
   <div id="weather-list"></div>
+  <h2>Four inks</h2>
+  <p id="ratio-law"></p>
   <h2>Compass</h2>
-  <p>One continent. Water on all sides. North is the top, and the Great Desert is that pole. The yellow index 255,255,80 sits in the northeast of the land.</p>
-  <p>The wiki names the green index 0,255,0 as the sea west and south, except square 7,7, and also as Dreg and the Fog Islands. The south body of that green, 76,977 pixels, did not touch the image corners, so the first flood left it. It is now the same sea blue. The Pits green and the Ashlands purple still meet the south edge. The east edge stays land colour. The darker brown east of Howler Maze is called under sea level on the Islands of None page, and that page gives no colour index, so it is not repainted.</p>
+  <p>One continent. Water on all sides. North is the top, and the Great Desert is that pole. On the plate that ground is beige, because the page says arid and gives no heat figure. The wiki index 255,255,80 stays in the table. It is not the ink.</p>
+  <p>The sea is blue. The wiki's green index 0,255,0 is that sea west and south, except square 7,7, and it is also Dreg and the Fog Islands. Those two do not share a soil figure, so the leftover specks of that green are paper. The darker brown east of Howler Maze is called under sea level on the Islands of None page, and that page gives no colour index, so it is not repainted.</p>
   <h2>Cad</h2>
   <p>The Hub to Squin is 2 zone-steps west and about 3 south. A zone-step has no length yet. The planets and the stars have no distance. The circuit is the opened set: 264 cells, reaching every edge of the zone index. The sea around the sheet is the frame. It is not a measured shore.</p>
   <button type="button" id="b-hub">The Hub, authored, zone 20.32 and 20.33</button>
@@ -167,7 +169,7 @@ function paintPlate() {
   ink("water", map.width - 58, ly(0.54), 15);
   ink("S", lx(0.48), map.height - 22, 18);
   ink("water", lx(0.54), map.height - 22, 15);
-  document.getElementById("when").textContent = "One continent, water on all sides. The biome paint sits inside that sea. Inside the paint, the blue reaches the north, the west, and the south green that meets the edge. The east edge stays land colour. The Pits and the Ashlands still meet the south edge. North stays the top. The moving figures are catalog bodies on the land. They are not a spawn map. A town mark is the center of the wiki squares whose region line names its zone. Towns that share a zone share that center and are fanned so the names can be read. A square is not a surveyed site. A body that meets a mark trades and bounces. Two bodies that meet fight and bounce.";
+  document.getElementById("when").textContent = "One continent, water on all sides. The plate is four inks, and the mix is the ratio. Red is heat, blue is water, green is foliage, beige is arid ground. The sea is blue. A swamp is green and blue. North stays the top. The moving figures are catalog bodies on the land. They are not a spawn map. A town mark is the center of the wiki squares whose region line names its zone. Towns that share a zone share that center and are fanned so the names can be read. A square is not a surveyed site. A body that meets a mark trades and bounces. Two bodies that meet fight and bounce.";
   drawHerd();
 }
 
@@ -182,7 +184,7 @@ plate.onload = function () {
   platePx = sctx.getImageData(0, 0, scratch.width, scratch.height).data;
   buildPins();
 };
-plate.src = "human-plate.png?v=south-sea";
+plate.src = "human-plate.png?v=ratio";
 let surfaceZones = null;
 let PINS = [];
 const HERD = [];
@@ -802,6 +804,10 @@ function paintIndex() {
   indexCount.textContent = shown.length + " shown of " + indexRows.length + ".";
 }
 indexQ.addEventListener("input", paintIndex);
+fetch("ratio.json").then(function (r) { return r.json(); }).then(function (data) {
+  const mixes = data.rows.filter(function (row) { return row.kind === "mix" && row.pixels; });
+  document.getElementById("ratio-law").textContent = data.law + " " + mixes.length + " colours carry a ratio. The rest of the land colours are the paper, because the page left the soil blank or one colour covers zones that do not share a figure.";
+});
 fetch("contest.json").then(function (r) { return r.json(); }).then(function (data) {
   document.getElementById("contest-law").textContent = data.law;
   const list = document.getElementById("contest-list");
