@@ -1,0 +1,43 @@
+{
+  "when": "2026-11-30",
+  "source": "https://kenshi.fandom.com/wiki/Towns",
+  "law": "These towns are already in the world. The planner records them. It does not place them. A one-line blurb is the index page. Hub and Squin were opened and carry their own pages.",
+  "what_a_major_town_is": "Many vendor types, often more than one bar, many buildings, residents. They are the map marks that stay visible at any zoom, along with your own settlements. Services and size vary.",
+  "opened": ["the-hub", "squin"],
+  "towns": [
+    {"id": "bad-teeth", "name": "Bad Teeth", "faction": "Holy Nation", "index": "Fortress on the pass between Okran's Pride and Skinner's Roam."},
+    {"id": "blister-hill", "name": "Blister Hill", "faction": "Holy Nation", "index": "Capital. Seat of Holy Lord Phoenix. Holds his Meitou Paladin's Cross.", "meitou": "Paladin's Cross"},
+    {"id": "stack", "name": "Stack", "faction": "Holy Nation", "index": "Southeast edge of Holy Nation territory. Shops, and weak enemies nearby."},
+    {"id": "admag", "name": "Admag", "faction": "Shek Kingdom", "index": "Capital, on a hill in the northern Stenn Desert. Home of Esata the Stone Golem. Holds her Meitou Fragment Axe.", "meitou": "Fragment Axe"},
+    {"id": "squin", "name": "Squin", "faction": "Shek Kingdom", "biome": "Border Zone", "webb": "webb/kenshi/worlds/squin.yaml", "index": "Narrow canyon, western Border Zone. Iron and copper nearby.", "meitou": "Fragment Axe on Mukai the Mountain, only after Esata is killed or imprisoned."},
+    {"id": "drifters-last", "name": "Drifter's Last", "faction": "United Cities", "index": "The Hook. Farms nearby. Outlaw Farmers, merchants, Slave Hunters, Manhunters."},
+    {"id": "catun", "name": "Catun", "faction": "United Cities", "index": "Bonefields. Weapons shop of the Catun Scrapmasters."},
+    {"id": "clownsteady", "name": "Clownsteady", "faction": "United Cities", "index": "Compact town in the southwest of The Hook."},
+    {"id": "bark", "name": "Bark", "faction": "United Cities", "index": "Coastal city in The Great Desert."},
+    {"id": "brink", "name": "Brink", "faction": "United Cities", "index": "Western Stormgap Coast."},
+    {"id": "sho-battai", "name": "Sho-Battai", "faction": "United Cities", "index": "Central Great Desert."},
+    {"id": "stoat", "name": "Stoat", "faction": "United Cities", "index": "South-western Great Desert."},
+    {"id": "heft", "name": "Heft", "faction": "United Cities", "index": "Current capital, southern Great Desert. Home of Emperor Tengu. Holds his Meitou Katana.", "meitou": "Katana"},
+    {"id": "heng", "name": "Heng", "faction": "United Cities", "index": "Rocky plateau south of the Great Desert."},
+    {"id": "black-scratch", "name": "Black Scratch", "faction": "Tech Hunters", "index": "The Outlands, at the foot of an ancient tower. Great Library."},
+    {"id": "flats-lagoon", "name": "Flats Lagoon", "faction": "Tech Hunters", "index": "Abandoned offshore platform turned fortress."},
+    {"id": "mourn", "name": "Mourn", "faction": "Tech Hunters", "index": "Former United Cities mining town in the Bonefields. Slave rebellion. A Great White Gorillo in the ruined middle building."},
+    {"id": "worlds-end", "name": "World's End", "faction": "Tech Hunters", "index": "North of Holy Nation land, high mountains. University of Machinists."},
+    {"id": "the-hub", "name": "The Hub", "faction": "Holy Nation Outlaws", "biome": "Border Zone", "webb": "webb/kenshi/worlds/the-hub.yaml", "index": "Ruined outlaw town. Wanderer start. Bar and a Shinobi tower."},
+    {"id": "mongrel", "name": "Mongrel", "faction": "Mongrel", "index": "Middle of the Fog Islands. Hard to reach. Strong guards. Robotics workshop."},
+    {"id": "shark", "name": "Shark", "faction": "The Swamp", "index": "Five gangs. The Hounds lead. Also Stone Rats, Blackshifters, Twinblades, Grayflayers."},
+    {"id": "spring", "name": "Spring", "faction": "Anti-Slavers", "biome": "Stobe's Gamble", "index": "Town in Stobe's Gamble."},
+    {"id": "black-desert-city", "name": "Black Desert City", "faction": "Skeletons", "biome": "Deadlands", "index": "Acid rain, acid ground. No human residents, no food supply. Robotics Shop and the nearby Scraphouse. Best robot-limb shelf."},
+    {"id": "cannibal-capital", "name": "Cannibal Capital", "faction": "Cannibals", "hostile": true, "index": "Largest Cannibal place. Fallen home of the Deadcat."},
+    {"id": "cat-lons-exile", "name": "Cat-Lon's Exile", "faction": "Second Empire Exile", "hostile": true, "index": "Ruin, not a market town. Last hold of the Second Empire. Mad Cat-Lon holds the Meitou Falling Sun.", "meitou": "Falling Sun", "webb": "webb/kenshi/worlds/ashlands.yaml"},
+    {"id": "fish-isle", "name": "Fish Isle", "faction": "Fishmen", "hostile": true, "index": "Abandoned ruin and a shoal of Fishmen."},
+    {"id": "southern-hive", "name": "Southern Hive", "faction": "Southern Hive", "hostile": true, "index": "Hive settlement around a ruin. Queen of the South holds a Meitou Polearm.", "meitou": "Polearm"}
+  ],
+  "not_standing_yet": [
+    {"id": "the-free-city", "when": "Anti-Slavers found it after Longen and Tengu are dead. The index calls it closer to a waystation."},
+    {"id": "slave-farm-south-free-traders", "when": "Free Traders take it after Grace and the Market Master are dead."},
+    {"id": "okrans-shield-reavers", "when": "Reavers take it if Tengu, Tsugi, and Valtena are dead and Valamon is alive."}
+  ],
+  "counts": {"named_on_the_index": 27, "world_state_places": 3},
+  "not_eaten": "This is the major-town index, not every village, waystation, or ruin. Zone files for the unopened towns are not on this page."
+}

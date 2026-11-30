@@ -1,0 +1,10 @@
+{
+  "when": "2026-11-30",
+  "parent": "The history page says Kenshi takes place on an unnamed tidally locked moon, and the same page says the timeline is speculative. No page read here gives a degree.",
+  "how_a_lock_works": "Earth is not locked. It spins, and the tides are the water bulging as it spins under the Moon. The Moon is the body that is locked: one face stays toward Earth, and the Moon still has day and night because the lock is to Earth, not to the Sun.",
+  "kenshi_if_the_parent_holds": "One face of the ground stays toward the large body, planet01. The sun still walks. There is no dark hemisphere that must hold all the water. A lock to the sun would be a different claim: one face eternal day, the far face dark, water guessed there. The frames already show the sun present and the sun gone over the same desert.",
+  "angle": null,
+  "test": "Stand on one rock. If the large body stays put while the sun walks, the lock is to the planet and the angle is 'that face, toward the body,' still without a degree. If the sun stays put, the sun-lock guess survives.",
+  "do_not": "Do not stop the game's clock. The desk can show the guess as a layer. The exe keeps the cycle the frames already showed.",
+  "child_guess": "All the water sits on a dark side, pulled off the floor. That guess needs the sun to stay fixed. The frames argue against it. It stays a child."
+}

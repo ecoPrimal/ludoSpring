@@ -1,0 +1,69 @@
+{
+  "when": "2026-11-30",
+  "law": "A lesson is a game you sit with. Trimps and the other idlers may stay running. Their hours do not count. Each game teaches one system. Later the trigger is whichever game is actually running. This list is the order until that habit is the trigger.",
+  "not_a_session": ["Trimps"],
+  "sit_with": [
+    {
+      "order": 1,
+      "game": "Kenshi",
+      "installed": true,
+      "system": "The world the others pour into. Towns, limbs, factions, the map.",
+      "now": "Running. The map is up. Finish the look before the next sit-down."
+    },
+    {
+      "order": 2,
+      "game": "S.T.A.L.K.E.R. 2: Heart of Chornobyl",
+      "installed": true,
+      "system": "A-Life. People and creatures keep living when the camera leaves. This is the esotericWebb watch for Stobe, the Bugmaster, and Cat-Lon.",
+      "sit": "One zone. Leave it. Come back. Write who moved."
+    },
+    {
+      "order": 3,
+      "game": "Amnesia: The Bunker",
+      "installed": true,
+      "system": "One hunter in one place. The small form of the same watch, before the whole Zone.",
+      "sit": "One session. Note what the beast does while you are in another room."
+    },
+    {
+      "order": 4,
+      "game": "Factorio",
+      "installed": true,
+      "system": "The factory card. One miner, one belt, one rate. The Kenshi card for Factorio is still blank.",
+      "sit": "One machine. Write the rate in the unit the game uses. Do not convert clocks."
+    },
+    {
+      "order": 5,
+      "game": "Noita",
+      "installed": true,
+      "system": "A material law. What one substance does when it touches another.",
+      "sit": "One material. One interaction. Stop."
+    },
+    {
+      "order": 6,
+      "game": "Project Zomboid",
+      "installed": true,
+      "system": "A body across days. Hunger, illness, a wound that is not a fight.",
+      "sit": "One survivor. One need. Not a war."
+    },
+    {
+      "order": 7,
+      "game": "No Rest for the Wicked",
+      "installed": true,
+      "system": "Taking one body out of the squad and fighting it yourself.",
+      "sit": "After the world watch. Not before Stalker."
+    },
+    {
+      "order": 8,
+      "game": "Fatekeeper",
+      "installed": true,
+      "system": "Not named yet. The first session only names the one system it teaches.",
+      "sit": "August already touched it. Do not invent the lesson before that sitting."
+    }
+  ],
+  "warm_but_not_on_disk": [
+    {"game": "Uncle Chop's Rocket Shop", "when_installed": "A shop as one machine. Jobs in, parts out."},
+    {"game": "The Blood of Dawnwalker", "when_installed": "Name the system on the first sitting. It is in Recent and not on this disk."},
+    {"game": "Metro Awakening", "when_installed": "The eye in a space. Not A-Life."},
+    {"game": "Return to Monkey Island", "when_installed": "A scene and the items in it."}
+  ]
+}

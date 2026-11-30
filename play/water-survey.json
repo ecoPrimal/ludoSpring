@@ -1,0 +1,9 @@
+{
+  "when": "2026-11-30",
+  "law": "The sea is the colour that surrounds the land. A river is a line we have not stood in. A colour on the classification plate is not a landscape colour until a walk names it.",
+  "one_continent": "biomemap.png is one landmass in a field. The field, including the corner pixel, is exactly 0,255,0. That field is the sea. human-plate.png paints only that colour as blue, 24,78,140. No second continent is in the file.",
+  "not_yet_landscape_paint": "Fifty-six other flat colours remain the biome index. Green on that index is not yet 'life', and the swamp is not yet green, brown, and blue. Those colours get a name when a squad stands in them.",
+  "watercolourmap": "overlaymaps/watercolourmap.png is 128 by 128. Almost every sampled pixel is its own colour. It is a tint, not a chart of ponds.",
+  "flowmap": "overlaymaps/flowmap.png is 2048 by 2048. The picture shows a branching line through the middle of the land, a net of lines in the southwest, and a broad sheet in the southeast. The blue channel is high on about one seventh of the samples, and those pixels reach the edge of the image, so the channel is not a proven water mask. The lines are the candidates. A walk names them.",
+  "pangaea": "One continent in a sea, on this texture. The far side of the globe is empty sea so another land, or another planet, can be found later. Nothing is drawn there."
+}

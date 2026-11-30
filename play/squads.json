@@ -1,0 +1,38 @@
+{
+  "when": "2026-11-30",
+  "law": "A squad is a footPrint entity. Earth bias stores longitude and latitude. Kenshi bias stores a zone or a region name. A missing coordinate stays a label. It does not borrow the other bias.",
+  "repo": "protoKarya/footPrint, already local. Leaflet plate, entities with a label, a geometry, and notes. The house project stays in that repo. It is not copied here.",
+  "hud": "The WAN globe is the same object with the Earth bias. Bringing it local is this file and the desk, not a download of the live site and not a pin of Kenshi on the house map.",
+  "squads": [
+    {
+      "id": "spider-plains-cliff",
+      "kind": "annotation",
+      "bias": "kenshi",
+      "label": "Cliff watch",
+      "where": "Spider Plains. The player reports this squad dead. The 10:33 save still lists names; it does not yet mark the vigil as a corpse.",
+      "holds": ["Skins", "Stork", "Binn", "Headshot", "Stubs", "Kang", "Ruka", "Oron", "Voth"],
+      "task": "Ended. Do not send a replacement until the water squad is back on land.",
+      "geometry": null
+    },
+    {
+      "id": "shem-edge",
+      "kind": "annotation",
+      "bias": "kenshi",
+      "label": "Zagan, the scout",
+      "where": "Quicksave 13:29. Headed for the isle in the corner, then doubling back. The new ground is zone.50.7 through zone.51.8, and the east edge at zone.59.3 and zone.60.3. The isle is not named in the file. Nameless_2 is Zagan and Senshi.",
+      "holds": ["Zagan", "Senshi"],
+      "task": "Map the places flesh cannot stay. Walk the water and the shore. Rane is dead in this view. A reload can bring Rane back later. Do not do that until the coast is written.",
+      "geometry": null
+    },
+    {
+      "id": "nameless-0",
+      "kind": "annotation",
+      "bias": "kenshi",
+      "label": "Cage",
+      "where": "kenshi.2, zones x 20-22 and y 18-21. An earlier sitting, not the company on the cliff.",
+      "holds": ["Nameless_0"],
+      "task": "Idle. Not the live watch.",
+      "geometry": null
+    }
+  ]
+}

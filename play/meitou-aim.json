@@ -1,0 +1,43 @@
+{
+  "when": "2026-11-30",
+  "source": "https://kenshi.fandom.com/wiki/Meitou",
+  "aim": "Meitou is the top grade. The planner's weapon target is a bearer on this list, not a craft line.",
+  "eaten": "The in-game line says the blades never rust, never need sharpening, and are said to be unbreakable, and that only a handful exist. The page says only the smith Cross has crafted this grade, and that the pieces sit with dignitaries, nobles, and warriors.",
+  "conflict": "The same page says that line is wrong as a count: at least a few dozen exist in the game, and several types have more than one. Fragment Axe is on Esata and, after she is removed, on Mukai. Wakizashi is on Kana, Grace, and Ren. Longsword is on Longen and Valamon. The page was touched for 1.0.68. This install is 1.0.65.",
+  "bearers": [
+    {"weapon": "Heavy Jitte", "class": "Blunt", "who": "General Hat-12", "where": "Ashland Dome IV"},
+    {"weapon": "Jitte", "class": "Blunt", "who": "The Vault Warden", "where": "Tengu's Vault"},
+    {"weapon": "Combat Cleaver", "class": "Hacker", "who": "King Gurgler", "where": "Island Lab"},
+    {"weapon": "Moon Cleaver", "class": "Hacker", "who": "The Preacher", "where": "Cult Village"},
+    {"weapon": "Paladin's Cross", "class": "Hacker", "who": "Holy Lord Phoenix", "where": "Blister Hill"},
+    {"weapon": "Short-Cleaver", "class": "Hacker", "who": "Head of Agriculture", "where": "Ashland Dome I"},
+    {"weapon": "Exile Plank", "class": "Heavy", "who": "Gorrillo", "where": "The Old Prison"},
+    {"weapon": "Falling Sun", "class": "Heavy", "who": "Mad Cat-Lon", "where": "Cat-Lon's Exile"},
+    {"weapon": "Fragment Axe", "class": "Heavy", "who": "Esata the Stone Golem", "where": "Admag"},
+    {"weapon": "Fragment Axe", "class": "Heavy", "who": "Mukai the Mountain", "where": "Squin", "when": "After Esata is killed"},
+    {"weapon": "Guardless Katana", "class": "Katana", "who": "General Jang", "where": "Ashland Dome III"},
+    {"weapon": "Katana", "class": "Katana", "who": "Emperor Tengu", "where": "Heft"},
+    {"weapon": "Ninja Blade", "class": "Katana", "who": "Dimak", "where": "Tower of Ninjas"},
+    {"weapon": "Nodachi", "class": "Katana", "who": "Savant", "where": "Skinhouse HQ"},
+    {"weapon": "Topper", "class": "Katana", "who": "Rhinobot", "where": "Ashland Dome II"},
+    {"weapon": "Wakizashi", "class": "Katana", "who": "Lady Kana", "where": "Port North"},
+    {"weapon": "Wakizashi", "class": "Katana", "who": "Slave Mistress Grace", "where": "Slave Farm South"},
+    {"weapon": "Wakizashi", "class": "Katana", "who": "Slave Mistress Ren", "where": "Slave Farm"},
+    {"weapon": "Heavy Polearm", "class": "Polearm", "who": "Screamer the False", "where": "Tower of Abuse"},
+    {"weapon": "Naginata", "class": "Polearm", "who": "Crab Queen", "where": "Crab Town"},
+    {"weapon": "Polearm", "class": "Polearm", "who": "Queen of the South", "where": "Southern Hive"},
+    {"weapon": "Staff", "class": "Polearm", "who": "Spider Foreman", "where": "Spider Factory"},
+    {"weapon": "Desert Sabre", "class": "Sabre", "who": "Eyegore", "where": "Spawns on a United Cities raid against your base"},
+    {"weapon": "Foreign Sabre", "class": "Sabre", "who": "Bugmaster", "where": "Throne of the Bugmaster"},
+    {"weapon": "Holed Sabre", "class": "Sabre", "who": "Ponk", "where": "Tower of Abuse"},
+    {"weapon": "Horse Chopper", "class": "Sabre", "who": "Red Sabre Boss", "where": "Red Sabre Hideout"},
+    {"weapon": "Longsword", "class": "Sabre", "who": "Longen", "where": "Trader's Edge"},
+    {"weapon": "Longsword", "class": "Sabre", "who": "Valamon", "where": "Ark"},
+    {"weapon": "Ringed Sabre", "class": "Sabre", "who": "Elder", "where": "Iron HQ"}
+  ],
+  "near_us": [
+    "Squin is the nearest opened town with a Meitou on a world state: Mukai's Fragment Axe, and only after Esata.",
+    "The Hub has no Meitou bearer on this page.",
+    "Bugmaster's Foreign Sabre and Cat-Lon's Falling Sun are the two pins that already have webb worlds."
+  ]
+}

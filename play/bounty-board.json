@@ -1,0 +1,30 @@
+{
+  "when": "2026-11-30",
+  "brought_from": "The enzymatic bounty. One pot, three teams, the biggest splits. An enzyme lowers the activation energy and is not consumed. Prize money and winner-take-all are the other model. This board uses the first.",
+  "pot": "The Kenshi world the squad has not walked. The save has written only the Rebirth cluster. The rest of the continent is the pot.",
+  "enzyme": "The board. Posting a walk does not use the board up. The next walk is still open.",
+  "not_a_teleport": "An order on this board does not move a body in the exe. The body walks. The save writes the zones. Then a pin can lock.",
+  "bounties": [
+    {
+      "id": "the-sea",
+      "title": "Walk until the sea is in view",
+      "why": "The cage has not written a coast zone. This is the walk that locks a zone to the blue field.",
+      "play": "Leave the cage and go toward the water. Stop when the sea is on the screen."
+    },
+    {
+      "id": "stand-in-water",
+      "title": "Stand in the first water that is not the sea",
+      "why": "The flow map has lines and a sheet. They are not named. A river, a pond, or the swamp gets its colour when you stand in it.",
+      "play": "If the road to the sea crosses water, stand in it before you turn back."
+    },
+    {
+      "id": "the-venge",
+      "title": "Carry a squad to the Venge",
+      "why": "The biome note calls it a scorched wasteland with deadly solar beams. An old 8 by 8 grid put it mid-southeast. That grid is not the zone index, so there is no pin. The order can be posted. The body still walks.",
+      "play": "After the sea is surveyed. Not before. A squad ordered to the Venge from the cage is an intention, not a location."
+    }
+  ],
+  "squads": [
+    {"id": "nameless-0", "where": "This sitting. Rebirth cluster. Zones 20-22 by 18-21. Not pinned."}
+  ]
+}

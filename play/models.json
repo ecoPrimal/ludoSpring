@@ -1,0 +1,26 @@
+{
+  "when": "2026-11-30",
+  "source": "The Kenshi install on this desk. Folder names and mesh names only. The November 14 scan counted these folders. Its line that RE_Kenshi is missing is stale.",
+  "law": "A mesh name is not a pin and not a zone. Counts are files on disk.",
+  "humanoids": {
+    "where": "data/character/meshes",
+    "types": ["bone", "female_skeleton", "fishman", "human", "male_skeleton", "robot", "stick_person", "whistler"],
+    "bodies": ["bone_female", "bone_male", "female_skeleton", "Fishman", "human_female", "human_male", "male_skeleton", "robot", "Robot_Variant01", "Robot_Variant02", "Robot_Variant03", "Skeleton_MkII", "Skeleton_MkII - Log Head", "Skeleton_MkII - No Head", "Skeleton_MkII - Screamer", "Hive_Queen", "Stick_person", "Stick_person2", "Stick_person3", "whistler"],
+    "note": "The human folder is mostly limbs and limb grafts: stumps, robot arms, robot legs, economy, athletic, muscular, and tough replacements. Those are parts, not extra races."
+  },
+  "fauna": {
+    "where": "data/animal/meshes",
+    "meshes": ["antilop250", "Big-Bones", "bird", "brokendrone", "bull", "bull_bags", "bull_nohorns", "cage_beast", "Crab", "Crimper", "dog", "dog1", "dog_fur", "elephant_turtle", "flesh_insect", "flesh_insect_spikes", "frog_gorilla", "frog_gorilla_fur", "goat", "goat_fur", "land_bat", "land_bat_fur", "Mammal_beak", "mammal_beak_hair", "pack_beast", "pack_beast_luggage", "polySurface1", "robobird", "robot_worker", "skimmer", "swamp_duck", "swamp_duck_nospikes", "whale2", "_dog1_fur"]
+  },
+  "plants": {
+    "where": "data/foliage",
+    "trees": ["AlienCacti01", "AlienCacti02", "BigTree01", "bigtree02", "CliffTree", "CliffTreeDead", "deadroottree", "deadtree01", "deadtree02", "FallenTree", "GreenShrub", "jtree01", "Jtree02", "jtree03", "juniper", "palm", "ribcage", "shrub", "ThinTree01", "ThinTree02", "yucca", "YuccaBig"],
+    "grass_and_scrub": ["Agave", "Aizoaceae", "bush01", "bush02", "cacti", "Cacti Yellow Flowers", "Desert Yellow Flower", "Dhanoon", "Grass_green", "grass_yellow", "PineBush", "RedFlowers"],
+    "unused_left_on_disk": ["DesertRose", "TentaclePlant", "Roots"]
+  },
+  "ancient_debris": {
+    "where": "data/newland/Assets/Things",
+    "named": ["SpaceJunk01", "JunkSat01", "Ancient Remnant01", "Ancient RIG platform01", "Ashland_Skylink", "BigJunkPile01", "BigJunkPile02", "BigJunkPile03", "BigJunkPile04", "JunkBall01", "Robotics-Junk01", "TechJunk01", "TechRustyJunk_01"],
+    "note": "SpaceJunk01, JunkSat01, Ancient Remnant01, Ancient RIG platform01, and Ashland_Skylink are the old-world pieces. The junk piles and robotics junk are the ruin scatter around them. Collision twins are not listed."
+  }
+}

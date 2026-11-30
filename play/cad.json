@@ -1,0 +1,16 @@
+{
+  "when": "2026-11-30",
+  "law": "footPrint measures Earth with longitude and latitude, in feet. Kenshi has no such scale yet. A zone-step is a count. It is not a meter. A planet and a star have no distance until a squad times them against a rock.",
+  "gis": "protoKarya/footPrint is already cloned locally. The Kenshi project is projects/kenshi-world.json in that checkout. Empty geometries. No house coordinates.",
+  "zone_steps": [
+    {"from": "the Hub", "to": "Squin", "steps": "2 west and about 3 south, from zones 20.32 and 20.33 to zone 18.35", "length": null},
+    {"from": "the Hub band", "to": "the Spider Plains cliff save", "steps": "the cliff save reaches x 0 and y 53. The Hub band is near x 20 and y 32. Tens of zone-steps, not a length.", "length": null}
+  ],
+  "shems_to_venge": "The Shem squad can see the spots. Their stand is not in a save, so the step count is not written.",
+  "planets": null,
+  "stars": null,
+  "sea": {
+    "water_pixels_touching_the_corner": 99228,
+    "voyage": "No squad zone has been matched to that blue field. Sailing starts when a save writes a zone on the coast."
+  }
+}

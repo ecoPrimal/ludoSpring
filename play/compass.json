@@ -1,0 +1,10 @@
+{
+  "when": "2026-11-30",
+  "note": "The north pole is the Great Desert. The sun was seen to rise there, across the saves that reached it.",
+  "north": "The top of the plate, and the top of the spine on the globe.",
+  "colour": "Wiki index Desert, 255,255,80, the Great Desert and The Eye. On this plate that yellow touches the top edge. Its field runs about x 530 to 1023 and y 0 to 472. The centroid is near pixel 796, 148.",
+  "spine_tip": "The north end of the spine is the dark red 120,30,10, not the yellow. The desert is the polar field to the east of that tip. The spine was not moved.",
+  "wrap": "North and west meet in the blue sea. That sea touches the west edge and the north edge, and it does not touch the south edge or the east edge. South and east meet in the green of The Pits and the purple of the Ashlands.",
+  "sunrise": "Seen from the Great Desert. The sun rises at the northern pole. No degree was measured. The plate's north stays the top.",
+  "not_the_south_pole": "The blue under the W was read as an Antarctic southeast pole. On this plate that blue is the western sea. The bright blue inside the red is a second colour, the southwest crater, still on the west side."
+}

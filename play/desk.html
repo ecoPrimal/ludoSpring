@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kenshi desk</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0c1218; color: #e6d7c3; font: 15px/1.4 Georgia, serif; }
+  body { display: grid; grid-template-columns: 1fr 1fr 20rem; height: 100vh; }
+  figure { margin: 0; min-width: 0; display: grid; grid-template-rows: auto 1fr auto; }
+  figcaption { padding: 0.7rem 0.9rem 0; color: #c4a574; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.78rem; }
+  canvas { width: 100%; height: 100%; image-rendering: auto; }
+  #plate canvas { image-rendering: pixelated; }
+  #bar { padding: 0.4rem 0.9rem 0.8rem; }
+  label { display: block; color: #c4a574; font-size: 0.8rem; }
+  input[type=range] { width: 100%; }
+  aside { overflow: auto; padding: 0.8rem 1rem 2rem; border-left: 1px solid #243044; }
+  h1 { font-size: 1.3rem; font-weight: normal; margin: 0.2rem 0; }
+  h2 { font-size: 0.78rem; margin: 1rem 0 0.3rem; color: #8eb0c8; font-weight: normal; letter-spacing: 0.08em; text-transform: uppercase; }
+  p { margin: 0.35rem 0 0.6rem; }
+  button { display: block; width: 100%; text-align: left; margin: 0.3rem 0; padding: 0.4rem 0.5rem; background: #16202b; color: #e6d7c3; border: 1px solid #2c4158; font: inherit; cursor: pointer; }
+  #index-q { width: 100%; box-sizing: border-box; margin: 0.3rem 0; padding: 0.35rem; background: #0c1218; color: #e6d7c3; border: 1px solid #2c4158; font: inherit; }
+  #index-list { max-height: 18rem; overflow: auto; }
+  #index-list div { margin: 0.2rem 0; }
+  #route { width: 100%; height: auto; background: #0c1218; border: 1px solid #2c4158; }
+  button.on { border-color: #c4a574; }
+  #orders { color: #d7e4ff; }
+</style>
+</head>
+<body>
+<figure id="plate">
+  <figcaption>North is the top. The sun rises there. The Great Desert is that pole.</figcaption>
+  <canvas id="map" width="1024" height="1024"></canvas>
+  <div id="bar">
+    <label id="when" for="clock">Before the exe. The body has not walked this.</label>
+    <input id="clock" type="range" min="0" max="1" step="1" value="0">
+  </div>
+</figure>
+<figure id="astral">
+  <figcaption>Kenshi is a moon of Jupiter. The large body is Jupiter. Which moon is not chosen. The four great moons are the room.</figcaption>
+  <canvas id="globe" width="720" height="720"></canvas>
+  <div id="bar"></div>
+</figure>
+<aside>
+  <h1>Bounty board</h1>
+  <p>One pot: the world this squad has not walked. The board is the enzyme. It lowers the cost of the next walk, and posting one does not use it up. An order here does not move a body in the game.</p>
+  <h2>One company, saved at the joins</h2>
+  <p>Skins and Stork from the first save. Ruka, Kang, Oron, and Voth join at the swamp rendezvous. Hashish joins on the road south and is alive through the return to Shun. The frames on the desk now say Hashish has died from blood loss. That death is not in the April files.</p>
+  <p>The sky in those frames: a large blue-green body, a smaller pale body, and a smaller intense sun beside the large one. The large mesh is planet01. An eclipse here is that sun moving behind the large body. These pictures still show them apart.</p>
+  <h2>Tasks for the squad</h2>
+  <button type="button" id="b-lock">1. One rock. Does the large body stay while the sun walks?</button>
+  <button type="button" id="b-venge">2. The Venge by day, then by night</button>
+  <button type="button" id="b-leviathan">3. Leviathan Coast, the living great beasts</button>
+  <button type="button" id="b-fog">4. Fog Islands, then the open sea</button>
+  <button type="button" id="b-guess">Guess layer: sun fixed, water on the far side</button>
+  <p id="card">Stand still. Watch the large body and the sun. No page gives a degree. If the body stays and the sun moves, the lock is to the planet, the way the Moon is locked to Earth, and the water is not required to sit on a dark side.</p>
+  <h2>Squads live</h2>
+  <p>The cliff watch is reported dead. Do not replace them yet.</p>
+  <p>Zagan is paused at the tip of Forbidden Isle. The 13:38 save names it. The large body is a dark crescent with a lit lower edge, and a smaller crescent sits to its right. Stars are still in the black. That black is the night side, not the spine, and not a black hole this frame can show.</p>
+  <h2>The walk</h2>
+  <p>These are zone files. North is the top. East is to the right. They are not pins on the colour plate.</p>
+  <canvas id="route" width="320" height="220"></canvas>
+  <p>Busy scenes stay. Population is already 1.4 and squad size 1.56, with the faction cap at 609. The heightmap is not preloaded. That switch waits for the next launch. The authored world is 701 zones. This save has opened 163 of them.</p>
+  <p>The cage, Nameless_0, is the earlier sitting. It is not this company.</p>
+  <button type="button" id="b-order">Post Nameless_0 toward the open bounty</button>
+  <p id="orders"></p>
+  <h2>Zones and cities</h2>
+  <p>Names from the wiki. A wiki square is not a zone file, so none of these is a pin on the plate.</p>
+  <input id="index-q" type="text" placeholder="Find a zone or a city" autocomplete="off">
+  <p id="index-count"></p>
+  <div id="index-list"></div>
+  <h2>Compass</h2>
+  <p>The north pole is the Great Desert. It is the polar expanse of Kenshi under the sun. North is the top of the plate. The yellow index 255,255,80 touches that edge, from the middle toward the east.</p>
+  <p>The blue under the W is the sea. It meets the north edge and the west edge, and it stops before the south and the east. The south edge meets the east edge in The Pits and the Ashlands, green and purple, not in that blue.</p>
+  <h2>Cad</h2>
+  <p>The Hub to Squin is 2 zone-steps west and about 3 south. The cliff save sits tens of zone-steps from the Hub band. A zone-step has no length yet. The planets and the stars have no distance. The sea is 99,228 blue pixels touching the corner, and no squad has a coast zone, so the voyage has not started.</p>
+  <button type="button" id="b-hub">The Hub, authored, zone 20.32 and 20.33</button>
+  <button type="button" id="b-squin">Squin, authored, zone 18.35</button>
+</aside>
+<script>
+const TEXTS = {
+  lock: "Stand on one rock. Watch the large body and the sun. Earth spins, so it is not locked, and its tides are the water moving under the Moon. The Moon is the locked body: one face toward Earth, and it still has day and night. If Kenshi matches that, planet01 stays put and the sun still walks. No page gives the angle in degrees. The frames already show the sun here and the sun gone.",
+  venge: "The wiki colour for the Venge is The Rift, 100,50,0, on its 8 by 8 squares 3,4 5,3 4,5 and 5,4. Those squares are not zone numbers, so there is still no pin. Go in daylight, then stay for night. Beams by day and a dark sky at night are the sun walking.",
+  leviathan: "Leviathan Coast is the pink index Northern Towers, 255,0,180, wiki squares 1,0 2,0 1,1 2,1. The beasts are alive on land. The higher sea is still only a hint. Standing on that coast is the dig.",
+  fog: "Index green 0,255,0 is the sea and also Dreg and the Fog Islands. The plate now paints blue only the green that touches the map corner. 77033 green pixels inland were put back. Stand in the islands, then in the open sea, and say which ground you are on.",
+  guess: "This is the child guess. The sun stays over the land. The far side is dark. The water sits there. The frames argue against it, because the sun was present and then gone. The button holds the globe still so you can look at the guess. It does not change the game.",
+  hub: "The Hub is written. Border Zone on the colour key is Swampfeeder Canyon, 255,40,40. Zones 20.32 and 20.33. Not pinned.",
+  squin: "Squin is the same Border Zone colour. Zone 18.35 is in the swamp rendezvous save. Not pinned."
+};
+let guessHold = false;
+let focus = "sea";
+let rot = 0;
+const map = document.getElementById("map");
+const mctx = map.getContext("2d");
+const globe = document.getElementById("globe");
+const gctx = globe.getContext("2d");
+const plate = new Image();
+
+const RIB_U = 0.415;
+const RIB_V = 0.270;
+function paintPlate() {
+  mctx.imageSmoothingEnabled = false;
+  if (plate.complete && plate.naturalWidth) mctx.drawImage(plate, 0, 0, map.width, map.height);
+  const x = RIB_U * map.width;
+  mctx.strokeStyle = "#f2d48a";
+  mctx.lineWidth = 3;
+  mctx.beginPath();
+  mctx.moveTo(x, 0);
+  mctx.lineTo(x, map.height);
+  mctx.stroke();
+  function ink(text, x, y, size) {
+    mctx.font = size + "px Georgia";
+    mctx.lineWidth = 4;
+    mctx.strokeStyle = "#0c1218";
+    mctx.strokeText(text, x, y);
+    mctx.fillStyle = "#f2d48a";
+    mctx.fillText(text, x, y);
+  }
+  ink("N", 760, 36, 28);
+  ink("Great Desert", 798, 28, 16);
+  ink("the sun rises here", 798, 48, 16);
+  mctx.beginPath();
+  mctx.arc(790, 92, 18, Math.PI, Math.PI * 2);
+  mctx.strokeStyle = "#fff4c2";
+  mctx.lineWidth = 3;
+  mctx.stroke();
+  ink("W", 14, 520, 18);
+  ink("sea, meets north", 28, 490, 15);
+  ink("E", 990, 520, 18);
+  ink("S", 500, 1008, 18);
+  document.getElementById("when").textContent = "North is the top. The sun was seen rising there, in the Great Desert. The walk is east along that edge, then south. The zone chart is not this colour plate.";
+}
+
+let platePx = null;
+plate.onload = function () {
+  paintPlate();
+  const scratch = document.createElement("canvas");
+  scratch.width = plate.naturalWidth;
+  scratch.height = plate.naturalHeight;
+  const sctx = scratch.getContext("2d");
+  sctx.drawImage(plate, 0, 0);
+  platePx = sctx.getImageData(0, 0, scratch.width, scratch.height).data;
+};
+plate.src = "human-plate.png";
+function samplePlate(u, v) {
+  if (!platePx) return [24, 78, 140];
+  const w = plate.naturalWidth, h = plate.naturalHeight;
+  const x = Math.max(0, Math.min(w - 1, (u * w) | 0));
+  const y = Math.max(0, Math.min(h - 1, (v * h) | 0));
+  const i = (y * w + x) * 4;
+  return [platePx[i], platePx[i + 1], platePx[i + 2]];
+}
+const stars = [];
+for (let i = 0; i < 220; i++) stars.push([(i * 97 % 1000) / 1000, (i * 57 % 1000) / 1000, 0.25 + (i % 6) * 0.08]);
+function drawGlobe() {
+  const w = globe.width, h = globe.height;
+  const cx = w * 0.5, cy = h * 0.46, R = Math.min(w, h) * 0.055;
+  const img = gctx.createImageData(w, h);
+  const data = img.data;
+  const ocean = [24, 78, 140];
+  for (let py = 0; py < h; py++) {
+    for (let px = 0; px < w; px++) {
+      const i = (py * w + px) * 4;
+      data[i] = 7; data[i + 1] = 11; data[i + 2] = 16; data[i + 3] = 255;
+      const x = px - cx, y = py - cy;
+      if (x * x + y * y > R * R) continue;
+      const z = Math.sqrt(Math.max(0, R * R - x * x - y * y));
+      const lon = Math.atan2(x, z);
+      const lat = Math.asin(Math.max(-1, Math.min(1, y / R)));
+      let u = RIB_U + rot - lon / Math.PI;
+      u = u - Math.floor(u);
+      const v = (lat + Math.PI / 2) / Math.PI;
+      const rgb = samplePlate(u, v);
+      const sunAng = rot + Math.PI;
+      const sunDir = Math.atan2(Math.sin(sunAng) * 0.36, Math.cos(sunAng));
+      let turn = Math.atan2(y, x) - sunDir;
+      while (turn > Math.PI) turn -= Math.PI * 2;
+      while (turn < -Math.PI) turn += Math.PI * 2;
+      const day = Math.cos(turn);
+      const light = day > 0 ? 0.22 + 0.78 * day : 0.06;
+      data[i] = rgb[0] * light;
+      data[i + 1] = rgb[1] * light;
+      data[i + 2] = rgb[2] * light;
+    }
+  }
+  gctx.putImageData(img, 0, 0);
+  stars.forEach(function (s) {
+    gctx.fillStyle = "rgba(230,224,212," + s[2] + ")";
+    gctx.fillRect(s[0] * w, s[1] * h, 2, 2);
+  });
+  const tilt = 0.36;
+  function path(rx, stroke) {
+    gctx.beginPath();
+    gctx.ellipse(cx, cy, rx, rx * tilt, 0, 0, Math.PI * 2);
+    gctx.strokeStyle = stroke;
+    gctx.lineWidth = 1.5;
+    gctx.stroke();
+  }
+  function onPath(ang, rx, rad, fill, label) {
+    const bx = cx + Math.cos(ang) * rx;
+    const by = cy + Math.sin(ang) * rx * tilt;
+    gctx.beginPath();
+    gctx.arc(bx, by, rad, 0, Math.PI * 2);
+    gctx.fillStyle = fill;
+    gctx.fill();
+    gctx.font = "14px Georgia";
+    gctx.fillStyle = "#e6d7c3";
+    gctx.fillText(label, bx + rad + 4, by - rad);
+  }
+  const sunRx = w * 0.44, planetRx = w * 0.30;
+  path(sunRx, "rgba(255,244,194,0.7)");
+  path(planetRx, "rgba(196,164,116,0.8)");
+  [[w * 0.12, "rgba(230,224,212,0.28)"], [w * 0.18, "rgba(230,224,212,0.28)"], [w * 0.24, "rgba(230,224,212,0.28)"], [w * 0.36, "rgba(230,224,212,0.28)"]].forEach(function (ring) { path(ring[0], ring[1]); });
+  const sunAng = rot + Math.PI;
+  const earthAng = rot * 0.35 - 1.1;
+  onPath(sunAng, sunRx, 11, "#fff4c2", "day sun");
+  onPath(rot, sunRx, 5, "#e4d2ff", "night sun");
+  const ex = cx + Math.cos(earthAng) * planetRx;
+  const ey = cy + Math.sin(earthAng) * planetRx * tilt;
+  const illum = (1 - Math.cos(earthAng - sunAng)) / 2;
+  gctx.save();
+  gctx.beginPath();
+  gctx.arc(ex, ey, 16, 0, Math.PI * 2);
+  gctx.fillStyle = "#141c28";
+  gctx.fill();
+  gctx.clip();
+  const shift = (1 - illum) * 22;
+  gctx.beginPath();
+  gctx.arc(ex + Math.cos(sunAng) * shift, ey + Math.sin(sunAng) * shift * tilt, 16, 0, Math.PI * 2);
+  gctx.fillStyle = "#c5d4cf";
+  gctx.fill();
+  gctx.restore();
+  gctx.fillStyle = "#e6d7c3";
+  gctx.font = "14px Georgia";
+  gctx.fillText("Jupiter", ex + 20, ey - 16);
+  [[w * 0.12, 1.8, "Io"], [w * 0.18, 3.6, "Europa"], [w * 0.24, 7.2, "Ganymede"], [w * 0.36, 16.7, "Callisto"]].forEach(function (m) {
+    onPath(rot * (16.7 / m[1]), m[0], 4, "#d7e4ff", m[2]);
+  });
+  gctx.beginPath();
+  gctx.arc(cx, cy, R, 0, Math.PI * 2);
+  gctx.strokeStyle = "#c4a574";
+  gctx.lineWidth = 2;
+  gctx.stroke();
+  gctx.strokeStyle = "#f2d48a";
+  gctx.lineWidth = 2;
+  gctx.beginPath();
+  gctx.moveTo(cx, cy - R);
+  gctx.lineTo(cx, cy + R);
+  gctx.stroke();
+  gctx.fillStyle = "#f2d48a";
+  gctx.font = "14px Georgia";
+  gctx.fillText("N", cx - 5, cy - R - 6);
+  gctx.fillStyle = "#e6d7c3";
+  gctx.font = "13px Georgia";
+  gctx.fillText("Kenshi", cx + R + 4, cy + 4);
+  gctx.fillStyle = "#9bb7c9";
+  gctx.font = "13px Georgia";
+  gctx.fillText("A moon of Jupiter. The large body is Jupiter. Which of the four is open.", 12, h - 34);
+  gctx.fillText("Io about 1.8 days · Europa 3.6 · Ganymede 7.2 · Callisto 16.7. Earth days.", 12, h - 16);
+  if (!guessHold) rot += 0.006;
+  requestAnimationFrame(drawGlobe);
+}
+requestAnimationFrame(drawGlobe);
+
+function show(id) {
+  focus = id;
+  document.getElementById("card").textContent = TEXTS[id];
+  document.querySelectorAll("aside button").forEach(function (b) {
+    b.classList.toggle("on", b.id === "b-" + id);
+  });
+  paintPlate();
+}
+document.getElementById("clock").addEventListener("input", paintPlate);
+document.getElementById("b-lock").addEventListener("click", function () { guessHold = false; show("lock"); });
+document.getElementById("b-venge").addEventListener("click", function () { show("venge"); });
+document.getElementById("b-leviathan").addEventListener("click", function () { show("leviathan"); });
+document.getElementById("b-fog").addEventListener("click", function () { show("fog"); });
+document.getElementById("b-guess").addEventListener("click", function () { guessHold = true; show("guess"); });
+document.getElementById("b-hub").addEventListener("click", function () { show("hub"); });
+document.getElementById("b-squin").addEventListener("click", function () { show("squin"); });
+document.getElementById("b-order").addEventListener("click", function () {
+  const line = document.createElement("div");
+  const name = ({ lock: "the sky watch", venge: "the Venge, day then night", leviathan: "the Leviathan Coast", fog: "the Fog Islands and the open sea", guess: "the guess only, the body stays" })[focus] || "a written town, still not a pin";
+  line.textContent = "Nameless_0 ordered toward " + name + ". The body has not moved.";
+  document.getElementById("orders").prepend(line);
+});
+show("lock");
+(function () {
+  const route = document.getElementById("route");
+  if (!route) return;
+  const c = route.getContext("2d");
+  const w = route.width, h = route.height;
+  const marks = [[6, 36, "water"], [14, 0, "leviathan"], [30, 0, "darkfinger"], [36, 0, "desert"], [44, 7, "east"], [60, 3, "corner"]];
+  const X = 62, Y = 40;
+  function px(x, y) { return [16 + (x / X) * (w - 32), 16 + (y / Y) * (h - 36)]; }
+  c.strokeStyle = "#f2d48a";
+  c.lineWidth = 2;
+  c.beginPath();
+  marks.forEach(function (m, i) {
+    const p = px(m[0], m[1]);
+    if (i === 0) c.moveTo(p[0], p[1]); else c.lineTo(p[0], p[1]);
+  });
+  c.stroke();
+  c.fillStyle = "#fff4c2";
+  c.font = "13px Georgia";
+  marks.forEach(function (m) {
+    const p = px(m[0], m[1]);
+    c.beginPath();
+    c.arc(p[0], p[1], 4, 0, Math.PI * 2);
+    c.fill();
+    c.fillText(m[2], p[0] + 6, p[1] - 6);
+  });
+  const sun = px(36, 0);
+  c.beginPath();
+  c.arc(sun[0], sun[1] + 10, 8, Math.PI, Math.PI * 2);
+  c.strokeStyle = "#fff4c2";
+  c.stroke();
+})();
+const indexList = document.getElementById("index-list");
+const indexCount = document.getElementById("index-count");
+const indexQ = document.getElementById("index-q");
+let indexRows = [];
+function paintIndex() {
+  const q = indexQ.value.trim().toLowerCase();
+  const shown = indexRows.filter(function (row) { return !q || row.text.toLowerCase().indexOf(q) >= 0; });
+  indexList.textContent = "";
+  shown.forEach(function (row) {
+    const div = document.createElement("div");
+    div.textContent = row.text;
+    indexList.appendChild(div);
+  });
+  indexCount.textContent = shown.length + " shown of " + indexRows.length + ".";
+}
+indexQ.addEventListener("input", paintIndex);
+fetch("zones.json").then(function (r) { return r.json(); }).then(function (zones) {
+  return fetch("cities.json").then(function (r) { return r.json(); }).then(function (cities) {
+    zones.surface.forEach(function (z) {
+      indexRows.push({ text: "Surface. " + z.name + " " + z.rgb.join(",") + (z.region ? " — " + z.region : "") + (z.squares ? ". Squares " + z.squares : "") });
+    });
+    zones.spawn_areas.forEach(function (z) {
+      indexRows.push({ text: "Zone. " + z.name + " " + z.rgb.join(",") + (z.in_use === false ? ". The table says this row does not seem to be in use" : "") });
+    });
+    cities.cities.forEach(function (c) {
+      indexRows.push({ text: "City. " + c.name + (c.faction ? ", " + c.faction : "") + (c.region ? ", " + c.region : "") });
+    });
+    cities.sites.forEach(function (c) {
+      indexRows.push({ text: "Site. " + c.name });
+    });
+    paintIndex();
+  });
+});
+</script>
+</body>
+</html>

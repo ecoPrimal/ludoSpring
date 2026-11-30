@@ -1,0 +1,67 @@
+{
+  "when": "2026-11-30",
+  "source": "https://kenshi.fandom.com/wiki/Severed_Limbs",
+  "also": [
+    "https://kenshi.fandom.com/wiki/Robot_Limbs",
+    "https://kenshi.fandom.com/wiki/Guide_to_Health"
+  ],
+  "law": "A natural limb that drops is an item. The page never slots that item back onto a body. What goes on a stump, and what can move to another person, is a robot limb.",
+  "sever": {
+    "eaten": "A limb severs when one hit takes it below -100% of its max health, and the severing frequency is not Never. The loading tip says this needs a sharp weapon. The Robot Limbs page says that tip is wrong: any attack can do it.",
+    "default_frequency": "Rare. Frequent means a limb at -100% health is severed at once.",
+    "animals": "Animals never lose limbs and cannot wear prosthetics.",
+    "bleeding": "Loss adds 0.2 bleeding and 0.002 steady bleeding per point of cut damage and negative bandaged health on that limb. Steady bleeding stops when bandaged, or at once when a robot limb is fitted."
+  },
+  "flesh_item": {
+    "drops_for": ["Human (Greenlander, Scorchlander)", "Shek", "Hive", "Cannibal", "Cannibal Skav"],
+    "slots": ["right arm", "left arm", "right leg", "left leg"],
+    "weight_kg": 1,
+    "value": 0,
+    "sell_value": 0,
+    "charges": "10/10",
+    "keeps": "The page says the item keeps the owner's shape, size, skin colour, and muscle mass, until a Bonedog picks it up, when it scales to the dog.",
+    "eaten_by": ["Bonedog", "Boneyard Wolf"],
+    "not_eaten": "No sentence on these pages puts the flesh item back on the owner or onto another body. The loading tip calls the loss permanent and sends you to a robotic replacement. The charge count is recorded and not interpreted as a graft.",
+    "string_oddity": "The Cannibal and Cannibal Skav item blurbs on the page still say 'of a human'."
+  },
+  "robot_limb": {
+    "fits": "Only after the natural limb is gone, including on a Skeleton. The Limbs button appears, and the part equips like armour. Left and right are different items. Once worn, it does not count toward encumbrance.",
+    "moves": "It is equipment. Taken off, it can be put on another person who is already missing that side.",
+    "care": "Cut damage is repaired with a Skeleton Repair Kit. Wear is 4% of damage taken and lowers max health. A Skeleton Repair Bed clears the wear.",
+    "craft": {
+      "stations": ["Skeleton Limb Bench", "Robotics Bench"],
+      "blueprints": "None. Research in the Crafting tree unlocks them.",
+      "tech": "Economy at level 4, Skeleton limbs at level 5, the rest at level 6.",
+      "cannot_craft": ["Steady Arm", "Thief's Arm"],
+      "quality": "The crafter's Robotics skill, plus chance, plus penalties if the crafter is unwell or in low light. The page says a robotics crafter can reach a skill where every product is max quality. The stat table below is Masterwork only."
+    },
+    "shops": ["Hive Robotics Shop", "Mongrel Robotics Workshop", "Robotics Shop", "Robotics Workshop", "Travel and Repairs Shop"],
+    "best_shelf": "Black Desert City Robotics Shop. Hive shops lean Economy. The other shelves are usually run by Skeletons.",
+    "holy_nation": "A character in robot limbs is treated as a Skeleton and attacked unless Holy Nation reputation is 50 or higher. At 50 or higher they still cannot talk to Phoenix, Paladins, priests, or shopkeepers until the limbs come off. Patrolling Holy Nation trade caravans can still be traded with.",
+    "page_note_1_0_68": "The page says that as of 1.0.68 the unarmed damage bonus on these limbs still does nothing. The install on this chair is 1.0.65. That line is not confirmed against the install.",
+    "masterwork": {
+      "left_arm": [
+        {"name": "Economy Arm", "price": 3207, "max_hp": 95},
+        {"name": "Skeleton Arm", "price": 16586, "max_hp": 170, "dexterity": "+25%", "unarmed": "+3"},
+        {"name": "KLR Series Arm", "price": 32075, "max_hp": 245, "strength": "+10%", "dexterity": "+10%", "unarmed": "+4"},
+        {"name": "Industrial Lifter Arm", "price": 25660, "max_hp": 195, "strength": "+23.75%", "unarmed": "+3"},
+        {"name": "Steady Arm", "price": 25660, "max_hp": 145, "craftable": false, "crossbow": "+25%", "dexterity": "+20%"}
+      ],
+      "right_arm": [
+        {"name": "Economy Arm", "price": 3207, "max_hp": 95},
+        {"name": "Skeleton Arm", "price": 18391, "max_hp": 170, "dexterity": "+25%", "unarmed": "+3"},
+        {"name": "KLR Series Arm", "price": 32075, "max_hp": 245, "strength": "+10%", "dexterity": "+10%", "unarmed": "+4"},
+        {"name": "Industrial Lifter Arm", "price": 25660, "max_hp": 195, "strength": "+23.75%", "unarmed": "+3"},
+        {"name": "Thief's Arm", "price": 25660, "max_hp": 145, "craftable": false, "lockpicking": "+25%", "thievery": "+25%", "dexterity": "+20%"}
+      ],
+      "each_leg": [
+        {"name": "Economy Leg", "price": 4561, "max_hp": 95, "stealth": "-14%", "athletics": "-14%", "swimming": "-50%"},
+        {"name": "Skeleton Leg", "price": 18293, "max_hp": 170, "stealth": "-42%", "athletics": "+10%", "swimming": "-25%"},
+        {"name": "KLR Series Leg", "price": 27367, "max_hp": 290, "stealth": "-52%", "swimming": "-50%"},
+        {"name": "Stealth Leg", "price": 18440, "max_hp": 170, "stealth": "+25%", "athletics": "+4%", "swimming": "-25%"},
+        {"name": "Scout Leg", "price": 18440, "max_hp": 145, "stealth": "-8%", "athletics": "+38%", "swimming": "-1%"}
+      ]
+    },
+    "price_split": "Masterwork Skeleton Arm is c.16,586 on the left and c.18,391 on the right. The legs match left to right."
+  }
+}

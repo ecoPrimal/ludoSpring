@@ -1,0 +1,29 @@
+{
+  "when": "2026-11-30",
+  "law": "A later save of the same company is a junction. Shared names are the thread. A smaller zone count is a split in the record, not a rewind of the world.",
+  "company": "Skins and Stork are in the first save. The others join at later junctions. Hashish is alive in every April save that names him. The live frames say Hashish has died from blood loss. That death is not in the April files, and the live folder _current1 was empty when it was read.",
+  "junctions": [
+    {"when": "2026-04-17 12:55", "save": "slave_start", "zones": 12, "joined": ["Skins", "Stork"]},
+    {"when": "2026-04-18 19:11", "save": "escaping", "zones": 12, "holds": ["Skins", "Stork"]},
+    {"when": "2026-04-19 10:08", "save": "at the hub", "zones": 55, "holds": ["Skins", "Stork"]},
+    {"when": "2026-04-19 16:43", "save": "first raid", "zones": 72, "holds": ["Skins", "Stork"]},
+    {"when": "2026-04-19 19:32", "save": "swampBaseRendevous", "zones": 82, "joined": ["Ruka", "Kang", "Oron", "Voth"]},
+    {"when": "2026-04-21 09:29", "save": "headedSouthRecruiting", "zones": 135, "joined": ["Hashish"]},
+    {"when": "2026-04-21 15:51", "save": "SkinsAndStorkSplitToResettle", "zones": 151, "joined": ["Headshot"]},
+    {"when": "2026-04-21 20:58", "save": "StorkReturns", "zones": 172, "joined": ["Hobbs"]},
+    {"when": "2026-04-22 11:22", "save": "buildingAnArmy", "zones": 151, "note": "Zone count fell from 172. The names continue."},
+    {"when": "2026-04-22 18:00", "save": "ScoutingTheHN", "zones": 152, "joined": ["Binn"]},
+    {"when": "2026-04-22 22:53", "save": "highhQualWeaponsAndArmor", "zones": 155},
+    {"when": "2026-04-24 12:33", "save": "brothersExploreShun", "zones": 201},
+    {"when": "2026-04-24 20:22", "save": "returnToShun", "zones": 81, "note": "Same names, including Hashish. Written ground shrinks from 201 to 81."},
+    {"when": "2026-11-18 06:39", "save": "gaia.root@reborn.kensh_oOo_i!", "zones": 28, "holds": ["Hobbs", "Stork"], "note": "Two of the names. Not proven to be the same file."},
+    {"when": "2026-11-26 09:33", "save": "quicksave", "zones": 8, "note": "Those names were not in the short read."},
+    {"when": "2026-11-30 09:04", "save": "kenshi.2", "zones": 9, "note": "The cage cluster. Those names were not in the short read."}
+  ],
+  "live_frames": {
+    "ground": "Desert hills, dry palms, a ridge. Portraits Voth, Oron, Ruka, Kang. Nameplates include Headshot, Stubs, Muso, Binn, Hobbs, Ate Dust, Skins.",
+    "event": "Hashish has died from blood loss.",
+    "sky_night": "A large blue-green body, a smaller pale body, a purple point, and the star field.",
+    "sky_day": "The large body is brilliant and close. A smaller intense disk sits beside it. That smaller disk is the sun in these frames. It is not behind the large body in the pictures sent."
+  }
+}

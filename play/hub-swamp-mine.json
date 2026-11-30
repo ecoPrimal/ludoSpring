@@ -1,0 +1,27 @@
+{
+  "when": "2026-11-30",
+  "law": "A platoon still in a save is someone that save has met. It is not a census of the town the camera is looking at.",
+  "new_file": {
+    "name": "kenshi.2",
+    "written": "2026-11-30 09:04",
+    "zones": "Nine zones, x 20..22, y 18..21. The same cluster as the cage.",
+    "still_holding": "Rebirth Slaves, the Holy Nation, Outlaws, Mercenary Guild, Crimson Rogues, Settlers, Wolves, Nameless_0."
+  },
+  "mined_instead": {
+    "at_the_hub": {
+      "zones": 55,
+      "span": "x 19..27, y 18..35",
+      "hub_band": ["zone.19.33", "zone.20.32", "zone.20.33", "zone.21.31", "zone.21.32", "zone.22.32", "zone.22.33", "zone.23.31", "zone.23.32", "zone.23.33", "zone.24.31", "zone.24.32", "zone.25.32", "zone.25.33", "zone.25.34", "zone.26.33", "zone.26.34", "zone.27.35"],
+      "squin_zone": "zone.18.35 is not in this save.",
+      "platoons_met": ["The Holy Nation 107", "Drifters 16", "Rebirth Slaves 12", "Dust Bandits 12", "Holy Nation Outlaws 8", "Tech Hunters 7", "Skeletons 6", "Shinobi Thieves 4", "Mercenary Guild 4", "Trade Ninjas 2", "United Cities 2", "Shek Kingdom 1", "Hounds 1"]
+    },
+    "swamp_base_rendezvous": {
+      "zones": 82,
+      "span": "x 16..30, y 18..39",
+      "squin_zone": "zone.18.35 is in this save.",
+      "south_of_the_hub_band": ["zone.16.37", "zone.16.38", "zone.16.39", "zone.17.38", "zone.17.39", "zone.18.39"],
+      "platoons_met": ["The Holy Nation 140", "Drifters 27", "Shek Kingdom 17", "Tech Hunters 15", "Swampers 7", "Mercenary Guild 6", "Skeletons 6", "Shinobi Thieves 6", "Dust Bandits 5", "Holy Nation Outlaws 3", "Hounds 1"]
+    }
+  },
+  "gap_for_the_walk": "The Hub band is written. Squin's zone is written in the swamp save. South of that band this mine has only six zones, x 16..18 and y 37..39. The ground between the Hub band and those six, and anything past them, is the walk."
+}

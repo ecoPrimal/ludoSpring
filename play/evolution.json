@@ -1,0 +1,7 @@
+{
+  "when": "2026-11-30",
+  "origin": "701 zone files under the Kenshi data folder. That count is the authored world. A zone file is the origin. A save writes a copy only after the company has been there.",
+  "opened": "The 13:29 quicksave holds 185 of those zones. The other 516 are still only the install. They are not missing. They have not been departed into.",
+  "law": "All of Kenshi evolving from the start is the diff. Each save adds the zones and the squads the walk just built. A smaller count is a split in the record, not a rewind. Nothing unwalked is invented into the save.",
+  "this_company": "Water at zone.6.36 and zone.11.38, then Raptor Island, then the Leviathan Coast up to zone.14.0, then Darkfinger out to zone.30.0, then the Great Desert east to zone.36.0 and south to zone.44.7. The sun was seen rising at the northern pole. Zagan and Senshi are the squad in the file."
+}

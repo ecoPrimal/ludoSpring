@@ -1,0 +1,30 @@
+{
+  "when": "2026-11-30 13:22",
+  "process": "kenshi_x64 pid 23576, started 07:48. Window title Kenshi 1.0.65 - x64 (Newland).",
+  "state": "Not frozen. Over two seconds it used about 2.7 seconds of CPU and held about 7.7 GB. The window still answers. The last zone write was 13:18:49.",
+  "do_not": "Do not kill it, do not pull a mod, and do not edit Plugins_x64.cfg while this load is running. A change on disk does not reach a session that is already open.",
+  "weight": {
+    "zone.18.3": 2325794,
+    "zone.28.1": 1059417,
+    "zone.27.1": 281764,
+    "zone.30.3": 129694,
+    "cannibal_squads": 22,
+    "cannibal_bytes": 6731650
+  },
+  "note": "The lock is the first visit. Darkfinger brought one 2.3 MB zone, one 1.1 MB zone, and 22 cannibal squads. That work is in memory now. The next time this ground is loaded from the save, it should not be built again.",
+  "busy_scene": {
+    "goal": "Keep the crowds. Make the first build of a busy scene finish.",
+    "already_raised": {
+      "global_population": 1.4,
+      "squad_size": 1.56,
+      "max_faction_size": 609,
+      "max_squad_size": 170,
+      "max_squads": 16,
+      "view_distance": 6061,
+      "npc_range": 3840.16,
+      "fast_zone_hopping": 1
+    },
+    "not_yet": "RE_Kenshi PreloadHeightmap is false, and ProfileLoads is false. Preload pays the heightmap at startup instead of at the region edge. ProfileLoads writes which file stalls. Neither reaches this session. They wait until the screen clears, and the population multipliers are not cut.",
+    "source": "settings.cfg and RE_Kenshi.ini, read while the load was still running. Neither file was written."
+  }
+}

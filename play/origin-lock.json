@@ -1,0 +1,20 @@
+{
+  "when": "2026-11-30",
+  "law": "The authored zone files are the origin. Every launch of the exe reads that same world. A startoff then places a squad, and a save is that departure. Scrolling back to before the exe is reading the zone files, not rewinding the running process.",
+  "squad_origin_is_not_the_world_origin": "This sitting is the slave start. Its save has written zones 20-22 by 18-21, the northwest cluster, which is Rebirth. Another start, such as the save named at the hub, leaves the same authored world from a different zone. The world origin does not move. The squad origin does.",
+  "plate": "data/planner/biomemap.png, 1024x1024, copied from the install newland/land/biomemap.png.",
+  "coordinates": {
+    "kind": "zone index",
+    "files_on_disk": 701,
+    "x": "2..62",
+    "y": "0..62",
+    "axis": "North is the top of this texture. A corner-to-corner stretch of zone x 2..62 and y 0..62 was tested. The Rebirth cluster fell on pixel 326,325, colour 255,100,0, an orange cell. The northwest coast of this texture is not that cell. Pins stay off the plate until one zone is surveyed against it."
+  },
+  "marks": {
+    "this_sitting": {"save": "autosave1", "zones_written_because_the_camera_is_here": ["zone.20.19", "zone.20.20", "zone.21.18", "zone.21.19", "zone.21.20", "zone.21.21", "zone.22.19", "zone.22.20", "zone.22.21"]},
+    "the_hub": {"zones": ["zone.20.32", "zone.20.33"], "what_we_can_see_from_here": "Authored town. Bar, Shinobi tower, one intact shack. Not the live ledger."},
+    "squin": {"zones": ["zone.18.35"], "what_we_can_see_from_here": "Authored town. Armour, two bars, general, police, travel gear, weapon shop. Not the live ledger."}
+  },
+  "clock": "The save stores updatetime as binary. A day number was not decoded. The desk does not invent one.",
+  "hud": "The public globe is Earth: latitude, longitude, a plate, pins, a clock. This desk is the same machine on zone indices. It does not publish the plate, and it does not paste Kenshi onto Earth's coordinates."
+}

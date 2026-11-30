@@ -1,0 +1,41 @@
+{
+  "when": "2026-11-30",
+  "law": "mods.cfg is the live stack. A file on disk is not loaded until that list names it. This desk reads the stack. It does not write Plugins_x64.cfg and it does not order the squad.",
+  "what_reborn_is": {
+    "viewer": "A standalone window. It draws the biome map. It is not the game and it is not the mod manager.",
+    "forge": "A writer of .mod files. It is not a manager of the stack.",
+    "manager": "Not built. The baseline is the list below. Workshop and Nexus come after this list is the habit.",
+    "alongside": "Forgotten Construction Set edits the disk. The running game keeps the list it loaded at startup. A saved mod is visible after a reload."
+  },
+  "loaded_in_order": [
+    "Genesis",
+    "Godsend EXP 5x",
+    "KenshiLua",
+    "GaiaMind",
+    "Robot Spider AI Cores",
+    "Bigger Mines"
+  ],
+  "on_disk_not_loaded": [
+    "Gaia Sovereign QoL",
+    "Gaia Training Grounds"
+  ],
+  "workshop_present_not_in_mods_cfg": [
+    "Dark UI",
+    "In-Game Biome Map",
+    "Esata Fix",
+    "Extended Camping",
+    "blot smithy fix",
+    "Minor Faction Pacifiers - RW Compatibility patch",
+    "More Respect for Healing",
+    "Reduced Raid Duration",
+    "Nice Map",
+    "Dialogue Expanded",
+    "Dark Hive",
+    "camping_materials",
+    "Advanced Training",
+    "shops have more items +",
+    "Pocket Change"
+  ],
+  "nexus": "No local Nexus load list. The trending ingest is not this stack.",
+  "plugin_already_on_the_line": "RE_Kenshi is already named in Plugins_x64.cfg. This round does not add a plugin."
+}

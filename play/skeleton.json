@@ -1,0 +1,17 @@
+{
+  "when": "2026-11-30",
+  "source": "https://kenshi.fandom.com/wiki/Skeleton",
+  "law": "A Skeleton is a person and a machine. The race page calls them sentient robots. Origin and maker are not on the page.",
+  "eaten": "Nobody on the page knows where they came from or how they were made. They are suspected to be thousands of years old. They feel, and they do not show it on a face. No hunger. Immune to weather. They cross water and acid without swimming. Body fluid is listed as oil. Knockout reads Rebooting. Repair uses a Skeleton Repair Kit and trains Robotics. Stun damage heals 2 to 3 times faster than a Greenlander, and they bleed less than the playable organic races. Wear is permanent until a Skeleton Bed: the loading tip says accumulated damage lowers max HP, and the repair bed is what puts it back.",
+  "playable": ["Skeleton", "P4 Unit", "Soldierbot"],
+  "needs_a_mod_to_play": ["Screamer MkI", "Skeleton MKII Screamer", "Skeleton Log-Head MKII", "Skeleton P4MkII"],
+  "body": "Armour only in the ARMOR and PANTS slots. They still have to lose a natural limb before a robot limb will fit. See data/planner/limb-law.json.",
+  "holy_nation": "Attacked on sight. An escort does not help. Tied with Shek for the slowest run speed of any playable humanoid, so leaving a Paladin is hard early.",
+  "memory": {
+    "eaten": "The page says they are long-lived and have limited memory, so they usually reset every few centuries. Ones who do not reset are at constant risk of losing their sanity. The page says Iyo hints that they remember the past and the Extinction, and act together so that involvement stays hidden.",
+    "not_eaten": "This is not Cat-Lon's year and it is not his CPU text. The CPU slide is already in kenshi-catalog.json. Nothing on this page says Cat-Lon skipped a reset."
+  },
+  "thrall": "In the lore on this page, removing a Skeleton's head can enthrall them into a thrall with no individuality. The player cannot do that.",
+  "beds": "Hive villages about c.800. Black Desert City about c.200. Skin Bandit and Skeleton Bandit beds are free to use. An organic race is warned off the Skin Bandit beds. Savant of the Skin Bandits wants a Skeleton speaker if you mean to ally.",
+  "repair_kit_pin": "The page names the southeast Deadlands Armoury Ruin as undefended and always holding two repair kits."
+}

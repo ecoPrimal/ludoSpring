@@ -1,0 +1,48 @@
+{
+  "when": "2026-11-30",
+  "origin": "Rebirth",
+  "law": "The sky is the clock. The ground is the place. Rebirth is mark zero. A star field that is one texture does not yet give a latitude. Two known towns plus the origin are the first triangle.",
+  "this_session_loaded": [
+    "data/materials/SkyX/SkyX.material",
+    "data/materials/SkyX/SkyX_Starfield.dds",
+    "data/materials/planet01.mesh",
+    "data/materials/moon_HI.dds",
+    "data/materials/moon2_HI.dds",
+    "data/materials/forward/moon.material"
+  ],
+  "bodies": [
+    {"id": "starfield", "what": "One painted field, SkyX_Starfield.dds, on the skydome. It turns with the dome. It is not a list of named stars.", "moves": true},
+    {"id": "planet01", "what": "planet01.mesh. The large body. Opened by this run of the game.", "moves": true},
+    {"id": "moon", "what": "moon_HI.dds on material Moon.", "moves": true},
+    {"id": "moon2", "what": "moon2_HI.dds on material Moon2.", "moves": true},
+    {"id": "skyx-moon", "what": "SkyX's own moon pass. The material sets uMoonPhase to 0.25 0.6 1. That number is the shader's phase, not a Kenshi calendar date.", "moves": true}
+  ],
+  "on_disk_not_loaded_this_run": {
+    "caelum_point_stars": "data/materials/caelum/skysetup.os. A demo sky. Epoch line is julian_day 2451545.0, which is the library's J2000 sample. magnitude_scale 2.51189. This run's file log did not open that script. Those latitude and longitude lines are the demo observer, not Rebirth."
+  },
+  "seen_2026-11-30": {
+    "reading": "The large body fills the sky the way a planet fills the sky of a moon. The files name that mesh planet01. Moon and Moon2 are the other two textures. The ground's own file does not call Kenshi a moon. The scale in the frames is the reason for that reading.",
+    "eclipse": "In these frames the sun is the smaller intense disk, beside the large body, in an orange sky. An eclipse on this sky is that smaller disk moving behind the large body. These pictures do not yet show it there. They show the two apart.",
+    "forbidden_isle_paused": "13:39, paused, at the tip of Forbidden Isle. The large body is a crescent, lit along the lower limb, the rest of it dark. A smaller crescent sits to its right. Stars show in the black around them. The black in this frame is the unlit face and the night sky. It is not the spine. A black hole remains a child guess. This frame does not show the planets gone."
+  },
+  "earth_standard": {
+    "reading": "The previous ruler. Kenshi read as Luna, Earth as the large body. Kept as the ruler it replaced.",
+    "scale": "About 29.5 Earth days from new to new."
+  },
+  "jupiter_decision": {
+    "reading": "Kenshi is a moon of Jupiter. The large body in the sky, the mesh named planet01, is Jupiter under this decision. Which moon is not chosen.",
+    "room": "The four great moons are the space. Io about 1.8 Earth days, Europa about 3.6, Ganymede about 7.2, Callisto about 16.7. A locked moon's sun-cycle is its orbit, so the day can be any of those. Jupiter from a close moon fills much more sky than Earth does from the Moon.",
+    "not_measured": "The ground file does not call Kenshi a moon. No Kenshi distance to Jupiter was measured. The game clock was not converted."
+  },
+  "not_eaten": [
+    "A name or coordinate for any single star inside SkyX_Starfield.dds.",
+    "An altitude of planet01, moon, or moon2 measured from Rebirth. Frame 1084 was a cliff, not a sky.",
+    "Proof that walking the map changes the sky. Until that is read from the game, the field is one clock for the whole land."
+  ],
+  "triangle": [
+    {"id": "rebirth", "role": "origin", "where": "Slave start. Northwest. Holy Nation. The cage."},
+    {"id": "the-hub", "role": "mark", "where": "Border Zone. Zones zone.20.32 and zone.20.33. String id 18919-Newwworld.mod."},
+    {"id": "squin", "role": "mark", "where": "Border Zone. Zone zone.18.35. East of Admag."}
+  ],
+  "how_a_fix_works": "Stand at Rebirth and write the time when a large body crosses a fixed cliff or a pole. Walk to the Hub. The sky clock says how long the walk took. The ground says the direction. Squin is the second ground mark. That triangle is the start of the map. Named stars come later, from a catalog the files do not contain yet."
+}
