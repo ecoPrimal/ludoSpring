@@ -43,6 +43,14 @@
     "new_zones": ["zone.50.7", "zone.50.8", "zone.51.7", "zone.51.8", "zone.59.3", "zone.60.3"],
     "note": "Six zones past zone.44.7. zone.59.3 and zone.60.3 are the east edge of the index, three rows down from the top. The save does not name the isle. The heavy files are zone.51.8 and zone.60.3. The game map's own bar is marked to 100 km. That bar is not a measured distance to the isle."
   },
+  "the_hook": {
+    "save": "Live session _current2, 14:11. The packed quicksave on disk is still 13:15.",
+    "place": "Reported as The Hook. About 70 percent of the circumnavigation, by his count. That percent is the report, not a measured fraction of the shore.",
+    "live_zones": ["zone.20.55", "zone.22.53", "zone.23.53", "zone.29.57", "zone.29.58", "zone.30.56", "zone.30.58", "zone.30.59", "zone.31.57", "zone.31.58", "zone.32.57", "zone.34.56"],
+    "heavy": ["zone.30.58", "zone.23.53", "zone.22.53"],
+    "colour": "The spawn-area row The Hook is 4,156,0. The surface row Canyonlands is 255,0,0 and the page names Spider Plains, Shun, The Hook, and South Wetlands. Canyonlands Crater is 0,0,255 and the page names The Creater, Shun, and The Hook. The wiki squares are not zone-file numbers. Nothing here is a pin.",
+    "note": "Twelve zone files, x 20 to 34, y 53 to 59. West of the Sonorous Dark band, which was x 37 to 49. The heaviest file is zone.30.58. The name is not inside the zone files."
+  },
   "sonorous_dark": {
     "save": "Live session _current1, 14:09. The packed quicksave on disk is still 13:15, so this stop is not in that file.",
     "place": "Reported as Sonorous Dark. The name is not inside the zone files.",
