@@ -20,8 +20,8 @@
   p { margin: 0.35rem 0 0.6rem; }
   button { display: block; width: 100%; text-align: left; margin: 0.3rem 0; padding: 0.4rem 0.5rem; background: #16202b; color: #e6d7c3; border: 1px solid #2c4158; font: inherit; cursor: pointer; }
   #index-q, #beast-q, #weather-q { width: 100%; box-sizing: border-box; margin: 0.3rem 0; padding: 0.35rem; background: #0c1218; color: #e6d7c3; border: 1px solid #2c4158; font: inherit; }
-  #index-list, #beast-list, #weather-list { max-height: 18rem; overflow: auto; }
-  #index-list div, #beast-list div, #weather-list div { margin: 0.2rem 0; }
+  #index-list, #beast-list, #weather-list, #presence-list { max-height: 18rem; overflow: auto; }
+  #index-list div, #beast-list div, #weather-list div, #presence-list div { margin: 0.2rem 0; }
   #route { width: 100%; height: auto; background: #0c1218; border: 1px solid #2c4158; }
   button.on { border-color: #c4a574; }
   #orders { color: #d7e4ff; }
@@ -45,6 +45,7 @@
   <figcaption>
     <button type="button" id="town-hub" class="choice">The Hub</button>
     <button type="button" id="town-squin" class="choice">Squin</button>
+    <span id="zone-picks"></span>
   </figcaption>
   <canvas id="town" width="960" height="640"></canvas>
   <div id="bar"><p id="town-line"></p></div>
@@ -74,6 +75,9 @@
   <p>The order posts the restored company. It does not move a body in the game.</p>
   <button type="button" id="b-order">Post the restored company toward the open bounty</button>
   <p id="orders"></p>
+  <h2>Three per zone</h2>
+  <p id="presence-law"></p>
+  <div id="presence-list"></div>
   <h2>Zones and cities</h2>
   <p>Names from the wiki. A wiki square is not a zone file, so none of these is a pin on the plate.</p>
   <input id="index-q" type="text" placeholder="Find a zone or a city" autocomplete="off">
@@ -157,7 +161,7 @@ function paintPlate() {
   ink("water", map.width - 58, ly(0.54), 15);
   ink("S", lx(0.48), map.height - 22, 18);
   ink("water", lx(0.54), map.height - 22, 15);
-  document.getElementById("when").textContent = "One continent, water on all sides. The biome paint sits inside that sea. Inside the paint, the blue reaches the north and the west. The east and south edges of the paint are land colours. North stays the top. The moving figures are catalog bodies on the land. They are not a spawn map.";
+  document.getElementById("when").textContent = "One continent, water on all sides. The biome paint sits inside that sea. Inside the paint, the blue reaches the north and the west. The east and south edges of the paint are land colours. North stays the top. The moving figures are catalog bodies on the land. They are not a spawn map. Five named zones hold three cities. The rest are short, and the list is under the board.";
   drawHerd();
 }
 
@@ -378,6 +382,8 @@ const TOWNS = {
   }
 };
 let townId = "hub";
+let presence = null;
+let zoneFocus = "Border Zone";
 const street = document.getElementById("town");
 const sctx = street.getContext("2d");
 function drawStreet() {
@@ -407,7 +413,7 @@ function drawStreet() {
   sctx.fillRect(w * 0.18, ground, w * 0.64, h - ground);
   const doors = town.doors;
   const gap = w / (doors.length + 1);
-  doors.forEach(function (door, i) {
+  if (zoneFocus === "Border Zone") doors.forEach(function (door, i) {
     const cxb = gap * (i + 1);
     const bh = Math.min(h * 0.42, door.h * h * 0.5);
     const bw = Math.min(gap * 0.72, 110);
@@ -476,7 +482,37 @@ function drawStreet() {
     }
     sctx.restore();
   });
-  document.getElementById("town-line").textContent = town.line;
+  const zone = presence ? presence.zones.find(function (z) { return z.name === zoneFocus; }) : null;
+  const holds = zone ? zone.holdings : [];
+  holds.forEach(function (hold, i) {
+    const x = w * ((i + 1) / (holds.length + 1));
+    const y = h * 0.9;
+    const step = Math.sin(rot * 7 + i);
+    sctx.fillStyle = day > 0.15 ? "#1c1814" : "#e6d7c3";
+    sctx.fillRect(x - 16, y - 36, 8, 18);
+    sctx.fillRect(x + 6, y - 32, 8, 16);
+    sctx.beginPath();
+    sctx.arc(x - 12, y - 42, 4, 0, Math.PI * 2);
+    sctx.arc(x + 10, y - 38 + step, 4, 0, Math.PI * 2);
+    sctx.fill();
+    sctx.textAlign = "center";
+    sctx.font = "15px Georgia";
+    sctx.lineWidth = 3;
+    sctx.strokeStyle = "#0c1218";
+    sctx.strokeText(hold.name, x, y - 52);
+    sctx.fillStyle = "#f2d48a";
+    sctx.fillText(hold.name, x, y - 52);
+    sctx.font = "12px Georgia";
+    sctx.fillStyle = "#e6d7c3";
+    sctx.fillText(hold.faction || "faction not named", x, y - 6);
+  });
+  sctx.textAlign = "left";
+  if (zone) {
+    const names = holds.map(function (hold) { return hold.name + (hold.faction ? " (" + hold.faction + ")" : ""); }).join(", ");
+    document.getElementById("town-line").textContent = zone.name + " holds " + zone.count + ". " + names + ". The words are the region lines. They are not a pin, and they are not this street's doors.";
+  } else {
+    document.getElementById("town-line").textContent = town.line;
+  }
 }
 requestAnimationFrame(drawGlobe);
 
@@ -558,6 +594,34 @@ function paintIndex() {
   indexCount.textContent = shown.length + " shown of " + indexRows.length + ".";
 }
 indexQ.addEventListener("input", paintIndex);
+fetch("presence.json").then(function (r) { return r.json(); }).then(function (data) {
+  presence = data;
+  const box = document.getElementById("zone-picks");
+  data.zones.filter(function (z) { return z.met; }).forEach(function (z) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "choice";
+    b.textContent = z.name + " · " + z.count;
+    b.addEventListener("click", function () { pickZone(z.name); });
+    box.appendChild(b);
+  });
+  pickZone("Border Zone");
+  const partial = data.zones.filter(function (z) { return z.count > 0 && !z.met; }).length;
+  document.getElementById("presence-law").textContent = "Three city or faction holdings is the rule for a named zone. " + data.meet + " meet it. " + partial + " have one or two. " + data.empty + " have none. A holding is a city whose region line names the zone. No city was added to fill a gap. " + data.untied.length + " cities name a faction and do not name a zone.";
+  const list = document.getElementById("presence-list");
+  data.zones.filter(function (z) { return z.count > 0; }).forEach(function (z) {
+    const div = document.createElement("div");
+    const names = z.holdings.map(function (hold) { return hold.name + (hold.faction ? ", " + hold.faction : ""); }).join(" · ");
+    div.textContent = (z.met ? "Met. " : "Short. ") + z.name + " · " + z.count + ". " + names;
+    list.appendChild(div);
+  });
+});
+function pickZone(name) {
+  zoneFocus = name;
+  document.querySelectorAll("#zone-picks button").forEach(function (b) {
+    b.classList.toggle("on", b.textContent.indexOf(name + " ·") === 0);
+  });
+}
 fetch("zones.json").then(function (r) { return r.json(); }).then(function (zones) {
   return fetch("cities.json").then(function (r) { return r.json(); }).then(function (cities) {
     zones.surface.forEach(function (z) {

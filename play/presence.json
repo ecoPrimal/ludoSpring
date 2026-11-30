@@ -1,0 +1,889 @@
+{
+  "when": "2026-11-30",
+  "rule": 3,
+  "law": "A holding is a city whose region line names that zone. The match is those words. It is not a pin and not a zone-file number. Three is the rule. A zone under three stays short. No city is invented to fill a gap.",
+  "source": "cities.json region lines, joined to the named spawn areas that the table still marks in use.",
+  "meet": 5,
+  "named_zones": 69,
+  "empty": 43,
+  "short": 64,
+  "zones": [
+    {
+      "name": "The Swamp",
+      "count": 7,
+      "met": true,
+      "holdings": [
+        {
+          "name": "Shark",
+          "faction": "The Swamp",
+          "kind": "major"
+        },
+        {
+          "name": "Grayflayer Village",
+          "faction": null,
+          "kind": "minor"
+        },
+        {
+          "name": "Mud Town",
+          "faction": null,
+          "kind": "minor"
+        },
+        {
+          "name": "Red Sabre Hideout",
+          "faction": null,
+          "kind": "minor"
+        },
+        {
+          "name": "Rot",
+          "faction": null,
+          "kind": "minor"
+        },
+        {
+          "name": "Stone Rat Village",
+          "faction": null,
+          "kind": "minor"
+        },
+        {
+          "name": "Swamp Village",
+          "faction": null,
+          "kind": "minor"
+        }
+      ]
+    },
+    {
+      "name": "The Great Desert",
+      "count": 4,
+      "met": true,
+      "holdings": [
+        {
+          "name": "Bark",
+          "faction": "United Cities",
+          "kind": "major"
+        },
+        {
+          "name": "Sho-Battai",
+          "faction": "United Cities",
+          "kind": "major"
+        },
+        {
+          "name": "Stoat",
+          "faction": "United Cities",
+          "kind": "major"
+        },
+        {
+          "name": "Heft",
+          "faction": "United Cities",
+          "kind": "major"
+        }
+      ]
+    },
+    {
+      "name": "Border Zone",
+      "count": 3,
+      "met": true,
+      "holdings": [
+        {
+          "name": "Squin",
+          "faction": "Shek Kingdom",
+          "kind": "major"
+        },
+        {
+          "name": "Waystation, Border Zone",
+          "faction": "Tech Hunters",
+          "kind": "minor"
+        },
+        {
+          "name": "The Hub",
+          "faction": "Holy Nation Outlaws",
+          "kind": "major"
+        }
+      ]
+    },
+    {
+      "name": "Stormgap Coast",
+      "count": 3,
+      "met": true,
+      "holdings": [
+        {
+          "name": "Brink",
+          "faction": "United Cities",
+          "kind": "major"
+        },
+        {
+          "name": "Farming Village",
+          "faction": "United Cities",
+          "kind": "minor"
+        },
+        {
+          "name": "Eyesocket",
+          "faction": "Slave Traders",
+          "kind": "minor"
+        }
+      ]
+    },
+    {
+      "name": "The Hook",
+      "count": 3,
+      "met": true,
+      "holdings": [
+        {
+          "name": "Drifter's Last",
+          "faction": "United Cities",
+          "kind": "major"
+        },
+        {
+          "name": "Clownsteady",
+          "faction": "United Cities",
+          "kind": "major"
+        },
+        {
+          "name": "Waystation, The Hook",
+          "faction": "Tech Hunters",
+          "kind": "minor"
+        }
+      ]
+    },
+    {
+      "name": "Bonefields",
+      "count": 2,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Catun",
+          "faction": "United Cities",
+          "kind": "major"
+        },
+        {
+          "name": "Mourn",
+          "faction": "Tech Hunters",
+          "kind": "major"
+        }
+      ]
+    },
+    {
+      "name": "Fog Islands",
+      "count": 2,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Mongrel",
+          "faction": "Mongrel",
+          "kind": "major"
+        },
+        {
+          "name": "Gatherer Village",
+          "faction": "Deadcat",
+          "kind": "minor"
+        }
+      ]
+    },
+    {
+      "name": "Hidden Forest",
+      "count": 2,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Flotsam Village",
+          "faction": "Flotsam Ninjas",
+          "kind": "minor"
+        },
+        {
+          "name": "Scout Post",
+          "faction": "Flotsam Ninjas",
+          "kind": "minor"
+        }
+      ]
+    },
+    {
+      "name": "Rebirth",
+      "count": 2,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Rebirth",
+          "faction": "Holy Nation",
+          "kind": "minor"
+        },
+        {
+          "name": "Flotsam Safehouse",
+          "faction": "Flotsam Ninjas",
+          "kind": "minor"
+        }
+      ]
+    },
+    {
+      "name": "Stenn Desert",
+      "count": 2,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Admag",
+          "faction": "Shek Kingdom",
+          "kind": "major"
+        },
+        {
+          "name": "Waystation, Stenn Desert",
+          "faction": "Tech Hunters",
+          "kind": "minor"
+        }
+      ]
+    },
+    {
+      "name": "Bast",
+      "count": 1,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Drin",
+          "faction": "United Cities",
+          "kind": "minor"
+        }
+      ]
+    },
+    {
+      "name": "Deadlands",
+      "count": 1,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Black Desert City",
+          "faction": "Skeletons",
+          "kind": "major"
+        }
+      ]
+    },
+    {
+      "name": "Dreg",
+      "count": 1,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Hive Village",
+          "faction": "Western Hive",
+          "kind": "minor"
+        }
+      ]
+    },
+    {
+      "name": "Flats Lagoon",
+      "count": 1,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Flats Lagoon",
+          "faction": "Tech Hunters",
+          "kind": "major"
+        }
+      ]
+    },
+    {
+      "name": "Greenbeach",
+      "count": 1,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Crab Village, Greenbeach",
+          "faction": "Crab Raiders",
+          "kind": "minor"
+        }
+      ]
+    },
+    {
+      "name": "Grey Desert",
+      "count": 1,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Waystation, Grey Desert",
+          "faction": "Tech Hunters",
+          "kind": "minor"
+        }
+      ]
+    },
+    {
+      "name": "Heng",
+      "count": 1,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Heng",
+          "faction": "United Cities",
+          "kind": "major"
+        }
+      ]
+    },
+    {
+      "name": "Okran's Pride",
+      "count": 1,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Bad Teeth",
+          "faction": "Holy Nation",
+          "kind": "major"
+        }
+      ]
+    },
+    {
+      "name": "Sinkuun",
+      "count": 1,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Hive Village",
+          "faction": "Western Hive",
+          "kind": "minor"
+        }
+      ]
+    },
+    {
+      "name": "Skinner's Roam",
+      "count": 1,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Bad Teeth",
+          "faction": "Holy Nation",
+          "kind": "major"
+        }
+      ]
+    },
+    {
+      "name": "South Wetlands",
+      "count": 1,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Slave Markets",
+          "faction": "Slave Traders",
+          "kind": "minor"
+        }
+      ]
+    },
+    {
+      "name": "Stobe's Gamble",
+      "count": 1,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Spring",
+          "faction": "Anti-Slavers",
+          "kind": "major"
+        }
+      ]
+    },
+    {
+      "name": "Stobe's Garden",
+      "count": 1,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Crab Village, Stobe's Garden",
+          "faction": "Crab Raiders",
+          "kind": "minor"
+        }
+      ]
+    },
+    {
+      "name": "The Outlands",
+      "count": 1,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Black Scratch",
+          "faction": "Tech Hunters",
+          "kind": "major"
+        }
+      ]
+    },
+    {
+      "name": "The Pits",
+      "count": 1,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Crab Town",
+          "faction": "Crab Raiders",
+          "kind": "minor"
+        }
+      ]
+    },
+    {
+      "name": "Vain",
+      "count": 1,
+      "met": false,
+      "holdings": [
+        {
+          "name": "Hive Village",
+          "faction": "Western Hive",
+          "kind": "minor"
+        }
+      ]
+    },
+    {
+      "name": "Arach",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Arm of Okran",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Ashlands",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Berserker Country",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Burning Forest",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Cannibal Plains",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Cheaters Run",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Darkfinger",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Fishman Island",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Floodlands",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Forbidden Isle",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Greyshelf",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Gut",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "High Bonefields",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Howler Maze",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Iron Valleys",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Leviathan Coast",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Northern Coast",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Obedience",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Okran's Gulf",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Okran's Valley",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Purple Sands",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Raptor Island",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Royal Valley",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Shem",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Shun",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Skimsands",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Sniper Valley",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Sonorous Dark",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Spider Plains",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Spine Canyon",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "The Black Desert",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "The Crags",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "The Crater",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "The Eye",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "The Grid",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "The Iron Trail",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "The Pits East",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "The Shrieking Forest",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "The Unwanted Zone",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Venge",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Watcher's Rim",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    },
+    {
+      "name": "Wend",
+      "count": 0,
+      "met": false,
+      "holdings": []
+    }
+  ],
+  "untied": [
+    {
+      "name": "Blister Hill",
+      "faction": "Holy Nation",
+      "region": "Holy Nation capital"
+    },
+    {
+      "name": "Stack",
+      "faction": "Holy Nation",
+      "region": "Edge of Holy Nation territory"
+    },
+    {
+      "name": "Holy Farm",
+      "faction": "Holy Nation",
+      "region": "Scattered across Holy Nation land"
+    },
+    {
+      "name": "Holy Military Base",
+      "faction": "Holy Nation",
+      "region": "Edges of Holy Nation land"
+    },
+    {
+      "name": "Holy Mines",
+      "faction": "Holy Nation",
+      "region": "Scattered across Holy Nation land"
+    },
+    {
+      "name": "Holy Mine Ruin",
+      "faction": "Holy Nation",
+      "region": ""
+    },
+    {
+      "name": "Farm Ruins",
+      "faction": "Holy Nation",
+      "region": ""
+    },
+    {
+      "name": "Ruined Farm",
+      "faction": "Holy Nation",
+      "region": ""
+    },
+    {
+      "name": "Ruined Holy Outpost",
+      "faction": "Holy Nation",
+      "region": ""
+    },
+    {
+      "name": "Narko's Trap",
+      "faction": "Holy Nation",
+      "region": ""
+    },
+    {
+      "name": "Okran's Fist",
+      "faction": "Holy Nation",
+      "region": ""
+    },
+    {
+      "name": "Okran's Shield",
+      "faction": "Holy Nation",
+      "region": ""
+    },
+    {
+      "name": "Tiny Settlement",
+      "faction": "named by the Map of the Border Zone",
+      "region": ""
+    },
+    {
+      "name": "Watchtower",
+      "faction": "Holy Nation",
+      "region": ""
+    },
+    {
+      "name": "Last Stand",
+      "faction": "Shek Kingdom",
+      "region": ""
+    },
+    {
+      "name": "Old Frontlines",
+      "faction": "Shek Kingdom",
+      "region": ""
+    },
+    {
+      "name": "Shek Ruins",
+      "faction": "Shek Kingdom",
+      "region": ""
+    },
+    {
+      "name": "The Great Fortress",
+      "faction": "Shek Kingdom",
+      "region": ""
+    },
+    {
+      "name": "Abandoned Town",
+      "faction": "United Cities",
+      "region": ""
+    },
+    {
+      "name": "Bast",
+      "faction": "United Cities",
+      "region": ""
+    },
+    {
+      "name": "Endin",
+      "faction": "United Cities",
+      "region": ""
+    },
+    {
+      "name": "Free Settlement",
+      "faction": "United Cities",
+      "region": ""
+    },
+    {
+      "name": "Tengu's Vault",
+      "faction": "United Cities",
+      "region": ""
+    },
+    {
+      "name": "Port North",
+      "faction": "Slave Traders",
+      "region": ""
+    },
+    {
+      "name": "Port South",
+      "faction": "Slave Traders",
+      "region": ""
+    },
+    {
+      "name": "Slave Farm",
+      "faction": "Slave Traders",
+      "region": ""
+    },
+    {
+      "name": "Slave Farm South",
+      "faction": "Slave Traders",
+      "region": ""
+    },
+    {
+      "name": "South Stone Camp",
+      "faction": "Slave Traders",
+      "region": ""
+    },
+    {
+      "name": "Stone Camp",
+      "faction": "Slave Traders",
+      "region": ""
+    },
+    {
+      "name": "World's End",
+      "faction": "Tech Hunters",
+      "region": "North of Holy Nation land"
+    },
+    {
+      "name": "Fishing Village",
+      "faction": "Deadcat",
+      "region": ""
+    },
+    {
+      "name": "Ghost Village",
+      "faction": "Deadcat",
+      "region": ""
+    },
+    {
+      "name": "Cannibal Capital",
+      "faction": "Cannibals",
+      "region": ""
+    },
+    {
+      "name": "Fish Isle",
+      "faction": "Fishmen",
+      "region": ""
+    },
+    {
+      "name": "Southern Hive",
+      "faction": "Southern Hive",
+      "region": ""
+    },
+    {
+      "name": "Cat-Lon's Exile",
+      "faction": "Second Empire Exile",
+      "region": ""
+    },
+    {
+      "name": "Ark",
+      "faction": null,
+      "region": "Southeast"
+    },
+    {
+      "name": "Iron HQ",
+      "faction": null,
+      "region": "Southeast"
+    },
+    {
+      "name": "Reaver Camp",
+      "faction": null,
+      "region": "Southeast"
+    },
+    {
+      "name": "Skinhouse",
+      "faction": null,
+      "region": "Southeast"
+    },
+    {
+      "name": "Skinhouse HQ",
+      "faction": null,
+      "region": "Southeast"
+    }
+  ]
+}
