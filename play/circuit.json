@@ -1,0 +1,35 @@
+{
+  "when": "2026-11-30",
+  "done": "The circumnavigation is reported done. circleign kenshi! is the 14:13 save. zagan@return is the 14:33 save.",
+  "squad": "Nameless_2 still holds the names Zagan and Senshi. The platoon file does not name the ground they stand on.",
+  "counts": {
+    "authored": 701,
+    "water_start": 116,
+    "circle_save": 257,
+    "return_save": 264
+  },
+  "return_added": ["zone.4.54", "zone.6.56", "zone.7.28", "zone.9.61", "zone.9.62", "zone.10.61", "zone.10.62"],
+  "extent": {
+    "x": "0 to 63",
+    "y": "0 to 62",
+    "x0": ["zone.0.47"],
+    "x63": ["zone.63.25", "zone.63.32", "zone.63.38"],
+    "y0": ["zone.14.0", "zone.29.0", "zone.30.0", "zone.35.0", "zone.36.0"],
+    "y62": ["zone.9.62", "zone.10.62"]
+  },
+  "names_in_the_return_save": {
+    "Raptor Island": 66,
+    "Darkfinger": 8,
+    "Spider Plains": 8,
+    "Border Zone": 6,
+    "The Swamp": 5,
+    "Shun": 5,
+    "Burning Forest": 4,
+    "Vain": 2,
+    "Leviathan Coast": 1,
+    "The Great Desert": 1,
+    "Howler Maze": 1
+  },
+  "reported_and_not_a_string_in_that_file": ["Forbidden Isle", "Sonorous Dark", "The Hook", "The Pits", "Fog Islands", "Venge"],
+  "law": "A zone file means the company has been in that cell. It is not a pin on the colour plate. 264 of 701 is the opened set. It is not a length of shore."
+}

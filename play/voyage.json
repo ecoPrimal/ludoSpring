@@ -65,5 +65,6 @@
     "new_since_corner": "The walk left the east edge and came south. New zone files run from about y 12 to y 29, and out to zone.62.25 and zone.63.25. The name is not inside one zone file."
   },
   "origin_against_the_hub": "The Hub band is near x 20, y 32. These two zones are west of that, and a little south. They are north of the far southwest cluster that reached y 53.",
+  "circuit_done": "Reported done. circleign kenshi! at 14:13 holds 257 zones. zagan@return at 14:33 holds 264 and still contains the circle set. The seven new files are zone.4.54, zone.6.56, zone.7.28, zone.9.61, zone.9.62, zone.10.61, zone.10.62. The full record is circuit.json.",
   "not_yet": ["which sea this is", "a pixel on the plate", "a meter", "the planets", "the stars"]
 }

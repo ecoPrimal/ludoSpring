@@ -41,8 +41,9 @@
   <div id="bar"></div>
 </figure>
 <aside>
-  <h1>Bounty board</h1>
-  <p>One pot: the world this squad has not walked. The board is the enzyme. It lowers the cost of the next walk, and posting one does not use it up. An order here does not move a body in the game.</p>
+  <h1>Circuit</h1>
+  <p>The circumnavigation is done. circleign kenshi! at 14:13 holds 257 zones. zagan@return at 14:33 holds 264. The water start held 116. The authored world is 701, so 437 cells are still only the install.</p>
+  <p>The return save reaches x 0 and x 63, and y 0 and y 62. After the circle save it added zone.4.54, zone.6.56, zone.7.28, zone.9.61, zone.9.62, zone.10.61, and zone.10.62. Five of those are the southwest corner.</p>
   <h2>One company, saved at the joins</h2>
   <p>Skins and Stork from the first save. Ruka, Kang, Oron, and Voth join at the swamp rendezvous. Hashish joins on the road south and is alive through the return to Shun. The frames on the desk now say Hashish has died from blood loss. That death is not in the April files.</p>
   <p>The sky in those frames: a large blue-green body, a smaller pale body, and a smaller intense sun beside the large one. The large mesh is planet01. An eclipse here is that sun moving behind the large body. These pictures still show them apart.</p>
@@ -55,11 +56,11 @@
   <p id="card">Stand still. Watch the large body and the sun. No page gives a degree. If the body stays and the sun moves, the lock is to the planet, the way the Moon is locked to Earth, and the water is not required to sit on a dark side.</p>
   <h2>Squads live</h2>
   <p>The cliff watch is reported dead. Do not replace them yet.</p>
-  <p>Zagan is at The Hook. He counts about 70 percent of the circuit done. The 14:11 session is writing twelve zone files, x 20 to 34 and y 53 to 59, west of the Sonorous Dark band. The heaviest is zone.30.58. The name is not inside those files. The packed quicksave is still the 13:15 file.</p>
+  <p>Zagan and Senshi are still the names in Nameless_2. The platoon file does not name the ground they stand on. The return save does name Raptor Island, Darkfinger, Spider Plains, Border Zone, the Swamp, Shun, Burning Forest, Vain, the Leviathan Coast, the Great Desert, and Howler Maze. Forbidden Isle, Sonorous Dark, The Hook, the Pits, the Fog Islands, and the Venge are not strings in that file. Those stops stay the reports.</p>
   <h2>The walk</h2>
-  <p>These are zone files. North is the top. East is to the right. They are not pins on the colour plate.</p>
+  <p>These are zone files. North is the top. East is to the right. They are not pins on the colour plate. The line is the circuit, and the last two marks are the files added on the return.</p>
   <canvas id="route" width="320" height="280"></canvas>
-  <p>Busy scenes stay. Population is already 1.4 and squad size 1.56, with the faction cap at 609. The heightmap is not preloaded. That switch waits for the next launch. The authored world is 701 zones. The live session is writing The Hook band, x 20 to 34. He counts about 70 percent of the circuit done. The packed quicksave has not taken this stop yet.</p>
+  <p>Busy scenes stay. Population is already 1.4 and squad size 1.56, with the faction cap at 609. The heightmap is not preloaded. That switch waits for the next launch. 264 of 701 zones are opened. A zone file is a cell the company has entered. It is not a length of shore.</p>
   <p>The cage, Nameless_0, is the earlier sitting. It is not this company.</p>
   <button type="button" id="b-order">Post Nameless_0 toward the open bounty</button>
   <p id="orders"></p>
@@ -82,7 +83,7 @@
   <p>One continent. Water on all sides. North is the top, and the Great Desert is that pole. The yellow index 255,255,80 sits in the northeast of the land.</p>
   <p>The sea around the sheet is the frame. Inside the paint, the blue sea reaches the north edge and the west edge: 99,228 pixels. The south edge of the paint is the green index, The Pits, and the Ashlands. The east edge of the paint is land colour through to the border. Those edge colours stay. The frame is the water beyond the paint.</p>
   <h2>Cad</h2>
-  <p>The Hub to Squin is 2 zone-steps west and about 3 south. The cliff save sits tens of zone-steps from the Hub band. A zone-step has no length yet. The planets and the stars have no distance. The sea is 99,228 blue pixels touching the corner, and no squad has a coast zone, so the voyage has not started.</p>
+  <p>The Hub to Squin is 2 zone-steps west and about 3 south. A zone-step has no length yet. The planets and the stars have no distance. The circuit is the opened set: 264 cells, reaching every edge of the zone index. The sea around the sheet is the frame. It is not a measured shore.</p>
   <button type="button" id="b-hub">The Hub, authored, zone 20.32 and 20.33</button>
   <button type="button" id="b-squin">Squin, authored, zone 18.35</button>
 </aside>
@@ -308,7 +309,7 @@ show("lock");
   if (!route) return;
   const c = route.getContext("2d");
   const w = route.width, h = route.height;
-  const marks = [[6, 36, "water"], [14, 0, "leviathan"], [30, 0, "darkfinger"], [36, 0, "desert"], [44, 7, "east"], [60, 3, "corner"], [63, 25, "forbidden"], [40, 60, "sonorous"], [30, 58, "hook"]];
+  const marks = [[6, 36, "water"], [14, 0, "leviathan"], [30, 0, "darkfinger"], [36, 0, "desert"], [44, 7, "east"], [60, 3, "corner"], [63, 25, "forbidden"], [40, 60, "sonorous"], [30, 58, "hook"], [6, 56, "return"], [7, 28, "close"]];
   const X = 64, Y = 62;
   function px(x, y) { return [16 + (x / X) * (w - 32), 16 + (y / Y) * (h - 36)]; }
   c.strokeStyle = "#f2d48a";
