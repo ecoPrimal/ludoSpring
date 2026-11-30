@@ -6,9 +6,9 @@
   "rows": [
     {
       "name": "Sky",
-      "desk": "Kenshi is a moon of Jupiter. The large body is Jupiter. Which of the four moons is not chosen. The game clock is not converted.",
-      "hud": "Earth sky. The cant is 23.44. Sun, Moon, and Hubble. The HUD clock is UTC.",
-      "contest": "Do not mix the clocks. A Kenshi day is not a civil day."
+      "desk": "Kenshi is a moon of Jupiter. The large body is Jupiter. Which of the four moons is not chosen. The game clock is not converted. The paths are ellipses with the focus off the center. The lean drawn on the glass is the orrery's 23.44°. Kenshi's own tilt is not measured. Jupiter's axis is 3.13°.",
+      "hud": "Earth sky. The cant is 23.44. Sun, Moon, and Hubble. The HUD clock is UTC. The orrery puts that cant on the axis.",
+      "contest": "Do not mix the clocks. A Kenshi day is not a civil day. 23.44° on the desk is the orrery's Earth axis, not a Kenshi measurement."
     },
     {
       "name": "Sea",
