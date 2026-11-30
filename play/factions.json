@@ -1,0 +1,262 @@
+{
+  "when": "2026-11-30",
+  "license": "CC BY-SA 3.0, Kenshi Wiki. Names, the page ranks, and the towns already on this index. Not the articles.",
+  "sources": [
+    "https://kenshi.wiki/factions",
+    "https://kenshi.wiki/the-holy-nation",
+    "https://kenshi.wiki/shek-kingdom",
+    "https://kenshi.wiki/united-cities"
+  ],
+  "law": "Shek Kingdom is the faction the pages call a kingdom. The factions page ranks Holy Nation, United Cities, and Western Hive as the major factions, and ranks Shek Kingdom as moderate. Holy Nation is sometimes called the Holy Empire. United Cities is also called the Empire. A town is listed only when the city index already names that faction. No border is drawn. The colours are desk colours.",
+  "relation": "The factions page calls +50 and above Allied, and -30 and below Enemy. Those figures are the page's.",
+  "factions": [
+    {
+      "name": "Holy Nation",
+      "rank": "major",
+      "also": "sometimes called the Holy Empire",
+      "hq": "Blister Hill",
+      "color": "#f4e4a8",
+      "towns": [
+        "Bad Teeth",
+        "Blister Hill",
+        "Stack",
+        "Holy Farm",
+        "Holy Military Base",
+        "Holy Mines",
+        "Holy Mine Ruin",
+        "Farm Ruins",
+        "Ruined Farm",
+        "Ruined Holy Outpost",
+        "Narko's Trap",
+        "Okran's Fist",
+        "Okran's Shield",
+        "Rebirth",
+        "Watchtower"
+      ]
+    },
+    {
+      "name": "United Cities",
+      "rank": "major",
+      "also": "also called the Empire",
+      "hq": "Heft",
+      "color": "#e0a15a",
+      "towns": [
+        "Drifter's Last",
+        "Catun",
+        "Clownsteady",
+        "Bark",
+        "Brink",
+        "Sho-Battai",
+        "Stoat",
+        "Heft",
+        "Heng",
+        "Abandoned Town",
+        "Bast",
+        "Drin",
+        "Endin",
+        "Farming Village",
+        "Free Settlement",
+        "Tengu's Vault"
+      ]
+    },
+    {
+      "name": "Western Hive",
+      "rank": "major",
+      "also": "",
+      "hq": "",
+      "color": "#7dcea0",
+      "towns": [
+        "Hive Village"
+      ]
+    },
+    {
+      "name": "Shek Kingdom",
+      "rank": "moderate",
+      "also": "the kingdom",
+      "hq": "Admag",
+      "color": "#e07040",
+      "towns": [
+        "Admag",
+        "Squin",
+        "Last Stand",
+        "Old Frontlines",
+        "Shek Ruins",
+        "The Great Fortress"
+      ]
+    },
+    {
+      "name": "The Swamp",
+      "rank": "moderate",
+      "also": "the page names this people Swampers, capital Shark",
+      "hq": "Shark",
+      "color": "#88a060",
+      "towns": [
+        "Shark"
+      ]
+    },
+    {
+      "name": "Anti-Slavers",
+      "rank": "minor",
+      "also": "",
+      "hq": "",
+      "color": "#6ec4c4",
+      "towns": [
+        "Spring"
+      ]
+    },
+    {
+      "name": "Crab Raiders",
+      "rank": "minor",
+      "also": "",
+      "hq": "",
+      "color": "#d45a4a",
+      "towns": [
+        "Crab Town",
+        "Crab Village, Stobe's Garden",
+        "Crab Village, Greenbeach"
+      ]
+    },
+    {
+      "name": "Deadcat",
+      "rank": "minor",
+      "also": "",
+      "hq": "",
+      "color": "#d7d0c4",
+      "towns": [
+        "Fishing Village",
+        "Gatherer Village",
+        "Ghost Village"
+      ]
+    },
+    {
+      "name": "Flotsam Ninjas",
+      "rank": "minor",
+      "also": "",
+      "hq": "",
+      "color": "#c48ad4",
+      "towns": [
+        "Flotsam Village",
+        "Flotsam Safehouse",
+        "Scout Post"
+      ]
+    },
+    {
+      "name": "Holy Nation Outlaws",
+      "rank": "minor",
+      "also": "named as the holders of The Hub",
+      "hq": "The Hub",
+      "color": "#d4c07a",
+      "towns": [
+        "The Hub"
+      ]
+    },
+    {
+      "name": "Mongrel",
+      "rank": "minor",
+      "also": "",
+      "hq": "Mongrel",
+      "color": "#b7c4a0",
+      "towns": [
+        "Mongrel"
+      ]
+    },
+    {
+      "name": "Skeletons",
+      "rank": "minor",
+      "also": "",
+      "hq": "Black Desert City",
+      "color": "#c8c2b4",
+      "towns": [
+        "Black Desert City"
+      ]
+    },
+    {
+      "name": "Tech Hunters",
+      "rank": "minor",
+      "also": "Machinists and Tech Hunters",
+      "hq": "World's End",
+      "color": "#8eb0c8",
+      "towns": [
+        "Black Scratch",
+        "Flats Lagoon",
+        "Mourn",
+        "World's End",
+        "Waystation, Border Zone",
+        "Waystation, Grey Desert",
+        "Waystation, The Hook",
+        "Waystation, Stenn Desert"
+      ]
+    },
+    {
+      "name": "Cannibals",
+      "rank": "hostile",
+      "also": "",
+      "hq": "",
+      "color": "#c45a6a",
+      "towns": [
+        "Cannibal Capital"
+      ]
+    },
+    {
+      "name": "Southern Hive",
+      "rank": "hostile",
+      "also": "",
+      "hq": "",
+      "color": "#5aaa78",
+      "towns": [
+        "Southern Hive"
+      ]
+    },
+    {
+      "name": "Slave Traders",
+      "rank": "named with United Cities",
+      "also": "named as closely allied with United Cities",
+      "hq": "",
+      "color": "#a87858",
+      "towns": [
+        "Eyesocket",
+        "Slave Markets",
+        "Port North",
+        "Port South",
+        "Slave Farm",
+        "Slave Farm South",
+        "South Stone Camp",
+        "Stone Camp"
+      ]
+    },
+    {
+      "name": "Fishmen",
+      "rank": "on the town index",
+      "also": "",
+      "hq": "",
+      "color": "#6a90b0",
+      "towns": [
+        "Fish Isle"
+      ]
+    },
+    {
+      "name": "Second Empire Exile",
+      "rank": "on the town index",
+      "also": "",
+      "hq": "",
+      "color": "#9a8ab0",
+      "towns": [
+        "Cat-Lon's Exile"
+      ]
+    }
+  ],
+  "untied": [
+    "Tiny Settlement",
+    "Grayflayer Village",
+    "Mud Town",
+    "Red Sabre Hideout",
+    "Rot",
+    "Stone Rat Village",
+    "Swamp Village",
+    "Ark",
+    "Iron HQ",
+    "Reaver Camp",
+    "Skinhouse",
+    "Skinhouse HQ"
+  ]
+}

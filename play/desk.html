@@ -20,8 +20,8 @@
   p { margin: 0.35rem 0 0.6rem; }
   button { display: block; width: 100%; text-align: left; margin: 0.3rem 0; padding: 0.4rem 0.5rem; background: #16202b; color: #e6d7c3; border: 1px solid #2c4158; font: inherit; cursor: pointer; }
   #index-q, #beast-q, #weather-q { width: 100%; box-sizing: border-box; margin: 0.3rem 0; padding: 0.35rem; background: #0c1218; color: #e6d7c3; border: 1px solid #2c4158; font: inherit; }
-  #index-list, #beast-list, #weather-list, #presence-list { max-height: 18rem; overflow: auto; }
-  #index-list div, #beast-list div, #weather-list div, #presence-list div { margin: 0.2rem 0; }
+  #index-list, #beast-list, #weather-list, #presence-list, #faction-list { max-height: 18rem; overflow: auto; }
+  #index-list div, #beast-list div, #weather-list div, #presence-list div, #faction-list div { margin: 0.2rem 0; }
   #route { width: 100%; height: auto; background: #0c1218; border: 1px solid #2c4158; }
   button.on { border-color: #c4a574; }
   #orders { color: #d7e4ff; }
@@ -75,6 +75,9 @@
   <p>The order posts the restored company. It does not move a body in the game.</p>
   <button type="button" id="b-order">Post the restored company toward the open bounty</button>
   <p id="orders"></p>
+  <h2>Factions and kingdoms</h2>
+  <p id="faction-law"></p>
+  <div id="faction-list"></div>
   <h2>Three per zone</h2>
   <p id="presence-law"></p>
   <div id="presence-list"></div>
@@ -359,13 +362,14 @@ function drawHerd() {
     const y = margin + pin.v * land;
     mctx.beginPath();
     mctx.arc(x, y, 4, 0, Math.PI * 2);
-    mctx.fillStyle = "#f2d48a";
+    const ink = factionInk(pin.faction);
+    mctx.fillStyle = ink;
     mctx.fill();
     mctx.font = "12px Georgia";
     mctx.lineWidth = 3;
     mctx.strokeStyle = "#0c1218";
     mctx.strokeText(pin.name, x + 6, y - 4);
-    mctx.fillStyle = "#f2d48a";
+    mctx.fillStyle = ink;
     mctx.fillText(pin.name, x + 6, y - 4);
   });
   live.forEach(function (walker) {
@@ -546,6 +550,8 @@ const TOWNS = {
 };
 let townId = "hub";
 let presence = null;
+let FACTION_COLOR = {};
+function factionInk(name) { return FACTION_COLOR[name] || "#f2d48a"; }
 let zoneFocus = "Border Zone";
 const street = document.getElementById("town");
 const sctx = street.getContext("2d");
@@ -757,6 +763,16 @@ function paintIndex() {
   indexCount.textContent = shown.length + " shown of " + indexRows.length + ".";
 }
 indexQ.addEventListener("input", paintIndex);
+fetch("factions.json").then(function (r) { return r.json(); }).then(function (data) {
+  data.factions.forEach(function (row) { FACTION_COLOR[row.name] = row.color; });
+  document.getElementById("faction-law").textContent = data.law + " " + data.relation + " " + data.untied.length + " towns on the index name no faction.";
+  const list = document.getElementById("faction-list");
+  data.factions.forEach(function (row) {
+    const div = document.createElement("div");
+    div.textContent = row.rank + ". " + row.name + (row.also ? ". " + row.also : "") + (row.hq ? ". Named place " + row.hq : "") + ". " + row.towns.length + " towns. " + row.towns.join(", ");
+    list.appendChild(div);
+  });
+});
 fetch("presence.json").then(function (r) { return r.json(); }).then(function (data) {
   presence = data;
   const box = document.getElementById("zone-picks");
