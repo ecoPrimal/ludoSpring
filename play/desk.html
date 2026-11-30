@@ -28,7 +28,7 @@
 </head>
 <body>
 <figure id="plate">
-  <figcaption>North is the top. The sun rises there. The Great Desert is that pole.</figcaption>
+  <figcaption>One continent, water on all sides. North is the top. The sun rises in the Great Desert.</figcaption>
   <canvas id="map" width="1024" height="1024"></canvas>
   <div id="bar">
     <label id="when" for="clock">Before the exe. The body has not walked this.</label>
@@ -79,8 +79,8 @@
   <p id="weather-count"></p>
   <div id="weather-list"></div>
   <h2>Compass</h2>
-  <p>The north pole is the Great Desert. It is the polar expanse of Kenshi under the sun. North is the top of the plate. The yellow index 255,255,80 touches that edge, from the middle toward the east.</p>
-  <p>The blue under the W is the sea. It meets the north edge and the west edge, and it stops before the south and the east. The south edge meets the east edge in The Pits and the Ashlands, green and purple, not in that blue.</p>
+  <p>One continent. Water on all sides. North is the top, and the Great Desert is that pole. The yellow index 255,255,80 sits in the northeast of the land.</p>
+  <p>The sea around the sheet is the frame. Inside the paint, the blue sea reaches the north edge and the west edge: 99,228 pixels. The south edge of the paint is the green index, The Pits, and the Ashlands. The east edge of the paint is land colour through to the border. Those edge colours stay. The frame is the water beyond the paint.</p>
   <h2>Cad</h2>
   <p>The Hub to Squin is 2 zone-steps west and about 3 south. The cliff save sits tens of zone-steps from the Hub band. A zone-step has no length yet. The planets and the stars have no distance. The sea is 99,228 blue pixels touching the corner, and no squad has a coast zone, so the voyage has not started.</p>
   <button type="button" id="b-hub">The Hub, authored, zone 20.32 and 20.33</button>
@@ -108,14 +108,20 @@ const plate = new Image();
 const RIB_U = 0.415;
 const RIB_V = 0.270;
 function paintPlate() {
+  const margin = 64;
+  const land = map.width - margin * 2;
+  function lx(u) { return margin + u * land; }
+  function ly(v) { return margin + v * land; }
+  mctx.fillStyle = "#184e8c";
+  mctx.fillRect(0, 0, map.width, map.height);
   mctx.imageSmoothingEnabled = false;
-  if (plate.complete && plate.naturalWidth) mctx.drawImage(plate, 0, 0, map.width, map.height);
-  const x = RIB_U * map.width;
+  if (plate.complete && plate.naturalWidth) mctx.drawImage(plate, margin, margin, land, land);
+  const x = lx(RIB_U);
   mctx.strokeStyle = "#f2d48a";
   mctx.lineWidth = 3;
   mctx.beginPath();
-  mctx.moveTo(x, 0);
-  mctx.lineTo(x, map.height);
+  mctx.moveTo(x, margin);
+  mctx.lineTo(x, margin + land);
   mctx.stroke();
   function ink(text, x, y, size) {
     mctx.font = size + "px Georgia";
@@ -125,19 +131,22 @@ function paintPlate() {
     mctx.fillStyle = "#f2d48a";
     mctx.fillText(text, x, y);
   }
-  ink("N", 760, 36, 28);
-  ink("Great Desert", 798, 28, 16);
-  ink("the sun rises here", 798, 48, 16);
+  ink("N", lx(0.74), 40, 28);
+  ink("water", lx(0.08), 40, 16);
+  ink("Great Desert", lx(0.62), ly(0.04), 16);
+  ink("the sun rises here", lx(0.62), ly(0.065), 16);
   mctx.beginPath();
-  mctx.arc(790, 92, 18, Math.PI, Math.PI * 2);
+  mctx.arc(lx(0.77), ly(0.09), 16, Math.PI, Math.PI * 2);
   mctx.strokeStyle = "#fff4c2";
   mctx.lineWidth = 3;
   mctx.stroke();
-  ink("W", 14, 520, 18);
-  ink("sea, meets north", 28, 490, 15);
-  ink("E", 990, 520, 18);
-  ink("S", 500, 1008, 18);
-  document.getElementById("when").textContent = "North is the top. The sun was seen rising there, in the Great Desert. The walk is east along that edge, then south. The zone chart is not this colour plate.";
+  ink("W", 18, ly(0.5), 18);
+  ink("water", 8, ly(0.54), 15);
+  ink("E", map.width - 28, ly(0.5), 18);
+  ink("water", map.width - 58, ly(0.54), 15);
+  ink("S", lx(0.48), map.height - 22, 18);
+  ink("water", lx(0.54), map.height - 22, 15);
+  document.getElementById("when").textContent = "One continent, water on all sides. The biome paint sits inside that sea. Inside the paint, the blue reaches the north and the west. The east and south edges of the paint are land colours. North stays the top.";
 }
 
 let platePx = null;
