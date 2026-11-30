@@ -5,13 +5,23 @@
   "hud": "The WAN globe is the same object with the Earth bias. Bringing it local is this file and the desk, not a download of the live site and not a pin of Kenshi on the house map.",
   "squads": [
     {
+      "id": "return-to-shun",
+      "kind": "annotation",
+      "bias": "kenshi",
+      "label": "Restored company",
+      "where": "returnToShun, 24 April. The reload the player is about to make. Rane is in Nameless_2. Hashish is in Nameless_6.",
+      "holds": ["Skins", "Stork", "Binn", "Headshot", "Stubs", "Kang", "Ruka", "Oron", "Voth", "Hashish", "Rane", "Zagan", "Senshi"],
+      "task": "Next watch. The coast is written. The next walks are inward, the Venge by day and by night, the one rock, and the Fog Islands.",
+      "geometry": null
+    },
+    {
       "id": "spider-plains-cliff",
       "kind": "annotation",
       "bias": "kenshi",
       "label": "Cliff watch",
-      "where": "Spider Plains. The player reports this squad dead. The 10:33 save still lists names; it does not yet mark the vigil as a corpse.",
+      "where": "Spider Plains. Reported dead on the later sitting. That report is not this board.",
       "holds": ["Skins", "Stork", "Binn", "Headshot", "Stubs", "Kang", "Ruka", "Oron", "Voth"],
-      "task": "Ended. Do not send a replacement until the water squad is back on land.",
+      "task": "Closed by the reload. Do not send a second squad.",
       "geometry": null
     },
     {
@@ -19,19 +29,9 @@
       "kind": "annotation",
       "bias": "kenshi",
       "label": "Zagan, the scout",
-      "where": "Circuit reported done. zagan@return at 14:33 holds 264 zones. circleign kenshi! at 14:13 holds 257. The return added seven files, five of them at the southwest corner, y 54 to 62. Nameless_2 is Zagan and Senshi. The platoon file does not name the ground.",
+      "where": "Circuit reported done. zagan@return holds 264 zones.",
       "holds": ["Zagan", "Senshi"],
-      "task": "Map the places flesh cannot stay. Walk the water and the shore. Rane is dead in this view. A reload can bring Rane back later. Do not do that until the coast is written.",
-      "geometry": null
-    },
-    {
-      "id": "nameless-0",
-      "kind": "annotation",
-      "bias": "kenshi",
-      "label": "Cage",
-      "where": "kenshi.2, zones x 20-22 and y 18-21. An earlier sitting, not the company on the cliff.",
-      "holds": ["Nameless_0"],
-      "task": "Idle. Not the live watch.",
+      "task": "Closed. The coast is written. He is also a name in the restored company.",
       "geometry": null
     }
   ]

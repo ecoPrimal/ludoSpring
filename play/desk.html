@@ -47,22 +47,22 @@
   <h2>One company, saved at the joins</h2>
   <p>Skins and Stork from the first save. Ruka, Kang, Oron, and Voth join at the swamp rendezvous. Hashish joins on the road south and is alive through the return to Shun. The frames on the desk now say Hashish has died from blood loss. That death is not in the April files.</p>
   <p>The sky in those frames: a large blue-green body, a smaller pale body, and a smaller intense sun beside the large one. The large mesh is planet01. An eclipse here is that sun moving behind the large body. These pictures still show them apart.</p>
-  <h2>Tasks for the squad</h2>
-  <button type="button" id="b-lock">1. One rock. Does the large body stay while the sun walks?</button>
-  <button type="button" id="b-venge">2. The Venge by day, then by night</button>
-  <button type="button" id="b-leviathan">3. Leviathan Coast, the living great beasts</button>
-  <button type="button" id="b-fog">4. Fog Islands, then the open sea</button>
+  <h2>Next journeys</h2>
+  <button type="button" id="b-inward">1. Inward. The 437 cells the circuit did not write</button>
+  <button type="button" id="b-venge">2. The Venge by day, then by night, with this company</button>
+  <button type="button" id="b-lock">3. One rock. Does the large body stay while the sun walks?</button>
+  <button type="button" id="b-fog">4. Fog Islands, then say which ground is the sea</button>
   <button type="button" id="b-guess">Guess layer: sun fixed, water on the far side</button>
   <p id="card">Stand still. Watch the large body and the sun. No page gives a degree. If the body stays and the sun moves, the lock is to the planet, the way the Moon is locked to Earth, and the water is not required to sit on a dark side.</p>
   <h2>Squads live</h2>
-  <p>The cliff watch is reported dead. Do not replace them yet.</p>
-  <p>Zagan and Senshi are still the names in Nameless_2. The platoon file does not name the ground they stand on. The return save does name Raptor Island, Darkfinger, Spider Plains, Border Zone, the Swamp, Shun, Burning Forest, Vain, the Leviathan Coast, the Great Desert, and Howler Maze. Forbidden Isle, Sonorous Dark, The Hook, the Pits, the Fog Islands, and the Venge are not strings in that file. Those stops stay the reports.</p>
+  <p>The board is reset to returnToShun, 24 April. That file has Rane in Nameless_2 and Hashish in Nameless_6, with Skins, Stork, Binn, Headshot, Stubs, Kang, Ruka, Oron, Voth, Zagan, and Senshi in the Nameless files. The reload is the one you are about to make.</p>
+  <p>The cliff report and the Hashish frames stay the later sitting. They are not this board. Binn's name is in more than one of those files, so the file does not say how many Binns walk.</p>
   <h2>The walk</h2>
   <p>These are zone files. North is the top. East is to the right. They are not pins on the colour plate. The line is the circuit, and the last two marks are the files added on the return.</p>
   <canvas id="route" width="320" height="280"></canvas>
   <p>Busy scenes stay. Population is already 1.4 and squad size 1.56, with the faction cap at 609. The heightmap is not preloaded. That switch waits for the next launch. 264 of 701 zones are opened. A zone file is a cell the company has entered. It is not a length of shore.</p>
-  <p>The cage, Nameless_0, is the earlier sitting. It is not this company.</p>
-  <button type="button" id="b-order">Post Nameless_0 toward the open bounty</button>
+  <p>The order posts the restored company. It does not move a body in the game.</p>
+  <button type="button" id="b-order">Post the restored company toward the open bounty</button>
   <p id="orders"></p>
   <h2>Zones and cities</h2>
   <p>Names from the wiki. A wiki square is not a zone file, so none of these is a pin on the plate.</p>
@@ -89,10 +89,10 @@
 </aside>
 <script>
 const TEXTS = {
+  inward: "437 cells are still only the install. The circuit reached every edge of the zone index and left the inside unwritten. From the restored company, walk into a cell this save has not written. Stop and name the ground. That cell is not a pin until it is surveyed.",
   lock: "Stand on one rock. Watch the large body and the sun. Earth spins, so it is not locked, and its tides are the water moving under the Moon. The Moon is the locked body: one face toward Earth, and it still has day and night. If Kenshi matches that, planet01 stays put and the sun still walks. No page gives the angle in degrees. The frames already show the sun here and the sun gone.",
-  venge: "The wiki colour for the Venge is The Rift, 100,50,0, on its 8 by 8 squares 3,4 5,3 4,5 and 5,4. Those squares are not zone numbers, so there is still no pin. Go in daylight, then stay for night. Beams by day and a dark sky at night are the sun walking.",
-  leviathan: "Leviathan Coast is the pink index Northern Towers, 255,0,180, wiki squares 1,0 2,0 1,1 2,1. The beasts are alive on land. The higher sea is still only a hint. Standing on that coast is the dig.",
-  fog: "Index green 0,255,0 is the sea and also Dreg and the Fog Islands. The plate now paints blue only the green that touches the map corner. 77033 green pixels inland were put back. Stand in the islands, then in the open sea, and say which ground you are on.",
+  venge: "The scout saw the flares. This company has not stood the day and the night. The wiki colour for the Venge is The Rift, 100,50,0. Those squares are not zone numbers, so there is still no pin. Go in daylight, then stay for night.",
+  fog: "Index green 0,255,0 is the sea and also Dreg and the Fog Islands. The scout did not leave a note of which green was the sea. Stand in the islands, then in the open sea, and say which ground you are on.",
   guess: "This is the child guess. The sun stays over the land. The far side is dark. The water sits there. The frames argue against it, because the sun was present and then gone. The button holds the globe still so you can look at the guess. It does not change the game.",
   hub: "The Hub is written. Border Zone on the colour key is Swampfeeder Canyon, 255,40,40. Zones 20.32 and 20.33. Not pinned.",
   squin: "Squin is the same Border Zone colour. Zone 18.35 is in the swamp rendezvous save. Not pinned."
@@ -290,20 +290,20 @@ function show(id) {
   paintPlate();
 }
 document.getElementById("clock").addEventListener("input", paintPlate);
-document.getElementById("b-lock").addEventListener("click", function () { guessHold = false; show("lock"); });
+document.getElementById("b-inward").addEventListener("click", function () { guessHold = false; show("inward"); });
 document.getElementById("b-venge").addEventListener("click", function () { show("venge"); });
-document.getElementById("b-leviathan").addEventListener("click", function () { show("leviathan"); });
+document.getElementById("b-lock").addEventListener("click", function () { guessHold = false; show("lock"); });
 document.getElementById("b-fog").addEventListener("click", function () { show("fog"); });
 document.getElementById("b-guess").addEventListener("click", function () { guessHold = true; show("guess"); });
 document.getElementById("b-hub").addEventListener("click", function () { show("hub"); });
 document.getElementById("b-squin").addEventListener("click", function () { show("squin"); });
 document.getElementById("b-order").addEventListener("click", function () {
   const line = document.createElement("div");
-  const name = ({ lock: "the sky watch", venge: "the Venge, day then night", leviathan: "the Leviathan Coast", fog: "the Fog Islands and the open sea", guess: "the guess only, the body stays" })[focus] || "a written town, still not a pin";
-  line.textContent = "Nameless_0 ordered toward " + name + ". The body has not moved.";
+  const name = ({ inward: "the unopened interior", lock: "the sky watch", venge: "the Venge, day then night", fog: "the Fog Islands, then the sea", guess: "the guess only, the body stays" })[focus] || "a written town, still not a pin";
+  line.textContent = "The restored company ordered toward " + name + ". The body has not moved.";
   document.getElementById("orders").prepend(line);
 });
-show("lock");
+show("inward");
 (function () {
   const route = document.getElementById("route");
   if (!route) return;
