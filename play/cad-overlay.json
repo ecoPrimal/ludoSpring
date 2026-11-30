@@ -1,0 +1,742 @@
+{
+  "name": "kenshi-world",
+  "when": "2026-11-30",
+  "bias": "kenshi",
+  "crs": "none",
+  "license": "City names, factions, and regions: CC BY-SA 3.0, Kenshi Wiki. Labels only, not the articles. Solar figures: NASA NSSDC Planetary Fact Sheet, rounded. They are not a Kenshi measurement.",
+  "law": "This is the Kenshi plate returned to the footPrint CAD. It does not use longitude or latitude. A city is a label. The house project stays in the reality pack and is not copied here.",
+  "cad": "https://github.com/protoKarya/footPrint",
+  "ingested": "acc9d98",
+  "desk": "https://github.com/ecoPrimal/ludoSpring",
+  "play": "play/desk.html",
+  "choice": "Callisto",
+  "untaken": "Ganymede",
+  "rings": "water ice",
+  "layers": {
+    "cities": {
+      "name": "Cities",
+      "color": "#f2d48a",
+      "features": [
+        {
+          "label": "Bad Teeth",
+          "faction": "Holy Nation",
+          "region": "Pass between Okran's Pride and Skinner's Roam",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Blister Hill",
+          "faction": "Holy Nation",
+          "region": "Holy Nation capital",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Stack",
+          "faction": "Holy Nation",
+          "region": "Edge of Holy Nation territory",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Holy Farm",
+          "faction": "Holy Nation",
+          "region": "Scattered across Holy Nation land",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Holy Military Base",
+          "faction": "Holy Nation",
+          "region": "Edges of Holy Nation land",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Holy Mines",
+          "faction": "Holy Nation",
+          "region": "Scattered across Holy Nation land",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Holy Mine Ruin",
+          "faction": "Holy Nation",
+          "region": null,
+          "kind": "ruin",
+          "placed": false
+        },
+        {
+          "label": "Farm Ruins",
+          "faction": "Holy Nation",
+          "region": null,
+          "kind": "ruin",
+          "placed": false
+        },
+        {
+          "label": "Ruined Farm",
+          "faction": "Holy Nation",
+          "region": null,
+          "kind": "ruin",
+          "placed": false
+        },
+        {
+          "label": "Ruined Holy Outpost",
+          "faction": "Holy Nation",
+          "region": null,
+          "kind": "ruin",
+          "placed": false
+        },
+        {
+          "label": "Narko's Trap",
+          "faction": "Holy Nation",
+          "region": null,
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Okran's Fist",
+          "faction": "Holy Nation",
+          "region": null,
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Okran's Shield",
+          "faction": "Holy Nation",
+          "region": null,
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Rebirth",
+          "faction": "Holy Nation",
+          "region": "Rebirth",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Tiny Settlement",
+          "faction": "named by the Map of the Border Zone",
+          "region": null,
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Watchtower",
+          "faction": "Holy Nation",
+          "region": null,
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Admag",
+          "faction": "Shek Kingdom",
+          "region": "Northern Stenn Desert",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Squin",
+          "faction": "Shek Kingdom",
+          "region": "Border Zone",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Last Stand",
+          "faction": "Shek Kingdom",
+          "region": null,
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Old Frontlines",
+          "faction": "Shek Kingdom",
+          "region": null,
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Shek Ruins",
+          "faction": "Shek Kingdom",
+          "region": null,
+          "kind": "ruin",
+          "placed": false
+        },
+        {
+          "label": "The Great Fortress",
+          "faction": "Shek Kingdom",
+          "region": null,
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Drifter's Last",
+          "faction": "United Cities",
+          "region": "The Hook",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Catun",
+          "faction": "United Cities",
+          "region": "Bonefields",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Clownsteady",
+          "faction": "United Cities",
+          "region": "Southwest of The Hook",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Bark",
+          "faction": "United Cities",
+          "region": "The Great Desert",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Brink",
+          "faction": "United Cities",
+          "region": "Stormgap Coast",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Sho-Battai",
+          "faction": "United Cities",
+          "region": "The Great Desert",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Stoat",
+          "faction": "United Cities",
+          "region": "The Great Desert",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Heft",
+          "faction": "United Cities",
+          "region": "Southern Great Desert",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Heng",
+          "faction": "United Cities",
+          "region": "Heng",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Abandoned Town",
+          "faction": "United Cities",
+          "region": null,
+          "kind": "ruin",
+          "placed": false
+        },
+        {
+          "label": "Bast",
+          "faction": "United Cities",
+          "region": null,
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Drin",
+          "faction": "United Cities",
+          "region": "Bast",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Endin",
+          "faction": "United Cities",
+          "region": null,
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Farming Village",
+          "faction": "United Cities",
+          "region": "Stormgap Coast",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Free Settlement",
+          "faction": "United Cities",
+          "region": null,
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Tengu's Vault",
+          "faction": "United Cities",
+          "region": null,
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Eyesocket",
+          "faction": "Slave Traders",
+          "region": "Stormgap Coast",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Slave Markets",
+          "faction": "Slave Traders",
+          "region": "South Wetlands",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Port North",
+          "faction": "Slave Traders",
+          "region": null,
+          "kind": "camp",
+          "placed": false
+        },
+        {
+          "label": "Port South",
+          "faction": "Slave Traders",
+          "region": null,
+          "kind": "camp",
+          "placed": false
+        },
+        {
+          "label": "Slave Farm",
+          "faction": "Slave Traders",
+          "region": null,
+          "kind": "camp",
+          "placed": false
+        },
+        {
+          "label": "Slave Farm South",
+          "faction": "Slave Traders",
+          "region": null,
+          "kind": "camp",
+          "placed": false
+        },
+        {
+          "label": "South Stone Camp",
+          "faction": "Slave Traders",
+          "region": null,
+          "kind": "camp",
+          "placed": false
+        },
+        {
+          "label": "Stone Camp",
+          "faction": "Slave Traders",
+          "region": null,
+          "kind": "camp",
+          "placed": false
+        },
+        {
+          "label": "Black Scratch",
+          "faction": "Tech Hunters",
+          "region": "The Outlands",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Flats Lagoon",
+          "faction": "Tech Hunters",
+          "region": "Flats Lagoon",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Mourn",
+          "faction": "Tech Hunters",
+          "region": "Bonefields",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "World's End",
+          "faction": "Tech Hunters",
+          "region": "North of Holy Nation land",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Waystation, Border Zone",
+          "faction": "Tech Hunters",
+          "region": "Border Zone",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Waystation, Grey Desert",
+          "faction": "Tech Hunters",
+          "region": "Grey Desert",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Waystation, The Hook",
+          "faction": "Tech Hunters",
+          "region": "The Hook",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Waystation, Stenn Desert",
+          "faction": "Tech Hunters",
+          "region": "Stenn Desert",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "The Hub",
+          "faction": "Holy Nation Outlaws",
+          "region": "Border Zone",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Mongrel",
+          "faction": "Mongrel",
+          "region": "Fog Islands",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Shark",
+          "faction": "The Swamp",
+          "region": "The Swamp",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Grayflayer Village",
+          "faction": null,
+          "region": "The Swamp",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Mud Town",
+          "faction": null,
+          "region": "The Swamp",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Red Sabre Hideout",
+          "faction": null,
+          "region": "The Swamp",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Rot",
+          "faction": null,
+          "region": "The Swamp",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Stone Rat Village",
+          "faction": null,
+          "region": "The Swamp",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Swamp Village",
+          "faction": null,
+          "region": "Northwest of The Swamp",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Spring",
+          "faction": "Anti-Slavers",
+          "region": "Stobe's Gamble",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Black Desert City",
+          "faction": "Skeletons",
+          "region": "Deadlands",
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Fishing Village",
+          "faction": "Deadcat",
+          "region": null,
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Gatherer Village",
+          "faction": "Deadcat",
+          "region": "Northwest, past the Fog Islands",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Ghost Village",
+          "faction": "Deadcat",
+          "region": null,
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Flotsam Village",
+          "faction": "Flotsam Ninjas",
+          "region": "Hidden Forest",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Flotsam Safehouse",
+          "faction": "Flotsam Ninjas",
+          "region": "North of Rebirth",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Scout Post",
+          "faction": "Flotsam Ninjas",
+          "region": "Hidden Forest",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Crab Town",
+          "faction": "Crab Raiders",
+          "region": "The Pits",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Crab Village, Stobe's Garden",
+          "faction": "Crab Raiders",
+          "region": "Stobe's Garden",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Crab Village, Greenbeach",
+          "faction": "Crab Raiders",
+          "region": "Greenbeach",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Hive Village",
+          "faction": "Western Hive",
+          "region": "Vain, Dreg, and Sinkuun",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Cannibal Capital",
+          "faction": "Cannibals",
+          "region": null,
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Fish Isle",
+          "faction": "Fishmen",
+          "region": null,
+          "kind": "ruin",
+          "placed": false
+        },
+        {
+          "label": "Southern Hive",
+          "faction": "Southern Hive",
+          "region": null,
+          "kind": "major",
+          "placed": false
+        },
+        {
+          "label": "Cat-Lon's Exile",
+          "faction": "Second Empire Exile",
+          "region": null,
+          "kind": "ruin",
+          "placed": false
+        },
+        {
+          "label": "Ark",
+          "faction": null,
+          "region": "Southeast",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Iron HQ",
+          "faction": null,
+          "region": "Southeast",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Reaver Camp",
+          "faction": null,
+          "region": "Southeast",
+          "kind": "camp",
+          "placed": false
+        },
+        {
+          "label": "Skinhouse",
+          "faction": null,
+          "region": "Southeast",
+          "kind": "minor",
+          "placed": false
+        },
+        {
+          "label": "Skinhouse HQ",
+          "faction": null,
+          "region": "Southeast",
+          "kind": "minor",
+          "placed": false
+        }
+      ]
+    },
+    "sea": {
+      "name": "Sea",
+      "color": "#184e86",
+      "features": [
+        {
+          "label": "frame",
+          "note": "Water on all sides of the paint. The frame is not a measured shore.",
+          "placed": false
+        }
+      ]
+    },
+    "sky": {
+      "name": "Planets and suns",
+      "color": "#fff4c2",
+      "features": [
+        {
+          "label": "1 Mercury",
+          "parent": "Solaris",
+          "placed": false
+        },
+        {
+          "label": "2 Venus",
+          "parent": "Solaris",
+          "placed": false
+        },
+        {
+          "label": "3 Earth",
+          "parent": "Solaris",
+          "placed": false
+        },
+        {
+          "label": "4 Mars",
+          "parent": "Solaris",
+          "placed": false
+        },
+        {
+          "label": "5 Jupiter",
+          "parent": "Solaris",
+          "placed": false
+        },
+        {
+          "label": "6 Saturn",
+          "parent": "Solaris",
+          "placed": false
+        },
+        {
+          "label": "7 Uranus",
+          "parent": "Solaris",
+          "placed": false
+        },
+        {
+          "label": "8 Neptune",
+          "parent": "Solaris",
+          "placed": false
+        },
+        {
+          "label": "dwarf Pluto",
+          "parent": "Solaris",
+          "placed": false
+        },
+        {
+          "label": "Oort",
+          "parent": "Solaris",
+          "note": "Comet shell. The ring is the opened mark. Inner edge about 2000 AU.",
+          "placed": false
+        },
+        {
+          "label": "Luna",
+          "parent": "Earth",
+          "placed": false
+        },
+        {
+          "label": "Phobos",
+          "parent": "Mars",
+          "placed": false
+        },
+        {
+          "label": "Deimos",
+          "parent": "Mars",
+          "placed": false
+        },
+        {
+          "label": "Io",
+          "parent": "Jupiter",
+          "placed": false
+        },
+        {
+          "label": "Europa",
+          "parent": "Jupiter",
+          "placed": false
+        },
+        {
+          "label": "Ganymede",
+          "parent": "Jupiter",
+          "placed": false
+        },
+        {
+          "label": "Callisto",
+          "parent": "Jupiter",
+          "placed": false
+        },
+        {
+          "label": "Titan",
+          "parent": "Saturn",
+          "placed": false
+        },
+        {
+          "label": "Titania",
+          "parent": "Uranus",
+          "placed": false
+        },
+        {
+          "label": "Triton",
+          "parent": "Neptune",
+          "placed": false
+        },
+        {
+          "label": "Charon",
+          "parent": "Pluto",
+          "placed": false
+        }
+      ]
+    },
+    "circuit": {
+      "name": "Opened cells",
+      "color": "#9ddeaf",
+      "opened": 264,
+      "authored": 701,
+      "remaining": 437,
+      "features": []
+    }
+  }
+}

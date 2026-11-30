@@ -107,6 +107,7 @@
   <p>The sea is blue. The wiki's green index 0,255,0 is that sea west and south, except square 7,7, and it is also Dreg and the Fog Islands. Those two do not share a soil figure, so the leftover specks of that green are paper. The darker brown east of Howler Maze is called under sea level on the Islands of None page, and that page gives no colour index, so it is not repainted.</p>
   <h2>Cad</h2>
   <p>The Hub to Squin is 2 zone-steps west and about 3 south. A zone-step has no length yet. The planets and the stars have no distance. The circuit is the opened set: 264 cells, reaching every edge of the zone index. The sea around the sheet is the frame. It is not a measured shore.</p>
+  <p id="cad-overlay"></p>
   <button type="button" id="b-hub">The Hub, authored, zone 20.32 and 20.33</button>
   <button type="button" id="b-squin">Squin, authored, zone 18.35</button>
 </aside>
@@ -839,6 +840,11 @@ fetch("ratio.json").then(function (r) { return r.json(); }).then(function (data)
 });
 fetch("cities.json").then(function (r) { return r.json(); }).then(function (data) {
   CITIES = data.cities || [];
+});
+fetch("cad-overlay.json").then(function (r) { return r.json(); }).then(function (data) {
+  const cities = data.layers.cities.features.length;
+  const opened = data.layers.circuit.opened;
+  document.getElementById("cad-overlay").textContent = data.law + " " + cities + " city labels sit on the cities layer. The sky layer is the solar order, and the plate is " + data.choice + ". Saturn's rings are " + data.rings + ". " + opened + " cells are opened. footPrint is the real CAD. This file is the game plate returned there.";
 });
 fetch("contest.json").then(function (r) { return r.json(); }).then(function (data) {
   document.getElementById("contest-law").textContent = data.law;
