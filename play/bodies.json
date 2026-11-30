@@ -1,7 +1,7 @@
 {
   "when": "2026-11-30",
   "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
-  "law": "These are the solar system's figures. They are not a Kenshi measurement. Solaris is the Sun. Jupiter orbits Solaris. The four great moons orbit Jupiter. Kenshi is the choice Callisto. Ganymede is a little larger than Callisto. Jupiter's radius is about 30 times Callisto's. The Sun's radius is about 10 times Jupiter's. On the glass, a radius is the square root of the radius in thousands of kilometres, times 4.2, so a moon can be seen and the order stays. A distance on the glass is opened so the Sun, the planets, and the moons share one picture. The game clock is not converted.",
+  "law": "These are the solar system's figures. They are not a Kenshi measurement. The order from the Sun is Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune. Earth is the third. Neptune is the eighth. Pluto is a dwarf planet past Neptune. The Oort cloud is the comet shell, inner edge about 2000 AU. The ring on the glass is the opened mark of that shell, not that distance. Earth has Luna. Mars has Phobos and Deimos. Saturn's rings are water ice, outside the planet and inside Titan. Jupiter keeps Io, Europa, Ganymede, and Callisto. Kenshi is the choice Callisto. On the glass, a radius is the square root of the radius in thousands of kilometres, times 4.2. A moon under 50 km is drawn as a speck. The game clock is not converted.",
   "parent": "The radius is kilometres. The distance is kilometres from the parent. The mass is kilograms. The period is Earth days.",
   "bodies": [
     {"name": "Solaris", "parent": null, "radius_km": 695700, "distance_km": 0, "mass_kg": 1.9885e30, "period_days": null, "eccentricity": null},
@@ -13,9 +13,17 @@
     {"name": "Saturn", "parent": "Solaris", "radius_km": 60268, "distance_km": 1433500000, "mass_kg": 5.683e26, "period_days": 10747, "eccentricity": 0.057},
     {"name": "Uranus", "parent": "Solaris", "radius_km": 25559, "distance_km": 2872500000, "mass_kg": 8.681e25, "period_days": 30589, "eccentricity": 0.046},
     {"name": "Neptune", "parent": "Solaris", "radius_km": 24764, "distance_km": 4495100000, "mass_kg": 1.024e26, "period_days": 59800, "eccentricity": 0.011},
+    {"name": "Pluto", "parent": "Solaris", "kind": "dwarf", "radius_km": 1188, "distance_km": 5906000000, "mass_kg": 1.303e22, "period_days": 90560, "eccentricity": 0.249},
+    {"name": "Luna", "parent": "Earth", "radius_km": 1737.4, "distance_km": 384400, "mass_kg": 7.346e22, "period_days": 27.322, "eccentricity": 0.055},
+    {"name": "Phobos", "parent": "Mars", "radius_km": 11.3, "distance_km": 9376, "mass_kg": 1.066e16, "period_days": 0.319, "eccentricity": 0.015},
+    {"name": "Deimos", "parent": "Mars", "radius_km": 6.2, "distance_km": 23463, "mass_kg": 1.476e15, "period_days": 1.263, "eccentricity": 0.0003},
     {"name": "Io", "parent": "Jupiter", "radius_km": 1821.6, "distance_km": 421700, "mass_kg": 8.932e22, "period_days": 1.769, "eccentricity": 0.0041},
     {"name": "Europa", "parent": "Jupiter", "radius_km": 1560.8, "distance_km": 671100, "mass_kg": 4.800e22, "period_days": 3.551, "eccentricity": 0.009},
     {"name": "Ganymede", "parent": "Jupiter", "radius_km": 2634.1, "distance_km": 1070400, "mass_kg": 1.482e23, "period_days": 7.155, "eccentricity": 0.0013},
-    {"name": "Callisto", "parent": "Jupiter", "radius_km": 2410.3, "distance_km": 1882700, "mass_kg": 1.076e23, "period_days": 16.689, "eccentricity": 0.0074}
+    {"name": "Callisto", "parent": "Jupiter", "radius_km": 2410.3, "distance_km": 1882700, "mass_kg": 1.076e23, "period_days": 16.689, "eccentricity": 0.0074},
+    {"name": "Titan", "parent": "Saturn", "radius_km": 2574.7, "distance_km": 1221870, "mass_kg": 1.345e23, "period_days": 15.945, "eccentricity": 0.029},
+    {"name": "Titania", "parent": "Uranus", "radius_km": 789, "distance_km": 436000, "mass_kg": 3.4e21, "period_days": 8.71, "eccentricity": 0.001},
+    {"name": "Triton", "parent": "Neptune", "radius_km": 1353, "distance_km": 354800, "mass_kg": 2.14e22, "period_days": 5.877, "eccentricity": 0.000016},
+    {"name": "Charon", "parent": "Pluto", "radius_km": 606, "distance_km": 19600, "mass_kg": 1.586e21, "period_days": 6.387, "eccentricity": 0.0002}
   ]
 }
