@@ -5,7 +5,11 @@
   "colour": "Wiki index Desert, 255,255,80, the Great Desert and The Eye. On this plate that yellow touches the top edge. Its field runs about x 530 to 1023 and y 0 to 472. The centroid is near pixel 796, 148.",
   "spine_tip": "The north end of the spine is the dark red 120,30,10, not the yellow. The desert is the polar field to the east of that tip. The spine was not moved.",
   "continent": "One continent, water on all sides. The Genesis sheet frames the land that way. The desk draws a sea around the biome paint.",
-  "wrap": "Inside the paint, the blue sea reaches the north edge and the west edge, 99,228 pixels, and it does not reach the south edge or the east edge. The south edge of the paint is the green index, The Pits, and the Ashlands. The east edge of the paint is land colour. The sea around the sheet is the frame beyond that paint.",
+  "wrap": "The wiki names Mafic Enclaves, index 0,255,0, as Dreg, the Fog Islands, and the sea west and south, except square 7,7. The corner flood painted the green that touches the image corners, 99,228 pixels. A second body of that same green touches the south edge and not the corners: 76,977 pixels, in rows 6 and 7, and not in square 7,7. That body is now the same sea blue. The Pits green and the Ashlands purple still meet the south edge, and they stay. The east edge stays land colour. Fifty-six green pixels are left off that body. The Islands of None page says the darker brown east of Howler Maze is under sea level. That page gives no colour index, so those pixels are not repainted.",
+  "sources": [
+    "https://kenshi.wiki/map-biome-areas-region-correlation",
+    "https://kenshi.wiki/islands-of-none"
+  ],
   "sunrise": "Seen from the Great Desert. The sun rises at the northern pole. No degree was measured. The plate's north stays the top.",
   "not_the_south_pole": "The blue under the W was read as an Antarctic southeast pole. On this plate that blue is the western sea. The bright blue inside the red is a second colour, the southwest crater, still on the west side."
 }
