@@ -43,6 +43,14 @@
     "new_zones": ["zone.50.7", "zone.50.8", "zone.51.7", "zone.51.8", "zone.59.3", "zone.60.3"],
     "note": "Six zones past zone.44.7. zone.59.3 and zone.60.3 are the east edge of the index, three rows down from the top. The save does not name the isle. The heavy files are zone.51.8 and zone.60.3. The game map's own bar is marked to 100 km. That bar is not a measured distance to the isle."
   },
+  "sonorous_dark": {
+    "save": "Live session _current1, 14:09. The packed quicksave on disk is still 13:15, so this stop is not in that file.",
+    "place": "Reported as Sonorous Dark. The name is not inside the zone files.",
+    "live_zones": ["zone.37.58", "zone.38.58", "zone.38.59", "zone.39.61", "zone.40.58", "zone.40.59", "zone.40.60", "zone.42.57", "zone.44.56", "zone.44.57", "zone.46.56", "zone.49.55", "zone.49.56", "zone.49.57"],
+    "heavy": ["zone.40.60", "zone.39.61", "zone.37.58", "zone.49.55"],
+    "colour": "The surface row DesertMountains is 200,100,0 and the page says that region is Sonorous Dark. The spawn-area row Sonorous Dark is 90,118,75. Those are different tables. The wiki squares are not zone-file numbers. Nothing here is a pin.",
+    "note": "Fourteen zone files, x 37 to 49, y 55 to 61. North is y 0, so this band is the south. The heaviest file is zone.40.60."
+  },
   "forbidden_isle": {
     "save": "quicksave, 13:38. 215 zones. The packed save names Forbidden Isle.",
     "sky": "Paused at the tip. The large body is a dark crescent with a lit lower limb. A smaller crescent is to its right. Stars remain in the black.",

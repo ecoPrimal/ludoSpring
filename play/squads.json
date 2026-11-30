@@ -19,7 +19,7 @@
       "kind": "annotation",
       "bias": "kenshi",
       "label": "Zagan, the scout",
-      "where": "Quicksave 13:29. Headed for the isle in the corner, then doubling back. The new ground is zone.50.7 through zone.51.8, and the east edge at zone.59.3 and zone.60.3. The isle is not named in the file. Nameless_2 is Zagan and Senshi.",
+      "where": "Sonorous Dark, reported 14:09. The live session is writing x 37 to 49, y 55 to 61. The heaviest file is zone.40.60. The name is not inside the zone files. The packed quicksave is still 13:15. Nameless_2 is Zagan and Senshi.",
       "holds": ["Zagan", "Senshi"],
       "task": "Map the places flesh cannot stay. Walk the water and the shore. Rane is dead in this view. A reload can bring Rane back later. Do not do that until the coast is written.",
       "geometry": null
